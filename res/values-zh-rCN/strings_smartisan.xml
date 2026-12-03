@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smartisan_state_on">已开启</string>
+    <string name="smartisan_state_off">已关闭</string>
+    <string name="smartisan_state_connected">已连接</string>
+
+    <string name="smartisan_menu_airplane_mode">飞行模式</string>
+    <string name="smartisan_menu_wlan">无线网络</string>
+    <string name="smartisan_menu_mobile_data">蜂窝移动数据</string>
+    <string name="smartisan_menu_gps">定位服务</string>
+    <string name="smartisan_menu_bluetooth">蓝牙</string>
+    <string name="smartisan_menu_dual_sim">双卡设置</string>
+    <string name="smartisan_menu_more_connectivity">更多无线和网络设置</string>
+
+    <string name="smartisan_menu_big_bang">大爆炸</string>
+    <string name="smartisan_menu_one_step">一步</string>
+    <string name="smartisan_menu_game_mode">游戏模式</string>
+
+    <string name="smartisan_menu_themes_wallpapers">主题、壁纸、图标</string>
+    <string name="smartisan_menu_launcher">桌面设置项</string>
+    <string name="smartisan_menu_screen_font">屏幕和字体</string>
+    <string name="smartisan_menu_sound_vibration">声音和振动</string>
+    <string name="smartisan_menu_navigation">导航与手势</string>
+
+    <string name="smartisan_menu_refined">强迫症选项</string>
+    <string name="smartisan_menu_one_handed">单手操作优化</string>
+
+    <string name="smartisan_menu_unlock_security">解锁与安全</string>
+    <string name="smartisan_menu_privacy">隐私</string>
+    <string name="smartisan_menu_applications">应用管理</string>
+    <string name="smartisan_menu_notifications">通知</string>
+    <string name="smartisan_menu_dnd">防打扰模式</string>
+    <string name="smartisan_menu_battery">电池</string>
+    <string name="smartisan_menu_storage">存储空间</string>
+    <string name="smartisan_menu_language_input">语言和键盘</string>
+
+    <string name="smartisan_menu_contacts">联系人</string>
+    <string name="smartisan_menu_phone">电话</string>
+    <string name="smartisan_menu_messages">短信</string>
+
+    <string name="smartisan_menu_advanced">全局高级设置</string>
+    <string name="smartisan_menu_accessibility">无障碍</string>
+    <string name="smartisan_menu_system_update">系统更新</string>
+    <string name="smartisan_menu_about">关于本机</string>
+
+    <string name="smartisan_airplane_info_title">飞行模式</string>
+    <string name="smartisan_airplane_info_message">开启飞行模式后，手机将关闭移动网络、蜂窝数据、无线网络和蓝牙。你仍可在飞行模式下手动重新开启无线网络或蓝牙。</string>
+    <string name="smartisan_airplane_info_cd">飞行模式说明</string>
+    <string name="smartisan_language_flags_cd">系统语言快捷切换</string>
+
+    <!-- More Connectivity -->
+    <string name="smartisan_conn_hotspot">个人热点与网络共享</string>
+    <string name="smartisan_conn_vpn">VPN</string>
+    <string name="smartisan_conn_nfc">NFC 与非接触式付款</string>
+    <string name="smartisan_conn_private_dns">私人 DNS</string>
+    <string name="smartisan_conn_data_saver">流量节省程序</string>
+    <string name="smartisan_conn_adaptive_connectivity">自适应连接</string>
+    <string name="smartisan_conn_cellular_security">移动网络安全</string>
+    <string name="smartisan_conn_print">系统打印</string>
+    <string name="smartisan_conn_usb_cast">连接偏好设置（USB / 投屏）</string>
+    <string name="smartisan_conn_all_network">全部网络和互联网设置</string>
+
+    <!-- Advanced Settings -->
+    <string name="smartisan_adv_date_time">日期和时间</string>
+    <string name="smartisan_adv_accounts">密码、通行密钥与账户</string>
+    <string name="smartisan_adv_storage">存储空间管理</string>
+    <string name="smartisan_adv_users">多用户</string>
+    <string name="smartisan_adv_backup">备份</string>
+    <string name="smartisan_adv_reset">重置选项</string>
+    <string name="smartisan_adv_emergency">安全与紧急情况</string>
+    <string name="smartisan_adv_system_all">全部系统设置</string>
+    <string name="smartisan_adv_developer">开发者选项</string>
+
+    <!-- Language & Input -->
+    <string name="smartisan_lang_system_languages">语言和地区</string>
+    <string name="smartisan_lang_keyboards">键盘和输入法</string>
+    <string name="smartisan_lang_spell_checker">拼写检查工具</string>
+    <string name="smartisan_lang_tts">文字转语音 (TTS) 输出</string>
+
+    <!-- Themes, Wallpapers, Icons -->
+    <string name="smartisan_wp_smartisan_theme">锤子桌面主题</string>
+    <string name="smartisan_wp_smartisan_theme_summary">选择 Smartisan OS 桌面主题和图标风格</string>
+    <string name="smartisan_wp_system_wallpaper">壁纸与样式</string>
+    <string name="smartisan_wp_system_wallpaper_summary">设置主屏幕和锁屏壁纸</string>
+    <string name="smartisan_wp_dark_theme">深色主题</string>
+    <string name="smartisan_wp_dark_theme_summary">配置系统深色模式计划</string>
+
+    <!-- Launcher Settings -->
+    <string name="smartisan_launcher_grid_theme">九宫格 / 十六宫格主题</string>
+    <string name="smartisan_launcher_grid_theme_summary">使用锤子经典多宫格桌面板块</string>
+    <string name="smartisan_launcher_hide_label">隐藏桌面图标名称</string>
+    <string name="smartisan_launcher_wallpaper_blur">桌面壁纸高斯模糊</string>
+    <string name="smartisan_launcher_unlock_anim">解锁动画</string>
+    <string name="smartisan_launcher_icon_illumination">图标光效</string>
+    <string name="smartisan_launcher_default_home">默认主屏幕应用</string>
+
+    <!-- Refined Settings -->
+    <string name="smartisan_refined_hide_badge">隐藏桌面应用角标</string>
+    <string name="smartisan_refined_swipe_clean_badge">在桌面图标上滑动清除角标</string>
+    <string name="smartisan_refined_network_speed">状态栏显示实时网速</string>
+    <string name="smartisan_refined_charge_time">锁屏显示剩余充电时间</string>
+    <string name="smartisan_refined_large_battery">锁屏充电时显示大电池</string>
+    <string name="smartisan_refined_dialpad_layout">单手拨号键盘布局</string>
+
+    <!-- Big Bang -->
+    <string name="smartisan_bigbang_enable">开启大爆炸</string>
+    <string name="smartisan_bigbang_enable_summary">用拇指大面积按压文字即可炸开分词，方便复制、搜索和分享</string>
+    <string name="smartisan_bigbang_ocr">图片文字识别 (OCR)</string>
+    <string name="smartisan_bigbang_ocr_summary">识别并炸开图片中的文字</string>
+    <string name="smartisan_bigbang_in_game">游戏内启用</string>
+    <string name="smartisan_bigbang_in_app">第三方应用内启用</string>
+</resources>

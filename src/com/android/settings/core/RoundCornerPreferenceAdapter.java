@@ -74,6 +74,10 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
     }
 
     protected @DrawableRes int getRoundCornerDrawableRes(int position, boolean isSelected) {
+        if (position < 0 || mRoundCornerMappingList == null
+                || position >= mRoundCornerMappingList.size()) {
+            return 0;
+        }
         int CornerType = mRoundCornerMappingList.get(position);
 
         if ((CornerType & ROUND_CORNER_CENTER) == 0) {
@@ -115,62 +119,92 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
 
     @SuppressWarnings("WeakerAccess") /* synthetic access */
     private void updatePreferences() {
-        mRoundCornerMappingList = new ArrayList<>();
-        mappingPreferenceGroup(mRoundCornerMappingList, mPreferenceGroup);
+        List<Integer> next = new ArrayList<>();
+        mappingPreferenceGroup(next, mPreferenceGroup);
+        boolean changed = mRoundCornerMappingList == null || !mRoundCornerMappingList.equals(next);
+        mRoundCornerMappingList = next;
+        if (changed) {
+            notifyDataSetChanged();
+        }
     }
 
     private void mappingPreferenceGroup(List<Integer> visibleList, PreferenceGroup group) {
         int groupSize = group.getPreferenceCount();
-        int firstVisible = 0;
-        int lastVisible = 0;
+        int lastItemIdxInList = -1;
         for (int i = 0; i < groupSize; i++) {
             Preference pref = group.getPreference(i);
             if (!pref.isVisible()) {
                 continue;
             }
 
-            //the first visible preference.
-            Preference firstVisiblePref = group.getPreference(firstVisible);
-            if (!firstVisiblePref.isVisible()) {
-                firstVisible = i;
-            }
-
             int value = 0;
             if (group instanceof PreferenceCategory) {
                 if (pref instanceof PreferenceCategory) {
                     visibleList.add(value);
+                    lastItemIdxInList = -1;
                     mappingPreferenceGroup(visibleList, (PreferenceCategory) pref);
                 } else {
-                    if (i == firstVisible) {
+                    if (lastItemIdxInList == -1) {
                         value |= ROUND_CORNER_TOP;
+                    } else {
+                        visibleList.set(
+                                lastItemIdxInList,
+                                visibleList.get(lastItemIdxInList) & ~ROUND_CORNER_BOTTOM);
                     }
-
-                    value |= ROUND_CORNER_BOTTOM;
-                    if (i > lastVisible) {
-                        // the last
-                        int lastIndex = visibleList.size() - 1;
-                        int newValue = visibleList.get(lastIndex) & ~ROUND_CORNER_BOTTOM;
-                        visibleList.set(lastIndex, newValue);
-                        lastVisible = i;
-                    }
-
-                    value |= ROUND_CORNER_CENTER;
+                    value |= ROUND_CORNER_BOTTOM | ROUND_CORNER_CENTER;
+                    lastItemIdxInList = visibleList.size();
                     visibleList.add(value);
                 }
             } else {
-                visibleList.add(value);
                 if (pref instanceof PreferenceCategory) {
-                    mappingPreferenceGroup(visibleList, (PreferenceCategory) pref);
+                    boolean hasVisibleChild = hasVisibleChild((PreferenceCategory) pref);
+                    visibleList.add(value);
+                    if (hasVisibleChild) {
+                        mappingPreferenceGroup(visibleList, (PreferenceCategory) pref);
+                    }
+                } else {
+                    visibleList.add(ROUND_CORNER_TOP | ROUND_CORNER_BOTTOM | ROUND_CORNER_CENTER);
                 }
             }
         }
     }
 
+    private boolean hasVisibleChild(PreferenceCategory category) {
+        for (int i = 0; i < category.getPreferenceCount(); i++) {
+            if (category.getPreference(i).isVisible()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** handle roundCorner background */
     private void updateBackground(PreferenceViewHolder holder, int position) {
+        if (position < 0 || mRoundCornerMappingList == null
+                || position >= mRoundCornerMappingList.size()) {
+            return;
+        }
         @DrawableRes int backgroundRes = getRoundCornerDrawableRes(position, false /* isSelected*/);
 
         View v = holder.itemView;
         v.setBackgroundResource(backgroundRes);
+        if (backgroundRes == 0) {
+            Preference item = getItem(position);
+            if (item instanceof PreferenceCategory) {
+                boolean hasChildren = position > 0 && hasVisibleChild((PreferenceCategory) item);
+                v.setVisibility(hasChildren ? View.VISIBLE : View.GONE);
+                android.view.ViewGroup.LayoutParams lp = v.getLayoutParams();
+                if (lp != null) {
+                    int h = hasChildren
+                            ? v.getResources().getDimensionPixelSize(
+                                    com.android.settings.R.dimen.smartisan_group_gap)
+                            : 0;
+                    if (lp.height != h) {
+                        lp.height = h;
+                        v.setLayoutParams(lp);
+                    }
+                }
+            }
+        }
     }
 }

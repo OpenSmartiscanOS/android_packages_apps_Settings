@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smartisan_state_on">ON</string>
+    <string name="smartisan_state_off">OFF</string>
+    <string name="smartisan_state_connected">Connected</string>
+
+    <string name="smartisan_menu_airplane_mode">Airplane Mode</string>
+    <string name="smartisan_menu_wlan">WLAN</string>
+    <string name="smartisan_menu_mobile_data">Mobile Data</string>
+    <string name="smartisan_menu_gps">GPS Services</string>
+    <string name="smartisan_menu_bluetooth">Bluetooth</string>
+    <string name="smartisan_menu_dual_sim">Dual SIM Settings</string>
+    <string name="smartisan_menu_more_connectivity">More Connectivity</string>
+
+    <string name="smartisan_menu_big_bang">Big Bang</string>
+    <string name="smartisan_menu_one_step">One Step</string>
+    <string name="smartisan_menu_game_mode">Game Mode</string>
+
+    <string name="smartisan_menu_themes_wallpapers">Themes, Wallpapers, Icons</string>
+    <string name="smartisan_menu_launcher">Launcher Settings</string>
+    <string name="smartisan_menu_screen_font">Screen &amp; Font</string>
+    <string name="smartisan_menu_sound_vibration">Sound &amp; Vibration</string>
+    <string name="smartisan_menu_navigation">Navigation &amp; Gestures</string>
+
+    <string name="smartisan_menu_refined">Refined Settings</string>
+    <string name="smartisan_menu_one_handed">One-handed Settings</string>
+
+    <string name="smartisan_menu_unlock_security">Unlock and Security</string>
+    <string name="smartisan_menu_privacy">Privacy</string>
+    <string name="smartisan_menu_applications">Applications</string>
+    <string name="smartisan_menu_notifications">Notifications</string>
+    <string name="smartisan_menu_dnd">Do Not Disturb</string>
+    <string name="smartisan_menu_battery">Battery</string>
+    <string name="smartisan_menu_storage">Storage</string>
+    <string name="smartisan_menu_language_input">Language &amp; Input</string>
+
+    <string name="smartisan_menu_contacts">Contacts</string>
+    <string name="smartisan_menu_phone">Phone</string>
+    <string name="smartisan_menu_messages">Messages</string>
+
+    <string name="smartisan_menu_advanced">Advanced Settings</string>
+    <string name="smartisan_menu_accessibility">Accessibility</string>
+    <string name="smartisan_menu_system_update">System Update</string>
+    <string name="smartisan_menu_about">About this Phone</string>
+
+    <string name="smartisan_airplane_info_title">Airplane Mode</string>
+    <string name="smartisan_airplane_info_message">When Airplane Mode is enabled, cellular network, mobile data, WLAN, and Bluetooth radios are turned off. You can re-enable WLAN or Bluetooth manually while Airplane Mode remains active.</string>
+    <string name="smartisan_airplane_info_cd">Airplane Mode information</string>
+    <string name="smartisan_language_flags_cd">System language quick switch</string>
+
+    <!-- More Connectivity -->
+    <string name="smartisan_conn_hotspot">Hotspot &amp; Tethering</string>
+    <string name="smartisan_conn_vpn">VPN</string>
+    <string name="smartisan_conn_nfc">NFC &amp; Contactless Payments</string>
+    <string name="smartisan_conn_private_dns">Private DNS</string>
+    <string name="smartisan_conn_data_saver">Data Saver</string>
+    <string name="smartisan_conn_adaptive_connectivity">Adaptive Connectivity</string>
+    <string name="smartisan_conn_cellular_security">Mobile Network Security</string>
+    <string name="smartisan_conn_print">Printing</string>
+    <string name="smartisan_conn_usb_cast">Connection Preferences (USB / Cast)</string>
+    <string name="smartisan_conn_all_network">All Network &amp; Internet Settings</string>
+
+    <!-- Advanced Settings -->
+    <string name="smartisan_adv_date_time">Date &amp; Time</string>
+    <string name="smartisan_adv_accounts">Accounts &amp; Passwords</string>
+    <string name="smartisan_adv_storage">Storage Management</string>
+    <string name="smartisan_adv_users">Multiple Users</string>
+    <string name="smartisan_adv_backup">Backup</string>
+    <string name="smartisan_adv_reset">Reset Options</string>
+    <string name="smartisan_adv_emergency">Safety &amp; Emergency</string>
+    <string name="smartisan_adv_system_all">All System Settings</string>
+    <string name="smartisan_adv_developer">Developer Options</string>
+
+    <!-- Language & Input -->
+    <string name="smartisan_lang_system_languages">Languages &amp; Region</string>
+    <string name="smartisan_lang_keyboards">Keyboards &amp; Input Methods</string>
+    <string name="smartisan_lang_spell_checker">Spell Checker</string>
+    <string name="smartisan_lang_tts">Text-to-speech Output</string>
+
+    <!-- Themes, Wallpapers, Icons -->
+    <string name="smartisan_wp_smartisan_theme">Smartisan Launcher Themes</string>
+    <string name="smartisan_wp_smartisan_theme_summary">Choose Smartisan OS desktop themes &amp; icon styles</string>
+    <string name="smartisan_wp_system_wallpaper">Wallpaper &amp; Style</string>
+    <string name="smartisan_wp_system_wallpaper_summary">Set home and lock screen wallpapers</string>
+    <string name="smartisan_wp_dark_theme">Dark Theme</string>
+    <string name="smartisan_wp_dark_theme_summary">Configure system dark theme schedule</string>
+
+    <!-- Launcher Settings -->
+    <string name="smartisan_launcher_grid_theme">Smartisan Grid Theme</string>
+    <string name="smartisan_launcher_grid_theme_summary">Use classic Smartisan grid icons and plates</string>
+    <string name="smartisan_launcher_hide_label">Hide Desktop Icon Labels</string>
+    <string name="smartisan_launcher_wallpaper_blur">Blur Home Screen Wallpaper</string>
+    <string name="smartisan_launcher_unlock_anim">Unlock Animation</string>
+    <string name="smartisan_launcher_icon_illumination">Icon Illumination Effect</string>
+    <string name="smartisan_launcher_default_home">Default Home App</string>
+
+    <!-- Refined Settings -->
+    <string name="smartisan_refined_hide_badge">Hide App Notification Badges</string>
+    <string name="smartisan_refined_swipe_clean_badge">Swipe Icon to Clear Badges</string>
+    <string name="smartisan_refined_network_speed">Show Network Speed in Status Bar</string>
+    <string name="smartisan_refined_charge_time">Show Remaining Charging Time</string>
+    <string name="smartisan_refined_large_battery">Show Large Battery on Lock Screen</string>
+    <string name="smartisan_refined_dialpad_layout">One-Handed Dialpad Layout</string>
+
+    <!-- Big Bang -->
+    <string name="smartisan_bigbang_enable">Enable Big Bang</string>
+    <string name="smartisan_bigbang_enable_summary">Press text with your thumb to split into words for copy, search, and share</string>
+    <string name="smartisan_bigbang_ocr">Image Text Recognition (OCR)</string>
+    <string name="smartisan_bigbang_ocr_summary">Recognize and split text inside images</string>
+    <string name="smartisan_bigbang_in_game">Enable in Games</string>
+    <string name="smartisan_bigbang_in_app">Enable in Third-Party Apps</string>
+</resources>

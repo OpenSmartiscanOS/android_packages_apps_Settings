@@ -49,6 +49,7 @@ import com.android.settings.core.RoundCornerPreferenceAdapter;
 import com.android.settings.core.SubSettingLauncher;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.overlay.FeatureFactory;
+import com.android.settings.smartisan.SmartisanUiHelper;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.support.SupportPreferenceController;
 import com.android.settings.widget.HomepagePreference;
@@ -108,7 +109,10 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     public void onAttach(Context context) {
         super.onAttach(context);
         HighlightableMenu.fromXml(context, getPreferenceScreenResId());
-        use(SupportPreferenceController.class).setActivity(getActivity());
+        SupportPreferenceController supportCtrl = use(SupportPreferenceController.class);
+        if (supportCtrl != null) {
+            supportCtrl.setActivity(getActivity());
+        }
     }
 
     @Override
@@ -249,6 +253,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         recyclerView.setVerticalScrollBarEnabled(false);
         recyclerView.setHorizontalScrollBarEnabled(false);
         recyclerView.setPadding(mPaddingHorizontal, 0, mPaddingHorizontal, 0);
+        SmartisanUiHelper.configureSmartisanRecyclerView(recyclerView);
         return recyclerView;
     }
 
@@ -257,7 +262,8 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         mPaddingHorizontal = padding;
         RecyclerView recyclerView = getListView();
         if (recyclerView != null) {
-            recyclerView.setPadding(padding, 0, padding, 0);
+            recyclerView.setPadding(padding, recyclerView.getPaddingTop(), padding,
+                    recyclerView.getPaddingBottom());
         }
     }
 
@@ -301,8 +307,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
 
     @Override
     protected boolean shouldForceRoundedIcon() {
-        return getContext().getResources()
-                .getBoolean(R.bool.config_force_rounded_icon_TopLevelSettings);
+        return false;
     }
 
     @Override
