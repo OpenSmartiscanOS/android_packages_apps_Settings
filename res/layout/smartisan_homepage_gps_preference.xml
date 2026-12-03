@@ -7,12 +7,13 @@
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingStart="28dp"
-    android:paddingEnd="24dp"
+    android:paddingEnd="20dp"
     android:clipToPadding="false"
     android:baselineAligned="false">
 
     <LinearLayout
         android:id="@+id/icon_frame"
+        android:duplicateParentState="true"
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:gravity="center"
@@ -21,12 +22,14 @@
 
         <androidx.preference.internal.PreferenceImageView
             android:id="@android:id/icon"
+            android:duplicateParentState="true"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:scaleType="centerInside" />
     </LinearLayout>
 
     <LinearLayout
+        android:duplicateParentState="true"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
@@ -37,14 +40,15 @@
 
         <TextView
             android:id="@android:id/title"
+            android:duplicateParentState="true"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:fontFamily="sans-serif"
+            android:fontFamily="@font/smartisan_compact"
             android:maxLines="1"
             android:singleLine="true"
-            android:textColor="@color/smartisan_text_primary"
-            android:textSize="16sp" />
+            android:textColor="@color/smartisan_item_title_color"
+            android:textSize="16.5sp" />
 
         <TextView
             android:id="@android:id/summary"
@@ -53,10 +57,11 @@
             android:visibility="gone" />
     </LinearLayout>
 
-    <com.google.android.material.materialswitch.MaterialSwitch
-    android:theme="@style/Theme.Material3.Light"
+    <com.android.settings.smartisan.SmartisanSwitchCompat
+        android:theme="@style/Theme.Material3.Light"
         android:id="@+id/smartisan_gps_switch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:clickable="true"
-        android:focusable="true"
-        style="@style/SettingslibSwitchStyle.Expressive" />
+        android:focusable="true" />
 </LinearLayout>

@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.materialswitch.MaterialSwitch
-    android:theme="@style/Theme.Material3.Light"
+<com.android.settings.smartisan.SmartisanSwitchCompat
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:theme="@style/Theme.Material3.Light"
     android:id="@+id/switchWidget"
-    android:filterTouchesWhenObscured="false"
-    style="@style/SettingslibSwitchStyle.Expressive" />
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clickable="false"
+    android:focusable="false"
+    android:filterTouchesWhenObscured="false" />

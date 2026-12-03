@@ -151,9 +151,9 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
             mSmartisanToolbarTitle = findViewById(R.id.smartisan_toolbar_title);
             SmartisanUiHelper.setupSmartisanSubSettingsEdgeToEdge(this, mAppBarLayout);
             overrideActivityTransition(OVERRIDE_TRANSITION_OPEN,
-                    R.anim.smartisan_slide_in_right, R.anim.smartisan_slide_out_left);
+                    R.anim.smartisan_trackball_open_enter, R.anim.smartisan_trackball_open_exit);
             overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE,
-                    R.anim.smartisan_slide_in_left, R.anim.smartisan_slide_out_right);
+                    R.anim.smartisan_trackball_close_enter, R.anim.smartisan_trackball_close_exit);
         } else {
             super.setContentView(R.layout.settings_base_layout);
             if (!isAnySetupWizard) {

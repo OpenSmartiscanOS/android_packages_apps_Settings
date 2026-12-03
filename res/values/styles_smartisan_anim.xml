@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="SmartisanActivityAnimation" parent="@android:style/Animation.Activity">
-        <item name="android:activityOpenEnterAnimation">@anim/smartisan_slide_in_right</item>
-        <item name="android:activityOpenExitAnimation">@anim/smartisan_slide_out_left</item>
-        <item name="android:activityCloseEnterAnimation">@anim/smartisan_slide_in_left</item>
-        <item name="android:activityCloseExitAnimation">@anim/smartisan_slide_out_right</item>
+        <item name="android:activityOpenEnterAnimation">@anim/smartisan_trackball_open_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/smartisan_trackball_open_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/smartisan_trackball_close_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/smartisan_trackball_close_exit</item>
     </style>
 
     <style name="SmartisanSearchActivityAnimation" parent="@android:style/Animation.Activity">

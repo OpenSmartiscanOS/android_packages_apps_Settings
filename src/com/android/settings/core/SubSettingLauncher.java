@@ -17,6 +17,7 @@
 package com.android.settings.core;
 
 import android.annotation.StringRes;
+import android.app.ActivityOptions;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -216,7 +217,11 @@ public class SubSettingLauncher {
 
     @VisibleForTesting
     void launch(Intent intent) {
-        mContext.startActivity(intent);
+        Bundle animOpts = ActivityOptions.makeCustomAnimation(
+                mContext,
+                com.android.settings.R.anim.smartisan_trackball_open_enter,
+                com.android.settings.R.anim.smartisan_trackball_open_exit).toBundle();
+        mContext.startActivity(intent, animOpts);
     }
 
     @VisibleForTesting

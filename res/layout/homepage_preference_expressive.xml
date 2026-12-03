@@ -13,6 +13,7 @@
 
     <LinearLayout
         android:id="@+id/icon_frame"
+        android:duplicateParentState="true"
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:gravity="center"
@@ -21,6 +22,7 @@
 
         <androidx.preference.internal.PreferenceImageView
             android:id="@android:id/icon"
+            android:duplicateParentState="true"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:scaleType="centerInside" />
@@ -28,6 +30,7 @@
 
     <LinearLayout
         android:id="@+id/text_frame"
+        android:duplicateParentState="true"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
@@ -38,30 +41,32 @@
 
         <TextView
             android:id="@android:id/title"
+            android:duplicateParentState="true"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:ellipsize="end"
-            android:fontFamily="sans-serif"
+            android:fontFamily="@font/smartisan_compact"
             android:maxLines="1"
             android:singleLine="true"
             android:textAlignment="viewStart"
-            android:textColor="@color/smartisan_text_primary"
-            android:textSize="16sp" />
+            android:textColor="@color/smartisan_item_title_color"
+            android:textSize="16.5sp" />
 
         <TextView
             android:id="@android:id/summary"
+            android:duplicateParentState="true"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_marginEnd="4dp"
             android:ellipsize="end"
-            android:fontFamily="sans-serif"
+            android:fontFamily="@font/smartisan_compact"
             android:gravity="end|center_vertical"
             android:maxLines="1"
             android:maxWidth="132dp"
             android:singleLine="true"
-            android:textColor="@color/smartisan_text_secondary"
+            android:textColor="@color/smartisan_item_summary_color"
             android:textSize="13.5sp" />
     </LinearLayout>
 
@@ -70,46 +75,20 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="gone">
-
-        <ImageView
-            android:id="@+id/alert_unnumbered"
-            android:layout_width="8dp"
-            android:layout_height="8dp"
-            android:layout_gravity="center"
-            android:src="@drawable/circle"
-            android:contentDescription="@null"
-            android:tint="#D44D44" />
-
-        <FrameLayout
-            android:id="@+id/alert_numbered_frame"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:visibility="gone">
-
-            <ImageView
-                android:id="@+id/alert_number_bg"
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:src="@drawable/circle"
-                android:contentDescription="@null"
-                android:tint="#D44D44" />
-
-            <TextView
-                android:id="@+id/alert_number_fg"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:textColor="#FFFFFF"
-                android:textSize="11sp" />
+        <ImageView android:id="@+id/alert_unnumbered" android:layout_width="8dp" android:layout_height="8dp" android:layout_gravity="center" android:src="@drawable/circle" android:contentDescription="@null" android:tint="#D44D44" />
+        <FrameLayout android:id="@+id/alert_numbered_frame" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone">
+            <ImageView android:id="@+id/alert_number_bg" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/circle" android:contentDescription="@null" android:tint="#D44D44" />
+            <TextView android:id="@+id/alert_number_fg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:textColor="#FFFFFF" android:textSize="11sp" />
         </FrameLayout>
     </FrameLayout>
 
     <ImageView
         android:id="@+id/smartisan_chevron"
+        android:duplicateParentState="true"
         android:layout_width="20dp"
         android:layout_height="24dp"
         android:layout_gravity="center_vertical"
         android:contentDescription="@null"
         android:scaleType="centerInside"
-        android:src="@drawable/smartisan_ic_arrow" />
+        android:src="@drawable/smartisan_sel_arrow" />
 </LinearLayout>

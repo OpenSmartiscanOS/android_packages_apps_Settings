@@ -404,7 +404,9 @@ public class SettingsHomepageActivity extends FragmentActivity implements
             searchBtn.setOnClickListener(v -> {
                 Intent intent = new Intent(this,
                         com.android.settings.smartisan.SmartisanSearchActivity.class);
-                startActivity(intent);
+                android.os.Bundle opts = android.app.ActivityOptions.makeCustomAnimation(
+                        this, R.anim.smartisan_pop_up_in, R.anim.smartisan_stay).toBundle();
+                startActivity(intent, opts);
             });
         }
     }
