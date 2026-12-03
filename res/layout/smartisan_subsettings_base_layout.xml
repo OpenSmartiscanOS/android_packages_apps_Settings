@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/content_parent"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     android:background="@drawable/smartisan_background">
 
     <com.google.android.material.appbar.AppBarLayout
@@ -29,6 +30,8 @@
                 android:background="@android:color/transparent"
                 android:contentInsetStartWithNavigation="0dp"
                 android:navigationIcon="@drawable/smartisan_back_btn_selector"
+                android:titleTextColor="@android:color/transparent"
+                android:subtitleTextColor="@android:color/transparent"
                 android:theme="?android:attr/actionBarTheme"
                 android:transitionName="shared_element_view"
                 android:nextFocusForward="@+id/content_frame"
@@ -53,17 +56,22 @@
     </com.google.android.material.appbar.AppBarLayout>
 
     <FrameLayout
-        android:id="@+id/content_frame"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-    <View
-        android:id="@+id/smartisan_title_shadow"
-        android:layout_width="match_parent"
-        android:layout_height="3dp"
-        android:background="@drawable/smartisan_title_bar_shadow"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+        <FrameLayout
+            android:id="@+id/content_frame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
-    <include layout="@layout/settingslib_expressive_floating_toolbar_layout" />
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+        <View
+            android:id="@+id/smartisan_title_shadow"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_gravity="top"
+            android:background="@drawable/smartisan_title_bar_shadow" />
+
+        <include layout="@layout/settingslib_expressive_floating_toolbar_layout" />
+    </FrameLayout>
+</LinearLayout>

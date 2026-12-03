@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="SmartisanActivityAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/smartisan_slide_in_right</item>
+        <item name="android:activityOpenExitAnimation">@anim/smartisan_slide_out_left</item>
+        <item name="android:activityCloseEnterAnimation">@anim/smartisan_slide_in_left</item>
+        <item name="android:activityCloseExitAnimation">@anim/smartisan_slide_out_right</item>
+    </style>
+
+    <style name="SmartisanSearchActivityAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/smartisan_pop_up_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/smartisan_stay</item>
+        <item name="android:activityCloseEnterAnimation">@anim/smartisan_stay</item>
+        <item name="android:activityCloseExitAnimation">@anim/smartisan_slide_down_out</item>
+    </style>
+</resources>

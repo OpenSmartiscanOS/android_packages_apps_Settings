@@ -150,6 +150,10 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
             mAppBarLayout = findViewById(R.id.app_bar);
             mSmartisanToolbarTitle = findViewById(R.id.smartisan_toolbar_title);
             SmartisanUiHelper.setupSmartisanSubSettingsEdgeToEdge(this, mAppBarLayout);
+            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN,
+                    R.anim.smartisan_slide_in_right, R.anim.smartisan_slide_out_left);
+            overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE,
+                    R.anim.smartisan_slide_in_left, R.anim.smartisan_slide_out_right);
         } else {
             super.setContentView(R.layout.settings_base_layout);
             if (!isAnySetupWizard) {
@@ -189,8 +193,23 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
     @Override
     public void setActionBar(@androidx.annotation.Nullable Toolbar toolbar) {
         super.setActionBar(toolbar);
-
         mToolbar = toolbar;
+        final ActionBar actionBar = getActionBar();
+        if (actionBar != null) {
+            actionBar.setDisplayShowTitleEnabled(false);
+            actionBar.setHomeAsUpIndicator(R.drawable.smartisan_back_btn_selector);
+        }
+    }
+
+    @Override
+    protected void onTitleChanged(CharSequence title, int color) {
+        super.onTitleChanged(title, color);
+        if (mSmartisanToolbarTitle != null) {
+            mSmartisanToolbarTitle.setText(title);
+            if (mToolbar != null) {
+                mToolbar.setTitle("");
+            }
+        }
     }
 
     @Override

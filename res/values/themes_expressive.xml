@@ -78,8 +78,11 @@
         <item name="notification_importance_button_border_color_selected">@androidprv:color/materialColorOnSecondaryContainer</item>
         <item name="notification_importance_button_foreground_color_selected">@androidprv:color/materialColorOnSecondaryContainer</item>
 
-        <!-- For AppCompat widgets, e.g. TextInputLayout -->
-        <item name="colorAccent">?android:attr/colorAccent</item>
+        <!-- Smartisan Blue accent & Smartisan 300ms horizontal push-slide animations -->
+        <item name="android:colorAccent">@color/smartisan_accent_blue</item>
+        <item name="colorAccent">@color/smartisan_accent_blue</item>
+        <item name="colorPrimary">@color/smartisan_accent_blue</item>
+        <item name="android:windowAnimationStyle">@style/SmartisanActivityAnimation</item>
     </style>
 
     <style name="Theme.Settings.Expressive.NoActionBar">
