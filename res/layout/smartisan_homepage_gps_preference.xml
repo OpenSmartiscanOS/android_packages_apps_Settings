@@ -54,6 +54,7 @@
     </LinearLayout>
 
     <com.google.android.material.materialswitch.MaterialSwitch
+    android:theme="@style/Theme.Material3.Light"
         android:id="@+id/smartisan_gps_switch"
         android:clickable="true"
         android:focusable="true"

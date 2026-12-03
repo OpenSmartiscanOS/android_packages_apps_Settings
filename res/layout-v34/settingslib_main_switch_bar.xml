@@ -33,6 +33,7 @@
             android:textColor="#CC000000" />
 
         <com.google.android.material.materialswitch.MaterialSwitch
+    android:theme="@style/Theme.Material3.Light"
             android:id="@android:id/switch_widget"
             style="@style/SettingslibMainSwitchStyle.Expressive" />
     </LinearLayout>
