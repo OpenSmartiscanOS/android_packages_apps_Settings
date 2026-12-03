@@ -30,7 +30,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.content.Context;
+import android.widget.TextView;
 import android.widget.Toolbar;
+import com.android.settings.smartisan.SmartisanUiHelper;
 
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
@@ -85,12 +88,18 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
     protected CollapsingToolbarLayout mCollapsingToolbarLayout;
     protected AppBarLayout mAppBarLayout;
     private Toolbar mToolbar;
+    @Nullable private TextView mSmartisanToolbarTitle;
 
     private CollapsingToolbarDelegate mToolbardelegate;
 
     @Override
     public CategoryMixin getCategoryMixin() {
         return mCategoryMixin;
+    }
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(SmartisanUiHelper.wrapLightContext(newBase));
     }
 
     @Override
@@ -122,7 +131,6 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
         }
         final long startTime = System.currentTimeMillis();
         if (!isAnySetupWizard) {
-            Utils.setupEdgeToEdge(this);
             hideInternalActionBar();
         }
         getLifecycle().addObserver(new HideNonSystemOverlayMixin(this));
@@ -137,15 +145,16 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
         }
 
         if (isToolbarEnabled() && !isAnySetupWizard) {
-            int resId = SettingsThemeHelper.isExpressiveTheme(getApplicationContext())
-                    ? EXPRESSIVE_LAYOUT_ID : COLLAPSING_LAYOUT_ID;
-            super.setContentView(resId);
-            mCollapsingToolbarLayout =
-                    findViewById(com.android.settingslib.collapsingtoolbar.R.id.collapsing_toolbar);
+            super.setContentView(R.layout.smartisan_subsettings_base_layout);
+            mCollapsingToolbarLayout = null;
             mAppBarLayout = findViewById(R.id.app_bar);
-            getToolbarDelegate().initCollapsingToolbar(mCollapsingToolbarLayout, mAppBarLayout);
+            mSmartisanToolbarTitle = findViewById(R.id.smartisan_toolbar_title);
+            SmartisanUiHelper.setupSmartisanSubSettingsEdgeToEdge(this, mAppBarLayout);
         } else {
             super.setContentView(R.layout.settings_base_layout);
+            if (!isAnySetupWizard) {
+                SmartisanUiHelper.setupSmartisanSubSettingsEdgeToEdge(this, null);
+            }
         }
 
         if (isAnySetupWizard) {
@@ -159,6 +168,7 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
             return;
         }
         setActionBar(toolbar);
+        SmartisanUiHelper.configureSmartisanToolbar(toolbar, mSmartisanToolbarTitle, getTitle());
 
         getToolbarDelegate().initToolbarPrimaryButton(
                 findViewById(com.android.settingslib.collapsingtoolbar.R.id.primary_button));
@@ -241,13 +251,26 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
         if (mCollapsingToolbarLayout != null) {
             mCollapsingToolbarLayout.setTitle(title);
         }
+        if (mSmartisanToolbarTitle != null) {
+            mSmartisanToolbarTitle.setText(title);
+            if (mToolbar != null) {
+                mToolbar.setTitle("");
+            }
+        }
     }
 
     @Override
     public void setTitle(int titleId) {
-        super.setTitle(getText(titleId));
+        CharSequence text = getText(titleId);
+        super.setTitle(text);
         if (mCollapsingToolbarLayout != null) {
-            mCollapsingToolbarLayout.setTitle(getText(titleId));
+            mCollapsingToolbarLayout.setTitle(text);
+        }
+        if (mSmartisanToolbarTitle != null) {
+            mSmartisanToolbarTitle.setText(text);
+            if (mToolbar != null) {
+                mToolbar.setTitle("");
+            }
         }
     }
 

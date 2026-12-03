@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true"
+        android:outlineAmbientShadowColor="@android:color/transparent"
+        android:outlineSpotShadowColor="@android:color/transparent"
+        android:background="#FFFFFF"
+        android:touchscreenBlocksFocus="false"
+        app:elevation="0dp"
+        app:expanded="false"
+        android:theme="@style/SettingsLibTheme.CollapsingToolbar.Expressive">
+
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/collapsing_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/smartisan_titlebar_height"
+            android:background="@drawable/smartisan_title_bar_bg"
+            app:toolbarId="@id/action_bar"
+            app:maxLines="1"
+            app:collapsedTitleGravity="center"
+            app:expandedTitleGravity="center"
+            style="@style/SettingsLibCollapsingToolbarLayoutStyle.Expressive">
+
+            <Toolbar
+                android:id="@+id/action_bar"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/smartisan_titlebar_height"
+                android:navigationIcon="@drawable/smartisan_back_btn_selector"
+                android:theme="?android:attr/actionBarTheme"
+                android:transitionName="shared_element_view"
+                android:nextFocusForward="@+id/content_frame"
+                android:touchscreenBlocksFocus="false"
+                app:layout_collapseMode="pin">
+
+                <include layout="@layout/settingslib_expressive_toolbar_buttons" />
+            </Toolbar>
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <FrameLayout
+        android:id="@+id/content_frame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/smartisan_background"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+    <include layout="@layout/settingslib_expressive_floating_toolbar_layout" />
+</merge>

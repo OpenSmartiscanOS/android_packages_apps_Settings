@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="smartisan_titlebar_height">48dp</dimen>
+    <dimen name="smartisan_card_corner_radius">10dp</dimen>
+    <dimen name="smartisan_card_margin_horizontal">12dp</dimen>
+    <dimen name="smartisan_group_gap">12dp</dimen>
+    <dimen name="smartisan_item_min_height">60dp</dimen>
+    <dimen name="settingslib_preference_corner_radius">10dp</dimen>
+</resources>

@@ -21,6 +21,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.annotation.VisibleForTesting
+import com.android.settings.smartisan.SmartisanUiHelper
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settingslib.core.lifecycle.HideNonSystemOverlayMixin
 import com.android.settingslib.spa.framework.BrowseActivity
@@ -33,8 +34,13 @@ class SpaActivity : BrowseActivity() {
     override fun isPageEnabled(page: SettingsPage) =
         super.isPageEnabled(page) && !isSuwAndPageBlocked(page.sppName)
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(SmartisanUiHelper.wrapLightContext(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SmartisanUiHelper.applyLightSystemBars(this)
         lifecycle.addObserver(HideNonSystemOverlayMixin(this))
     }
 
