@@ -177,6 +177,7 @@
 
         <!-- Settings -->
         <activity android:name=".homepage.SettingsHomepageActivity"
+                  android:screenOrientation="portrait"
                   android:label="@string/settings_label_launcher"
                   android:theme="@style/Theme.Settings.Home"
                   android:taskAffinity="com.android.settings.root"
@@ -268,6 +269,7 @@
                   android:theme="@*android:style/Theme.DeviceDefault.Dialog.Alert.DayNight"/>
 
         <activity android:name=".SubSettings"
+                  android:screenOrientation="portrait"
                   android:exported="false"
                   android:theme="@style/Theme.SubSettings"
                   android:knownActivityEmbeddingCerts="@array/config_known_host_certs"
@@ -6051,6 +6053,7 @@
 
             <activity
             android:name=".smartisan.SmartisanSearchActivity"
+                  android:screenOrientation="portrait"
             android:exported="false"
             android:theme="@style/Theme.SubSettings.Expressive"
             android:windowSoftInputMode="adjustResize" />

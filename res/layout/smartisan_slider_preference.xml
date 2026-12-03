@@ -7,14 +7,16 @@
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:background="@drawable/settingslib_round_background_stateful"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp"
     android:clipToPadding="false"
     android:baselineAligned="false">
 
     <ImageView
         android:id="@+id/smartisan_slider_left_icon"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
-        android:layout_marginEnd="10dp"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginEnd="6dp"
         android:contentDescription="@null"
         android:scaleType="centerInside" />
 
@@ -23,10 +25,10 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:maxHeight="4dp"
-        android:minHeight="4dp"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
+        android:maxHeight="10dp"
+        android:minHeight="10dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
         android:progressDrawable="@drawable/smartisan_seekbar_progress"
         android:thumb="@drawable/smartisan_seekbar_thumb"
         android:splitTrack="false"
@@ -36,9 +38,9 @@
 
     <ImageView
         android:id="@+id/smartisan_slider_right_icon"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
-        android:layout_marginStart="10dp"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="6dp"
         android:contentDescription="@null"
         android:scaleType="centerInside" />
 </com.android.settingslib.widget.DrawableStateLinearLayout>

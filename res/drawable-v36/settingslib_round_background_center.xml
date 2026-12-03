@@ -1,37 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_enabled="true" android:state_pressed="true">
-        <layer-list android:paddingStart="28dp" android:paddingEnd="28dp">
-            <item android:left="12dp" android:right="12dp">
-                <shape android:shape="rectangle">
-                    <gradient android:angle="270" android:startColor="#7097EE" android:endColor="#4C75E6" />
-                    <stroke android:width="0.5dp" android:color="#3256DA" />
-                </shape>
-            </item>
-        </layer-list>
+        <inset android:insetLeft="6dp" android:insetRight="6dp" android:drawable="@drawable/smartisan_card_mid_pressed" />
     </item>
     <item android:state_enabled="true" android:state_focused="true">
-        <layer-list android:paddingStart="28dp" android:paddingEnd="28dp">
-            <item android:left="12dp" android:right="12dp">
-                <shape android:shape="rectangle">
-                    <gradient android:angle="270" android:startColor="#7097EE" android:endColor="#4C75E6" />
-                    <stroke android:width="0.5dp" android:color="#3256DA" />
-                </shape>
-            </item>
-        </layer-list>
+        <inset android:insetLeft="6dp" android:insetRight="6dp" android:drawable="@drawable/smartisan_card_mid_pressed" />
     </item>
     <item>
-        <layer-list android:paddingStart="28dp" android:paddingEnd="28dp">
-            <item android:left="12dp" android:right="12dp">
-                <shape android:shape="rectangle">
-                    <solid android:color="#18000000" />
-                </shape>
-            </item>
-            <item android:left="12.5dp" android:right="12.5dp" android:top="0dp" android:bottom="0.5dp">
-                <shape android:shape="rectangle">
-                    <solid android:color="#FFFFFF" />
-                </shape>
-            </item>
-        </layer-list>
+        <inset android:insetLeft="6dp" android:insetRight="6dp" android:drawable="@drawable/smartisan_card_mid" />
     </item>
 </selector>
