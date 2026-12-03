@@ -254,16 +254,7 @@ class SmartisanTopLevelMobileDataController(
 
     override fun handlePreferenceTreeClick(preference: Preference): Boolean {
         if (!TextUtils.equals(preference.key, preferenceKey)) return false
-        val hasSims = try {
-            !subscriptionManager?.activeSubscriptionInfoList.isNullOrEmpty()
-        } catch (_: Exception) {
-            false
-        }
-        val dest = if (hasSims) {
-            MobileNetworkListFragment::class.java.name
-        } else {
-            NetworkDashboardFragment::class.java.name
-        }
+        val dest = SmartisanMobileDataFragment::class.java.name
         SubSettingLauncher(mContext)
             .setDestination(dest)
             .setSourceMetricsCategory(metricsCategory)

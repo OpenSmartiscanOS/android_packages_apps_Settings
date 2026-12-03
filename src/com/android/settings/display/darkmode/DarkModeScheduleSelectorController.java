@@ -105,8 +105,7 @@ public class DarkModeScheduleSelectorController extends BasePreferenceController
         }
         if (newMode == mPreference.findIndexOfValue(
                 mContext.getString(R.string.dark_ui_auto_mode_never))) {
-            boolean active = (mContext.getResources().getConfiguration().uiMode
-                    & Configuration.UI_MODE_NIGHT_YES) != 0;
+            boolean active = com.android.settings.smartisan.SmartisanUiHelper.isSystemDarkMode(mContext);
             int mode = active ? UiModeManager.MODE_NIGHT_YES
                     : UiModeManager.MODE_NIGHT_NO;
             mUiModeManager.setNightMode(mode);

@@ -112,8 +112,7 @@ public class ForceInvertPreferenceController extends BasePreferenceController
     }
 
     private boolean isNightMode() {
-        return (mContext.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        return com.android.settings.smartisan.SmartisanUiHelper.isSystemDarkMode(mContext);
     }
 
     @Override

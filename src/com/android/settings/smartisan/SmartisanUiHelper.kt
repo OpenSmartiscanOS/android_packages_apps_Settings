@@ -1,6 +1,8 @@
 package com.android.settings.smartisan
 
 import android.app.Activity
+import android.app.UiModeManager
+import android.provider.Settings
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color
@@ -15,6 +17,26 @@ import androidx.recyclerview.widget.RecyclerView
 import com.android.settings.R
 
 object SmartisanUiHelper {
+
+    @JvmStatic
+    fun isSystemDarkMode(context: Context): Boolean {
+        val appUiMode = context.applicationContext.resources.configuration.uiMode
+        if ((appUiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES) {
+            return true
+        }
+        val umm = context.getSystemService(UiModeManager::class.java)
+        return umm != null && umm.nightMode == UiModeManager.MODE_NIGHT_YES
+    }
+
+    @JvmStatic
+    fun setUnifiedDarkMode(context: Context, enabled: Boolean) {
+        val umm = context.getSystemService(UiModeManager::class.java)
+        umm?.setNightModeActivated(enabled)
+        try {
+            // Keep Smartisan dark navbar chrome synced with A16 system dark theme
+            Settings.Global.putInt(context.contentResolver, "navigationbar_theme", if (enabled) 1 else 0)
+        } catch (_: Exception) {}
+    }
 
     @JvmStatic
     fun applySmartisanFont(view: View?) {

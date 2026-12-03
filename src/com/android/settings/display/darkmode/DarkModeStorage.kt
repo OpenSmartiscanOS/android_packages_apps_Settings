@@ -46,10 +46,10 @@ class DarkModeStorage(private val context: Context) :
     override fun <T : Any> getValue(key: String, valueType: Class<T>) = context.isDarkMode() as T
 
     private fun Context.isDarkMode() =
-        (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_YES) != 0
+        com.android.settings.smartisan.SmartisanUiHelper.isSystemDarkMode(this)
 
     override fun <T : Any> setValue(key: String, valueType: Class<T>, value: T?) {
-        context.getSystemService(UiModeManager::class.java)?.setNightModeActivated(value as Boolean)
+        com.android.settings.smartisan.SmartisanUiHelper.setUnifiedDarkMode(context, value as Boolean)
     }
 
     override fun onFirstObserverAdded() {

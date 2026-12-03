@@ -45,24 +45,23 @@ public class DarkModeActivationPreferenceController extends BasePreferenceContro
 
     @Override
     public final void updateState(Preference preference) {
-        final boolean active = (mContext.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_YES) != 0;
+        final boolean active = com.android.settings.smartisan.SmartisanUiHelper.isSystemDarkMode(mContext);
         ((MainSwitchPreference) preference).setChecked(active);
     }
 
     @Override
     public CharSequence getSummary() {
-        final boolean isActivated = (mContext.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_YES) != 0;
+        final boolean isActivated = com.android.settings.smartisan.SmartisanUiHelper.isSystemDarkMode(mContext);
         return AutoDarkTheme.getStatus(mContext, isActivated);
     }
 
     @Override
     public boolean onPreferenceChange(@NonNull Preference preference, @NonNull Object newValue) {
         mMetricsFeatureProvider.logClickedPreference(preference, getMetricsCategory());
-        final boolean active = (mContext.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_YES) != 0;
-        mUiModeManager.setNightModeActivated(!active);
+        final boolean enable = (newValue instanceof Boolean)
+                ? (Boolean) newValue
+                : !com.android.settings.smartisan.SmartisanUiHelper.isSystemDarkMode(mContext);
+        com.android.settings.smartisan.SmartisanUiHelper.setUnifiedDarkMode(mContext, enable);
         return true;
     }
 

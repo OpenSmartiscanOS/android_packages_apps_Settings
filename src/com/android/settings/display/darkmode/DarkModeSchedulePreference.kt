@@ -98,9 +98,7 @@ class DarkModeSchedulePreference(
 
         when (newValue) {
             context.getString(R.string.dark_ui_auto_mode_never) -> {
-                val active =
-                    (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_YES) !=
-                        0
+                val active = com.android.settings.smartisan.SmartisanUiHelper.isSystemDarkMode(context)
                 uiModeManager.nightMode =
                     if (active) UiModeManager.MODE_NIGHT_YES else UiModeManager.MODE_NIGHT_NO
             }

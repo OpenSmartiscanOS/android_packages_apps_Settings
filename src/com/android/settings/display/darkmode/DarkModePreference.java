@@ -50,8 +50,7 @@ public class DarkModePreference extends PrimarySwitchPreference {
             Runnable callback = () -> {
                 PowerManager powerManager = context.getSystemService(PowerManager.class);
                 final boolean batterySaver = powerManager.isPowerSaveMode();
-                final boolean active = (context.getResources().getConfiguration().uiMode
-                        & Configuration.UI_MODE_NIGHT_YES) != 0;
+                final boolean active = com.android.settings.smartisan.SmartisanUiHelper.isSystemDarkMode(context);
                 setSwitchEnabled(!batterySaver);
                 updateSummary(batterySaver, active);
             };

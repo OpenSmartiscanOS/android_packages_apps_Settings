@@ -312,7 +312,7 @@
         android:key="top_level_language_flags_category">
 
         <com.android.settings.smartisan.SmartisanLanguageFlagsPreference
-            android:fragment="com.android.settings.localepicker.LocaleListEditor"
+            android:fragment="com.android.settings.language.LanguageAndRegionSettings"
             android:key="top_level_language_flags"
             android:order="0" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>

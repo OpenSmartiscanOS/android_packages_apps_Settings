@@ -26,7 +26,7 @@
         <Preference
             android:key="phone_language"
             android:title="@string/system_language"
-            android:fragment="com.android.settings.localepicker.LocaleListEditor"
+            android:fragment="com.android.settings.language.LanguageAndRegionSettings"
             settings:controller="com.android.settings.language.PhoneLanguagePreferenceController" />
 
         <Preference

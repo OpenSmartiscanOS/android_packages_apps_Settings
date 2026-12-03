@@ -121,7 +121,9 @@ public class LocaleDialogFragment extends InstrumentedDialogFragment {
         }
 
         mShouldKeepDialog = true;
-        LanguageAndRegionSettings parentFragment = (LanguageAndRegionSettings) getParentFragment();
+        androidx.fragment.app.Fragment rawParent = getParentFragment();
+        LanguageAndRegionSettings parentFragment = (rawParent instanceof LanguageAndRegionSettings)
+                ? (LanguageAndRegionSettings) rawParent : null;
         LocaleDialogController controller = getLocaleDialogController(getContext(), this,
                 parentFragment);
         LocaleDialogController.DialogContent dialogContent = controller.getDialogContent();
