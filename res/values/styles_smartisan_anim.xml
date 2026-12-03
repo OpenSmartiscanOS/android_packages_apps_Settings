@@ -13,4 +13,9 @@
         <item name="android:activityCloseEnterAnimation">@anim/smartisan_stay</item>
         <item name="android:activityCloseExitAnimation">@anim/smartisan_slide_down_out</item>
     </style>
+
+    <style name="SmartisanHiddenToolbarTitle">
+        <item name="android:textSize">0sp</item>
+        <item name="android:textColor">@android:color/transparent</item>
+    </style>
 </resources>

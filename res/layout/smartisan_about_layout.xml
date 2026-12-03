@@ -14,17 +14,21 @@
         android:orientation="vertical">
 
         <!-- Hero Smartisan OS Logo Card (exact A11 about_settings_layout.xml) -->
-        <FrameLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="196dp"
+            android:layout_height="wrap_content"
             android:layout_marginHorizontal="12dp"
             android:background="@drawable/settingslib_expressive_switch_bar_bg"
-            android:padding="12dp">
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="12dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="14dp">
 
             <ImageView
                 android:id="@+id/smartisan_about_logo"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="176dp"
                 android:contentDescription="@null"
                 android:scaleType="centerInside"
                 android:src="@drawable/smartisan_about_logo" />
@@ -33,12 +37,11 @@
                 android:id="@+id/smartisan_about_os_caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="bottom|center_horizontal"
-                android:layout_marginBottom="10dp"
+                android:layout_marginTop="4dp"
                 android:fontFamily="sans-serif"
-                android:textColor="#99000000"
+                android:textColor="#88000000"
                 android:textSize="11.5sp" />
-        </FrameLayout>
+        </LinearLayout>
 
         <!-- Interactive Info Card -->
         <LinearLayout

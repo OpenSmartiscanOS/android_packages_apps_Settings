@@ -206,8 +206,17 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
         super.onTitleChanged(title, color);
         if (mSmartisanToolbarTitle != null) {
             mSmartisanToolbarTitle.setText(title);
+            final ActionBar ab = getActionBar();
+            if (ab != null) {
+                ab.setDisplayShowTitleEnabled(false);
+            }
             if (mToolbar != null) {
-                mToolbar.setTitle("");
+                mToolbar.setTitle((CharSequence) null);
+                mToolbar.post(() -> {
+                    if (mToolbar != null) {
+                        mToolbar.setTitle((CharSequence) null);
+                    }
+                });
             }
         }
     }

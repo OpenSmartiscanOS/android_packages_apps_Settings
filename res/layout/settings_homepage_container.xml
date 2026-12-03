@@ -6,6 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:clipChildren="true"
+    android:clipToPadding="true"
     android:background="@drawable/smartisan_background">
 
     <com.google.android.material.appbar.AppBarLayout
@@ -13,6 +15,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#FFFFFF"
+        android:translationZ="4dp"
         android:outlineAmbientShadowColor="@android:color/transparent"
         android:outlineSpotShadowColor="@android:color/transparent"
         app:elevation="0dp"
@@ -66,12 +69,16 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:clipChildren="true"
+        android:clipToPadding="true">
 
         <androidx.core.widget.NestedScrollView
             android:id="@+id/main_content_scrollable_container"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:clipChildren="true"
+            android:clipToPadding="true"
             android:overScrollMode="always">
 
             <LinearLayout

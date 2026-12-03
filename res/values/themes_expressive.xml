@@ -82,6 +82,8 @@
         <item name="android:colorAccent">@color/smartisan_accent_blue</item>
         <item name="colorAccent">@color/smartisan_accent_blue</item>
         <item name="colorPrimary">@color/smartisan_accent_blue</item>
+        <item name="android:colorControlActivated">@color/smartisan_accent_blue</item>
+        <item name="colorControlActivated">@color/smartisan_accent_blue</item>
         <item name="android:windowAnimationStyle">@style/SmartisanActivityAnimation</item>
     </style>
 

@@ -6,6 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:clipChildren="true"
+    android:clipToPadding="true"
     android:background="@drawable/smartisan_background">
 
     <com.google.android.material.appbar.AppBarLayout
@@ -13,6 +15,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="#FFFFFF"
+        android:translationZ="4dp"
         android:outlineAmbientShadowColor="@android:color/transparent"
         android:outlineSpotShadowColor="@android:color/transparent"
         android:touchscreenBlocksFocus="false"
@@ -31,6 +34,7 @@
                 android:contentInsetStartWithNavigation="0dp"
                 android:navigationIcon="@drawable/smartisan_back_btn_selector"
                 android:titleTextColor="@android:color/transparent"
+                android:titleTextAppearance="@style/SmartisanHiddenToolbarTitle"
                 android:subtitleTextColor="@android:color/transparent"
                 android:theme="?android:attr/actionBarTheme"
                 android:transitionName="shared_element_view"
@@ -58,7 +62,9 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:clipChildren="true"
+        android:clipToPadding="true">
 
         <FrameLayout
             android:id="@+id/content_frame"

@@ -29,7 +29,10 @@
         android:paddingEnd="10dp"
         android:progressDrawable="@drawable/smartisan_seekbar_progress"
         android:thumb="@drawable/smartisan_seekbar_thumb"
-        android:splitTrack="false" />
+        android:splitTrack="false"
+        android:thumbTint="@null"
+        android:progressTint="@null"
+        android:progressBackgroundTint="@null" />
 
     <ImageView
         android:id="@+id/smartisan_slider_right_icon"
