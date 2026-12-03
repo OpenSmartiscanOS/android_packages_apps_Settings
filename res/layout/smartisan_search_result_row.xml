@@ -12,26 +12,29 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        android:duplicateParentState="true"
         android:orientation="vertical"
         android:paddingVertical="12dp">
 
         <TextView
             android:id="@+id/smartisan_search_item_title"
+            android:duplicateParentState="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:singleLine="true"
-            android:textColor="@color/smartisan_text_primary"
+            android:textColor="@color/smartisan_item_title_color"
             android:textSize="16sp" />
 
         <TextView
             android:id="@+id/smartisan_search_item_sub"
+            android:duplicateParentState="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:ellipsize="end"
             android:singleLine="true"
-            android:textColor="@color/smartisan_text_secondary"
+            android:textColor="@color/smartisan_item_summary_color"
             android:textSize="12.5sp" />
     </LinearLayout>
 
@@ -40,5 +43,6 @@
         android:layout_height="24dp"
         android:contentDescription="@null"
         android:scaleType="centerInside"
-        android:src="@drawable/smartisan_ic_arrow" />
+        android:duplicateParentState="true"
+        android:src="@drawable/smartisan_sel_arrow" />
 </LinearLayout>

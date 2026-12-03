@@ -32,14 +32,14 @@
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/smartisan_titlebar_height"
-                android:background="@drawable/smartisan_title_bar_bg">
+                android:background="@drawable/smartisan_title_bar_9patch">
 
                 <TextView
                     android:id="@+id/smartisan_homepage_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/smartisan_compact_medium_family"
                     android:text="@string/settings_label"
                     android:textColor="@color/smartisan_title_bar_text"
                     android:textSize="18sp" />

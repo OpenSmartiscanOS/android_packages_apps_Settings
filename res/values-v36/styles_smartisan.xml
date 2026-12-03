@@ -1,10 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- Smartisan_Compact Font on ALL SettingsLib TextAppearances -->
+    <style name="TextAppearance.SettingsLib.DisplaySmall" parent="@android:style/TextAppearance.DeviceDefault.Headline">
+        <item name="android:fontFamily">@font/smartisan_compact</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="TextAppearance.SettingsLib.HeadlineMedium" parent="@android:style/TextAppearance.DeviceDefault.Headline">
+        <item name="android:fontFamily">@font/smartisan_compact</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="TextAppearance.SettingsLib.HeadlineSmall" parent="@android:style/TextAppearance.DeviceDefault.Headline">
+        <item name="android:fontFamily">@font/smartisan_compact</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="TextAppearance.SettingsLib.TitleLarge" parent="@android:style/TextAppearance.DeviceDefault.Headline">
+        <item name="android:fontFamily">@font/smartisan_compact_medium_family</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="TextAppearance.SettingsLib.TitleLarge.Emphasized" parent="TextAppearance.SettingsLib.TitleLarge" />
+    <style name="TextAppearance.SettingsLib.TitleMedium" parent="@android:style/TextAppearance.DeviceDefault.Medium">
+        <item name="android:fontFamily">@font/smartisan_compact</item>
+        <item name="android:textSize">16.5sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="TextAppearance.SettingsLib.TitleMedium.Emphasized" parent="TextAppearance.SettingsLib.TitleMedium">
+        <item name="android:fontFamily">@font/smartisan_compact_medium_family</item>
+    </style>
+    <style name="TextAppearance.SettingsLib.TitleSmall" parent="@android:style/TextAppearance.DeviceDefault.Medium">
+        <item name="android:fontFamily">@font/smartisan_compact_medium_family</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="TextAppearance.SettingsLib.BodyLarge" parent="@android:style/TextAppearance.DeviceDefault">
+        <item name="android:fontFamily">@font/smartisan_compact</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="TextAppearance.SettingsLib.BodyMedium" parent="@android:style/TextAppearance.DeviceDefault">
+        <item name="android:fontFamily">@font/smartisan_compact</item>
+        <item name="android:textSize">13.5sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="TextAppearance.SettingsLib.BodySmall" parent="@android:style/TextAppearance.DeviceDefault">
+        <item name="android:fontFamily">@font/smartisan_compact</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="TextAppearance.SettingsLib.LabelLarge" parent="@android:style/TextAppearance.DeviceDefault.Medium">
+        <item name="android:fontFamily">@font/smartisan_compact_medium_family</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="TextAppearance.SettingsLib.LabelMedium" parent="@android:style/TextAppearance.DeviceDefault.Medium">
+        <item name="android:fontFamily">@font/smartisan_compact</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
     <style name="SettingslibSwitchStyle.Expressive" parent="Widget.Material3.CompoundButton.MaterialSwitch">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:minWidth">52dp</item>
-        <item name="android:minHeight">30dp</item>
         <item name="android:background">@null</item>
         <item name="android:clickable">false</item>
         <item name="android:focusable">false</item>
@@ -12,12 +71,6 @@
         <item name="showText">false</item>
         <item name="android:textOn"></item>
         <item name="android:textOff"></item>
-        <item name="android:thumb">@drawable/smartisan_switch_thumb</item>
-        <item name="track">@drawable/smartisan_switch_track</item>
-        <item name="thumbTint">@null</item>
-        <item name="trackTint">@null</item>
-        <item name="thumbIcon">@null</item>
-        <item name="trackDecoration">@null</item>
     </style>
 
     <style name="SettingslibMainSwitchStyle.Expressive" parent="SettingslibSwitchStyle.Expressive">
@@ -64,9 +117,9 @@
         <item name="android:layout_gravity">start</item>
         <item name="android:textAlignment">viewStart</item>
         <item name="android:maxLines">2</item>
-        <item name="android:fontFamily">sans-serif</item>
-        <item name="android:textSize">16sp</item>
-        <item name="android:textColor">#CC000000</item>
+        <item name="android:fontFamily">@font/smartisan_compact</item>
+        <item name="android:textSize">16.5sp</item>
+        <item name="android:textColor">@color/smartisan_item_title_color</item>
         <item name="android:ellipsize">end</item>
     </style>
 
@@ -77,18 +130,19 @@
         <item name="android:layout_alignStart">@android:id/title</item>
         <item name="android:layout_gravity">start</item>
         <item name="android:textAlignment">viewStart</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/smartisan_compact</item>
         <item name="android:textSize">13sp</item>
-        <item name="android:textColor">#80000000</item>
+        <item name="android:textColor">@color/smartisan_item_summary_color</item>
         <item name="android:layout_marginTop">2dp</item>
         <item name="android:maxLines">10</item>
     </style>
 
+    <!-- Authentic Smartisan Engraved Section Header Style -->
     <style name="ExpressivePreferenceCategoryRootLayoutStyle">
-        <item name="android:paddingLeft">20dp</item>
-        <item name="android:paddingStart">20dp</item>
-        <item name="android:paddingRight">20dp</item>
-        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingLeft">22dp</item>
+        <item name="android:paddingStart">22dp</item>
+        <item name="android:paddingRight">22dp</item>
+        <item name="android:paddingEnd">22dp</item>
         <item name="android:paddingTop">14dp</item>
         <item name="android:paddingBottom">6dp</item>
         <item name="android:background">@null</item>
@@ -101,9 +155,63 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_gravity">start</item>
         <item name="android:textAlignment">viewStart</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/smartisan_compact_medium_family</item>
+        <item name="android:textSize">13.5sp</item>
         <item name="android:textColor">#80000000</item>
+        <item name="android:shadowColor">#2DFFFFFF</item>
+        <item name="android:shadowDy">2.0</item>
+        <item name="android:shadowRadius">0.1</item>
+    </style>
+
+    <!-- Smartisan Clean Flat Dialog Buttons (replaces Material 3 Teal Pill Buttons!) -->
+    <style name="Widget.SettingsLib.DialogWindowTitle" parent="@android:style/TextAppearance.Material.DialogWindowTitle">
+        <item name="android:fontFamily">@font/smartisan_compact_medium_family</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">#CC000000</item>
+    </style>
+
+    <style name="Widget.SettingsLib.DialogButton" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:fontFamily">@font/smartisan_compact_medium_family</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">#666666</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:paddingHorizontal">16dp</item>
+    </style>
+
+    <style name="Widget.SettingsLib.DialogButton.Filled" parent="Widget.SettingsLib.DialogButton">
+        <item name="android:textColor">#5079D9</item>
+    </style>
+
+    <style name="Widget.SettingsLib.DialogButton.Outline" parent="Widget.SettingsLib.DialogButton">
+        <item name="android:textColor">#666666</item>
+    </style>
+
+    <style name="Theme.AlertDialog.SettingsLib.Expressive" parent="@style/Theme.AppCompat.Light.Dialog.Alert">
+        <item name="colorAccent">#5079D9</item>
+        <item name="android:colorAccent">#5079D9</item>
+        <item name="android:colorBackground">#FFFFFF</item>
+        <item name="android:windowBackground">@drawable/smartisan_dialog_bg</item>
+        <item name="dialogCornerRadius">10dp</item>
+        <item name="android:fontFamily">@font/smartisan_compact</item>
+        <item name="fontFamily">@font/smartisan_compact</item>
+        <item name="android:windowTitleStyle">@style/Widget.SettingsLib.DialogWindowTitle</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.SettingsLib.DialogButton.Filled</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.SettingsLib.DialogButton.Outline</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.SettingsLib.DialogButton</item>
+    </style>
+
+    <style name="Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive" parent="@android:style/Theme.DeviceDefault.Light.Dialog.Alert">
+        <item name="android:colorAccent">#5079D9</item>
+        <item name="android:colorBackground">#FFFFFF</item>
+        <item name="android:windowBackground">@drawable/smartisan_dialog_bg</item>
+        <item name="android:dialogCornerRadius">10dp</item>
+        <item name="android:fontFamily">@font/smartisan_compact</item>
+        <item name="android:windowTitleStyle">@style/Widget.SettingsLib.DialogWindowTitle</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/Widget.SettingsLib.DialogButton.Filled</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/Widget.SettingsLib.DialogButton.Outline</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/Widget.SettingsLib.DialogButton</item>
     </style>
 
     <style name="SettingsLibCollapsingToolbarLayoutStyle.Expressive">
@@ -112,15 +220,11 @@
         <item name="expandedTitleTextColor">#99000000</item>
     </style>
 
-    <style name="SettingsLibCollapsingToolbarTitle.Collapsed" parent="@style/TextAppearance.SettingsLib.TitleLarge">
+    <style name="SettingsLibCollapsingToolbarTitle.Collapsed" parent="TextAppearance.SettingsLib.TitleLarge">
         <item name="android:textSize">18dp</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/smartisan_compact_medium_family</item>
         <item name="android:textColor">#99000000</item>
     </style>
 
-    <style name="SettingsLibCollapsingToolbarTitle.Expanded" parent="@style/TextAppearance.SettingsLib.TitleLarge">
-        <item name="android:textSize">18dp</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textColor">#99000000</item>
-    </style>
+    <style name="SettingsLibCollapsingToolbarTitle.Expanded" parent="SettingsLibCollapsingToolbarTitle.Collapsed" />
 </resources>

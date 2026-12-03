@@ -4,10 +4,13 @@ import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color
+import android.graphics.Typeface
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowInsetsController
 import android.widget.TextView
 import android.widget.Toolbar
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -15,6 +18,46 @@ import androidx.recyclerview.widget.RecyclerView
 import com.android.settings.R
 
 object SmartisanUiHelper {
+
+    @Volatile private var regularTypeface: Typeface? = null
+    @Volatile private var mediumTypeface: Typeface? = null
+    @Volatile private var boldTypeface: Typeface? = null
+
+    @JvmStatic
+    fun getSmartisanTypeface(context: Context, weightStyle: Int): Typeface? {
+        if (regularTypeface == null) {
+            synchronized(this) {
+                if (regularTypeface == null) {
+                    try {
+                        regularTypeface = ResourcesCompat.getFont(context, R.font.smartisan_compact_regular)
+                        mediumTypeface = ResourcesCompat.getFont(context, R.font.smartisan_compact_medium)
+                        boldTypeface = ResourcesCompat.getFont(context, R.font.smartisan_compact_bold)
+                    } catch (_: Exception) {}
+                }
+            }
+        }
+        return when (weightStyle) {
+            Typeface.BOLD -> boldTypeface ?: mediumTypeface ?: regularTypeface
+            else -> regularTypeface
+        }
+    }
+
+    @JvmStatic
+    fun applySmartisanFont(view: View?) {
+        if (view == null) return
+        if (view is TextView) {
+            val cur = view.typeface
+            val style = if (cur != null && cur.isBold) Typeface.BOLD else Typeface.NORMAL
+            val tf = getSmartisanTypeface(view.context, style)
+            if (tf != null && cur !== tf) {
+                view.typeface = tf
+            }
+        } else if (view is ViewGroup) {
+            for (i in 0 until view.childCount) {
+                applySmartisanFont(view.getChildAt(i))
+            }
+        }
+    }
 
     @JvmStatic
     fun wrapLightContext(base: Context): Context {
@@ -86,16 +129,16 @@ object SmartisanUiHelper {
             toolbar.setSubtitle("")
             toolbar.setNavigationIcon(R.drawable.smartisan_back_btn_selector)
         }
-        if (titleView != null && title != null) {
-            titleView.text = title
+        if (titleView != null) {
+            val tf = mediumTypeface ?: getSmartisanTypeface(titleView.context, Typeface.BOLD)
+            if (tf != null) titleView.typeface = tf
+            if (title != null) titleView.text = title
         }
     }
 
     @JvmStatic
     fun configureSmartisanRecyclerView(recyclerView: RecyclerView?) {
         if (recyclerView == null) return
-        // Remove SettingsBasePreferenceFragment$MarginItemDecoration (2dp vertical gap between
-        // items in the same card) so Smartisan cards render seamlessly with 1px inner dividers.
         for (i in recyclerView.itemDecorationCount - 1 downTo 0) {
             val dec = recyclerView.getItemDecorationAt(i)
             if (dec.javaClass.name.contains("MarginItemDecoration")) {
@@ -106,11 +149,19 @@ object SmartisanUiHelper {
         val topPad = (12 * density).toInt()
         val bottomPad = (24 * density).toInt()
         recyclerView.clipToPadding = false
+        recyclerView.overScrollMode = View.OVER_SCROLL_ALWAYS
+        recyclerView.edgeEffectFactory = SmartisanOverScrollEdgeEffectFactory()
         recyclerView.setPadding(
             recyclerView.paddingLeft,
             maxOf(recyclerView.paddingTop, topPad),
             recyclerView.paddingRight,
             maxOf(recyclerView.paddingBottom, bottomPad)
         )
+        recyclerView.addOnChildAttachStateChangeListener(object : RecyclerView.OnChildAttachStateChangeListener {
+            override fun onChildViewAttachedToWindow(view: View) {
+                applySmartisanFont(view)
+            }
+            override fun onChildViewDetachedFromWindow(view: View) {}
+        })
     }
 }

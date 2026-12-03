@@ -95,6 +95,7 @@ class SmartisanAboutFragment : InstrumentedFragment() {
         val buildRow = addSpecRow(inflater, specs, getString(R.string.build_number), Build.DISPLAY)
         buildRow.setOnClickListener { handleBuildNumberTap() }
 
+        SmartisanUiHelper.applySmartisanFont(root)
         return root
     }
 

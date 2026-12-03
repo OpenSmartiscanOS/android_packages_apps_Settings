@@ -38,7 +38,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:fontFamily="sans-serif"
+                android:fontFamily="@font/smartisan_compact"
                 android:textColor="#88000000"
                 android:textSize="11.5sp" />
         </LinearLayout>
@@ -67,8 +67,9 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:duplicateParentState="true"
                     android:text="@string/smartisan_about_device_status"
-                    android:textColor="@color/smartisan_text_primary"
+                    android:textColor="@color/smartisan_item_title_color"
                     android:textSize="16sp" />
 
                 <ImageView
@@ -76,7 +77,8 @@
                     android:layout_height="24dp"
                     android:contentDescription="@null"
                     android:scaleType="centerInside"
-                    android:src="@drawable/smartisan_ic_arrow" />
+                    android:duplicateParentState="true"
+                    android:src="@drawable/smartisan_sel_arrow" />
             </LinearLayout>
 
             <LinearLayout
@@ -96,19 +98,21 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:duplicateParentState="true"
                     android:text="@string/smartisan_about_device_name"
-                    android:textColor="@color/smartisan_text_primary"
+                    android:textColor="@color/smartisan_item_title_color"
                     android:textSize="16sp" />
 
                 <TextView
                     android:id="@+id/smartisan_about_device_name_value"
+                    android:duplicateParentState="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="4dp"
                     android:ellipsize="end"
                     android:maxWidth="160dp"
                     android:singleLine="true"
-                    android:textColor="@color/smartisan_text_secondary"
+                    android:textColor="@color/smartisan_item_summary_color"
                     android:textSize="13.5sp" />
 
                 <ImageView
@@ -116,7 +120,8 @@
                     android:layout_height="24dp"
                     android:contentDescription="@null"
                     android:scaleType="centerInside"
-                    android:src="@drawable/smartisan_ic_arrow" />
+                    android:duplicateParentState="true"
+                    android:src="@drawable/smartisan_sel_arrow" />
             </LinearLayout>
 
             <LinearLayout
@@ -136,8 +141,9 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:duplicateParentState="true"
                     android:text="@string/legal_information"
-                    android:textColor="@color/smartisan_text_primary"
+                    android:textColor="@color/smartisan_item_title_color"
                     android:textSize="16sp" />
 
                 <ImageView
@@ -145,7 +151,8 @@
                     android:layout_height="24dp"
                     android:contentDescription="@null"
                     android:scaleType="centerInside"
-                    android:src="@drawable/smartisan_ic_arrow" />
+                    android:duplicateParentState="true"
+                    android:src="@drawable/smartisan_sel_arrow" />
             </LinearLayout>
         </LinearLayout>
 
