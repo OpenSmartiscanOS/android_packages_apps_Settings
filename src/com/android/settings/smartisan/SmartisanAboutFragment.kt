@@ -162,7 +162,7 @@ class SmartisanAboutFragment : InstrumentedFragment() {
             DevelopmentSettingsEnabler.setDevelopmentSettingsEnabled(ctx, true)
             showToast(getString(R.string.show_dev_on))
         } else if (devTapCount <= 5) {
-            showToast(com.android.settingslib.utils.StringUtil.getIcuPluralsString(ctx, devTapCount, com.android.settingslib.R.string.show_dev_countdown))
+            showToast(com.android.settingslib.utils.StringUtil.getIcuPluralsString(ctx, devTapCount, R.string.show_dev_countdown_cm))
         }
     }
 
