@@ -44,7 +44,7 @@
     <string name="smartisan_menu_about">About this Phone</string>
 
     <string name="smartisan_airplane_info_title">Airplane Mode</string>
-    <string name="smartisan_airplane_info_message">When Airplane Mode is enabled, cellular network, mobile data, WLAN, and Bluetooth radios are turned off. You can re-enable WLAN or Bluetooth manually while Airplane Mode remains active.</string>
+    <string name="smartisan_airplane_info_message">This mode is designed for passengers to use during a flight, not for communications, so it is called airplane mode. When airplane mode is turned on, the status bar will display the /airplane/ icon, and cellular and data connections and Wi-Fi on your mobile device will be turned off. You will not be able to make calls, send or receive text messages, use cellular mobile data to surf the Internet, or enable personal hotspots.</string>
     <string name="smartisan_airplane_info_cd">Airplane Mode information</string>
     <string name="smartisan_language_flags_cd">System language quick switch</string>
 
@@ -147,4 +147,32 @@
 
     <string name="smartisan_search_hint">Search settings</string>
     <string name="smartisan_search_empty">No matching settings found</string>
+
+    <string name="smartisan_search_prompt">Enter Keywords to Search for...</string>
+    <string name="smartisan_menu_idea_pills">Idea Pills</string>
+    <string name="smartisan_menu_tnt">Smartisan TNT</string>
+    <string name="smartisan_bt_discoverable">Discoverable</string>
+    <string name="smartisan_bt_received_files">Received Files</string>
+    <string name="smartisan_bt_searching">Searching...</string>
+    <string name="smartisan_conn_personal_hotspot">Personal Hotspot</string>
+    <string name="smartisan_conn_usb_tethering">USB tethering</string>
+    <string name="smartisan_conn_usb_tethering_tips">USB connected, check to tether</string>
+    <string name="smartisan_conn_print_tips">Add and manage print devices</string>
+    <string name="smartisan_disp_auto_lock_tips">The screen will automatically lock 5 seconds after it turns off.</string>
+    <string name="smartisan_disp_status_bar_style">Status Bar Style</string>
+    <string name="smartisan_mobile_data_switch">Mobile Data</string>
+    <string name="smartisan_mobile_roaming">Data Roaming</string>
+    <string name="smartisan_mobile_apn">Access Point Names (APN)</string>
+    <string name="smartisan_mobile_data_usage">Data Usage</string>
+    <string name="smartisan_mobile_all_a16">All SIM &amp; Mobile Settings (A16)</string>
+    <string name="smartisan_mobile_sim_slot">SIM Card %1$d</string>
+    <string name="smartisan_mobile_no_sim">No SIM card inserted</string>
+    <string name="smartisan_theme_lockscreen">Lockscreen Wallpaper</string>
+    <string name="smartisan_theme_lockscreen_sub">Set a lock screen wallpaper</string>
+    <string name="smartisan_theme_launcher">Launcher Theme</string>
+    <string name="smartisan_theme_launcher_sub">Pick a Launcher theme</string>
+    <string name="smartisan_theme_page_anim">Page Animations</string>
+    <string name="smartisan_theme_page_anim_sub">Pick an animation</string>
+    <string name="smartisan_theme_app_icons">Application Icons</string>
+    <string name="smartisan_theme_app_icons_sub">Replace original app icons with our re-designed ones</string>
 </resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/smartisan_popup_bg"
+    android:paddingHorizontal="26dp"
+    android:paddingVertical="26dp">
+
+    <TextView
+        android:id="@+id/smartisan_airplane_popup_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/smartisan_compact"
+        android:lineSpacingExtra="10dp"
+        android:textColor="#888888"
+        android:textSize="14.5sp" />
+</FrameLayout>

@@ -85,8 +85,8 @@
     <ImageView
         android:id="@+id/smartisan_chevron"
         android:duplicateParentState="true"
-        android:layout_width="20dp"
-        android:layout_height="24dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_gravity="center_vertical"
         android:contentDescription="@null"
         android:scaleType="centerInside"

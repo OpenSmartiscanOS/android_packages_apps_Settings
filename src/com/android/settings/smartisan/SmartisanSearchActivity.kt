@@ -59,6 +59,8 @@ class SmartisanSearchActivity : FragmentActivity() {
     private lateinit var allItems: List<SearchItem>
     private lateinit var adapter: ResultAdapter
     private lateinit var emptyView: TextView
+    private lateinit var blankState: View
+    private lateinit var resultList: RecyclerView
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(SmartisanUiHelper.wrapLightContext(newBase))
@@ -92,13 +94,14 @@ class SmartisanSearchActivity : FragmentActivity() {
 
         allItems = buildIndex()
         emptyView = findViewById(R.id.smartisan_search_empty)
-
-        val rv = findViewById<RecyclerView>(R.id.smartisan_search_list)
-        rv.layoutManager = LinearLayoutManager(this)
-        adapter = ResultAdapter(allItems) { item ->
+        blankState = findViewById(R.id.smartisan_search_blank_state)
+        resultList = findViewById(R.id.smartisan_search_list)
+        resultList.layoutManager = LinearLayoutManager(this)
+        resultList.edgeEffectFactory = SmartisanOverScrollEdgeEffectFactory()
+        adapter = ResultAdapter(emptyList()) { item ->
             item.action(this)
         }
-        rv.adapter = adapter
+        resultList.adapter = adapter
 
         val input = findViewById<EditText>(R.id.smartisan_search_input)
         val clearBtn = findViewById<View>(R.id.smartisan_search_clear)
@@ -124,8 +127,10 @@ class SmartisanSearchActivity : FragmentActivity() {
 
     private fun filter(query: String) {
         if (query.isEmpty()) {
-            adapter.submit(allItems)
-            emptyView.visibility = View.GONE
+            adapter.submit(emptyList())
+            resultList.visibility = View.GONE
+            blankState.visibility = View.VISIBLE
+            emptyView.setText(R.string.smartisan_search_prompt)
             return
         }
         val lower = query.lowercase()
@@ -135,7 +140,14 @@ class SmartisanSearchActivity : FragmentActivity() {
                 item.keywords.lowercase().contains(lower)
         }
         adapter.submit(filtered)
-        emptyView.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
+        if (filtered.isEmpty()) {
+            resultList.visibility = View.GONE
+            blankState.visibility = View.VISIBLE
+            emptyView.setText(R.string.smartisan_search_empty)
+        } else {
+            blankState.visibility = View.GONE
+            resultList.visibility = View.VISIBLE
+        }
     }
 
     private fun frag(cls: Class<*>, titleRes: Int): (Context) -> Unit = { ctx ->
@@ -148,7 +160,7 @@ class SmartisanSearchActivity : FragmentActivity() {
 
     private fun buildIndex(): List<SearchItem> = listOf(
         SearchItem(R.string.smartisan_menu_wlan, R.string.smartisan_menu_more_connectivity, "wifi wlan network internet 无线 网络", frag(SmartisanWifiFragment::class.java, R.string.smartisan_menu_wlan)),
-        SearchItem(R.string.smartisan_menu_mobile_data, R.string.smartisan_menu_more_connectivity, "mobile data sim 5g 4g cellular 蜂窝 流量 移动网络", frag(MobileNetworkListFragment::class.java, R.string.smartisan_menu_mobile_data)),
+        SearchItem(R.string.smartisan_menu_mobile_data, R.string.smartisan_menu_more_connectivity, "mobile data sim 5g 4g cellular 蜂窝 流量 移动网络", frag(SmartisanMobileDataFragment::class.java, R.string.smartisan_menu_mobile_data)),
         SearchItem(R.string.smartisan_menu_gps, R.string.smartisan_menu_more_connectivity, "gps location 定位 位置", frag(LocationSettings::class.java, R.string.smartisan_menu_gps)),
         SearchItem(R.string.smartisan_menu_bluetooth, R.string.smartisan_menu_more_connectivity, "bluetooth bt pair 蓝牙 耳机", frag(SmartisanBluetoothFragment::class.java, R.string.smartisan_menu_bluetooth)),
         SearchItem(R.string.smartisan_conn_hotspot, R.string.smartisan_menu_more_connectivity, "hotspot tether usb 热点 共享", frag(TetherSettings::class.java, R.string.smartisan_conn_hotspot)),

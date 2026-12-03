@@ -147,4 +147,32 @@
 
     <string name="smartisan_search_hint">搜索设置项</string>
     <string name="smartisan_search_empty">未找到相关设置项</string>
+
+    <string name="smartisan_search_prompt">输入关键词搜索设置项</string>
+    <string name="smartisan_menu_idea_pills">闪念胶囊</string>
+    <string name="smartisan_menu_tnt">Smartisan TNT</string>
+    <string name="smartisan_bt_discoverable">开放检测</string>
+    <string name="smartisan_bt_received_files">已接收的文件</string>
+    <string name="smartisan_bt_searching">正在搜索...</string>
+    <string name="smartisan_conn_personal_hotspot">个人热点</string>
+    <string name="smartisan_conn_usb_tethering">USB 网络共享</string>
+    <string name="smartisan_conn_usb_tethering_tips">连接 USB 后可开启网络共享</string>
+    <string name="smartisan_conn_print_tips">添加和管理打印设备</string>
+    <string name="smartisan_disp_auto_lock_tips">屏幕关闭 5 秒后将自动锁定。</string>
+    <string name="smartisan_disp_status_bar_style">状态栏样式</string>
+    <string name="smartisan_mobile_data_switch">蜂窝移动数据</string>
+    <string name="smartisan_mobile_roaming">数据漫游</string>
+    <string name="smartisan_mobile_apn">接入点名称 (APN)</string>
+    <string name="smartisan_mobile_data_usage">流量使用情况</string>
+    <string name="smartisan_mobile_all_a16">全部 SIM 卡与移动网络设置 (A16)</string>
+    <string name="smartisan_mobile_sim_slot">SIM 卡 %1$d</string>
+    <string name="smartisan_mobile_no_sim">未插入 SIM 卡</string>
+    <string name="smartisan_theme_lockscreen">锁屏壁纸</string>
+    <string name="smartisan_theme_lockscreen_sub">设置锁屏壁纸</string>
+    <string name="smartisan_theme_launcher">桌面主题</string>
+    <string name="smartisan_theme_launcher_sub">选择桌面主题风格</string>
+    <string name="smartisan_theme_page_anim">翻页动画</string>
+    <string name="smartisan_theme_page_anim_sub">选择桌面翻页动画</string>
+    <string name="smartisan_theme_app_icons">应用图标</string>
+    <string name="smartisan_theme_app_icons_sub">使用重新绘制的锤子风格应用图标</string>
 </resources>
