@@ -218,7 +218,7 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
                 key = "bt_avail_${dev.address}"
                 title = dev.name
                 summary = if (dev.bondState == BluetoothDevice.BOND_BONDING) {
-                    ctx.getString(R.string.bluetooth_pairing)
+                    ctx.getString(com.android.settingslib.R.string.bluetooth_pairing)
                 } else null
                 setIcon(btDeviceIcon(dev))
                 showDetailButton = false
@@ -232,7 +232,7 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
 
     private fun openDeviceDetails(ctx: Context, dev: CachedBluetoothDevice) {
         val args = Bundle().apply {
-            putString(BluetoothDeviceDetailsFragment.KEY_DEVICE_ADDRESS, dev.address)
+            putString("device_address", dev.address)
         }
         SubSettingLauncher(ctx)
             .setDestination(BluetoothDeviceDetailsFragment::class.java.name)

@@ -142,7 +142,7 @@ class SmartisanSearchActivity : FragmentActivity() {
         SubSettingLauncher(ctx)
             .setDestination(cls.name)
             .setTitleRes(titleRes)
-            .setSourceMetricsCategory(SettingsEnums.DASHBOARD_SEARCH_RESULTS)
+            .setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE)
             .launch()
     }
 

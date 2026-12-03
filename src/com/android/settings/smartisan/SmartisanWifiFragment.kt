@@ -33,7 +33,7 @@ class SmartisanWifiFragment : SettingsPreferenceFragment(),
     private lateinit var networksCategory: UntitledPreferenceCategory
     private lateinit var extraCategory: UntitledPreferenceCategory
 
-    override fun getMetricsCategory(): Int = SettingsEnums.SETTINGS_WIFI_CATEGORY
+    override fun getMetricsCategory(): Int = SettingsEnums.SETTINGS_NETWORK_CATEGORY
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
