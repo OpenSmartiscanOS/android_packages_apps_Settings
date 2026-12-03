@@ -102,18 +102,6 @@ class SmartisanWifiFragment : SettingsPreferenceFragment(),
                 true
             }
         })
-        extraCategory.addPreference(SmartisanNavPreference(ctx).apply {
-            key = "smartisan_wifi_a16_internet"
-            setTitle(R.string.smartisan_wifi_advanced_internet)
-            setOnPreferenceClickListener {
-                SubSettingLauncher(ctx)
-                    .setDestination(NetworkProviderSettings::class.java.name)
-                    .setTitleRes(R.string.provider_internet_settings)
-                    .setSourceMetricsCategory(metricsCategory)
-                    .launch()
-                true
-            }
-        })
 
         preferenceScreen = screen
     }

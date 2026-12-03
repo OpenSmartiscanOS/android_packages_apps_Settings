@@ -111,19 +111,6 @@ class SmartisanSecurityFragment : SettingsPreferenceFragment() {
             }
         })
 
-        advCat.addPreference(SmartisanNavPreference(ctx).apply {
-            key = "ssec_all_a16"
-            setTitle(R.string.smartisan_sec_all_a16)
-            setOnPreferenceClickListener {
-                SubSettingLauncher(ctx)
-                    .setDestination(SecuritySettings::class.java.name)
-                    .setTitleRes(R.string.security_settings_title)
-                    .setSourceMetricsCategory(metricsCategory)
-                    .launch()
-                true
-            }
-        })
-
         preferenceScreen = screen
     }
 

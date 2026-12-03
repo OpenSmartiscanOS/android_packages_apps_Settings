@@ -291,6 +291,13 @@
             settings:highlightableMenuKey="@string/menu_key_accessibility" />
 
         <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.smartisan.SmartisanExperimentalFragment"
+            android:icon="@drawable/smartisan_sel_ic_advanced"
+            android:key="top_level_experimental"
+            android:order="-25"
+            android:title="@string/smartisan_menu_experimental" />
+
+        <com.android.settings.widget.HomepagePreference
             android:icon="@drawable/smartisan_sel_ic_update"
             android:key="top_level_system_update"
             android:order="-20"

@@ -30,6 +30,7 @@ import com.android.settings.smartisan.SmartisanBluetoothFragment;
 import com.android.settings.smartisan.SmartisanDisplayFragment;
 import com.android.settings.smartisan.SmartisanSecurityFragment;
 import com.android.settings.smartisan.SmartisanSoundFragment;
+import com.android.settings.smartisan.SmartisanExperimentalFragment;
 import com.android.settings.smartisan.SmartisanMobileDataFragment;
 import com.android.settings.smartisan.SmartisanWifiFragment;
 import com.android.settings.wifi.AddNetworkFragment;
@@ -397,6 +398,7 @@ public class SettingsGateway {
             AmbientPreferenceFragment.class.getName(),
             ColorModePreferenceFragment.class.getName(),
             AddNetworkFragment.class.getName(),
+            SmartisanExperimentalFragment.class.getName(),
             SmartisanMobileDataFragment.class.getName(),
             SmartisanWifiFragment.class.getName(),
             SmartisanBluetoothFragment.class.getName(),

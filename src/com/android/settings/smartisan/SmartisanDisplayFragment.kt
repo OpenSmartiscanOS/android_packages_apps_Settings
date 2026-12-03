@@ -31,6 +31,7 @@ class SmartisanDisplayFragment : SettingsPreferenceFragment() {
     private lateinit var brightnessSlider: SmartisanSliderPreference
     private lateinit var autoBrightnessPref: SwitchPreferenceCompat
     private lateinit var timeoutPref: SmartisanNavPreference
+    private lateinit var darkThemePref: SmartisanNavPreference
     private lateinit var smoothDisplayPref: SwitchPreferenceCompat
 
     private val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
@@ -163,14 +164,15 @@ class SmartisanDisplayFragment : SettingsPreferenceFragment() {
                 true
             }
         })
-        g4.addPreference(SmartisanNavPreference(ctx).apply {
+        darkThemePref = SmartisanNavPreference(ctx).apply {
             key = "sd_dark_theme"
             setTitle(R.string.smartisan_wp_dark_theme)
             setOnPreferenceClickListener {
                 launchSub(DarkModeSettingsFragment::class.java.name, R.string.dark_ui_mode)
                 true
             }
-        })
+        }
+        g4.addPreference(darkThemePref)
 
         // Card 5: Refresh rate (Smooth Display 120Hz) + Font & Display size
         val g5 = UntitledPreferenceCategory(ctx).apply { key = "sd_g5" }
@@ -194,19 +196,6 @@ class SmartisanDisplayFragment : SettingsPreferenceFragment() {
                 true
             }
         })
-
-        // Card 6: All A16 / LineageOS Display Settings (LiveDisplay, HDR, etc.)
-        val g6 = UntitledPreferenceCategory(ctx).apply { key = "sd_g6" }
-        screen.addPreference(g6)
-        g6.addPreference(SmartisanNavPreference(ctx).apply {
-            key = "sd_all_display"
-            setTitle(R.string.smartisan_disp_all_a16)
-            setOnPreferenceClickListener {
-                launchSub(DisplaySettings::class.java.name, R.string.display_settings)
-                true
-            }
-        })
-
         preferenceScreen = screen
     }
 
@@ -246,6 +235,7 @@ class SmartisanDisplayFragment : SettingsPreferenceFragment() {
 
         val peakHz = Settings.System.getFloat(cr, Settings.System.PEAK_REFRESH_RATE, 120f)
         smoothDisplayPref.isChecked = peakHz > 65f
+        darkThemePref.summary = getString(if (SmartisanUiHelper.isSystemDarkMode(requireContext())) R.string.smartisan_state_on else R.string.smartisan_state_off)
     }
 
     private fun sliderToLinearBrightness(progress: Int): Float {

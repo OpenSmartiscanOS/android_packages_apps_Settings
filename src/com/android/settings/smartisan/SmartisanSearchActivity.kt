@@ -186,7 +186,7 @@ class SmartisanSearchActivity : FragmentActivity() {
         SearchItem(R.string.smartisan_menu_battery, R.string.smartisan_menu_battery, "battery power saver charging 电池 电量 省电 充电", frag(PowerUsageSummary::class.java, R.string.smartisan_menu_battery)),
         SearchItem(R.string.smartisan_menu_storage, R.string.smartisan_menu_storage, "storage space cleanup 存储 空间 清理", frag(StorageDashboardFragment::class.java, R.string.smartisan_menu_storage)),
         SearchItem(R.string.smartisan_menu_language_input, R.string.smartisan_menu_language_input, "language keyboard input ime 语言 键盘 输入法", frag(SmartisanLanguageInputFragment::class.java, R.string.smartisan_menu_language_input)),
-        SearchItem(R.string.smartisan_lang_system_languages, R.string.smartisan_menu_language_input, "locale english chinese 语言 地区 中文", frag(LocaleListEditor::class.java, R.string.smartisan_lang_system_languages)),
+        SearchItem(R.string.smartisan_lang_system_languages, R.string.smartisan_menu_language_input, "locale english chinese 语言 地区 中文", frag(LanguageAndRegionSettings::class.java, R.string.smartisan_lang_system_languages)),
         SearchItem(R.string.smartisan_lang_keyboards, R.string.smartisan_menu_language_input, "keyboard ime gboard 键盘 输入法", frag(KeyboardSettings::class.java, R.string.smartisan_lang_keyboards)),
         SearchItem(R.string.smartisan_adv_date_time, R.string.smartisan_menu_advanced, "date time clock timezone 日期 时间 时区", frag(DateTimeSettings::class.java, R.string.smartisan_adv_date_time)),
         SearchItem(R.string.smartisan_adv_accounts, R.string.smartisan_menu_advanced, "account password passkey sync 账户 密码 同步", frag(AccountDashboardFragment::class.java, R.string.smartisan_adv_accounts)),
@@ -198,8 +198,8 @@ class SmartisanSearchActivity : FragmentActivity() {
         SearchItem(R.string.smartisan_menu_system_update, R.string.smartisan_menu_system_update, "update ota lineage 更新 升级") { ctx ->
             try { ctx.startActivity(Intent("android.settings.SYSTEM_UPDATE_SETTINGS")) } catch (_: Exception) {}
         },
+        SearchItem(R.string.smartisan_menu_experimental, R.string.smartisan_menu_experimental, "experimental beta dev zoom swap tnt 开发功能 实验", frag(SmartisanExperimentalFragment::class.java, R.string.smartisan_menu_experimental)),
         SearchItem(R.string.smartisan_menu_about, R.string.smartisan_menu_about, "about phone model android build kernel 关于 本机 版本 型号", frag(SmartisanAboutFragment::class.java, R.string.smartisan_menu_about)),
-        SearchItem(R.string.smartisan_disp_all_a16, R.string.smartisan_menu_screen_font, "livedisplay hdr display all 显示 全部", frag(DisplaySettings::class.java, R.string.display_settings)),
     )
 
     private inner class ResultAdapter(

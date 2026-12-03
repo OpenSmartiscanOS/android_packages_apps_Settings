@@ -17,7 +17,7 @@ import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.bluetooth.BluetoothDeviceDetailsFragment
 import com.android.settings.bluetooth.BluetoothPairingDetail
 import com.android.settings.bluetooth.Utils
-import com.android.settings.connecteddevice.ConnectedDeviceDashboardFragment
+import com.android.settings.connecteddevice.AdvancedConnectedDeviceDashboardFragment
 import com.android.settings.connecteddevice.PreviouslyConnectedDeviceDashboardFragment
 import com.android.settings.core.SubSettingLauncher
 import com.android.settingslib.bluetooth.BluetoothCallback
@@ -144,7 +144,7 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
             setTitle(R.string.connected_device_saved_title)
             setOnPreferenceClickListener {
                 SubSettingLauncher(ctx)
-                    .setDestination(PreviouslyConnectedDeviceDashboardFragment::class.java.name)
+                    .setDestination(PreviouslyAdvancedConnectedDeviceDashboardFragment::class.java.name)
                     .setTitleRes(R.string.connected_device_saved_title)
                     .setSourceMetricsCategory(metricsCategory)
                     .launch()
@@ -153,11 +153,11 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
         })
         extraCategory.addPreference(SmartisanNavPreference(ctx).apply {
             key = "smartisan_bt_connected_all"
-            setTitle(R.string.smartisan_bt_more_connected)
+            setTitle(R.string.smartisan_conn_usb_cast)
             setOnPreferenceClickListener {
                 SubSettingLauncher(ctx)
-                    .setDestination(ConnectedDeviceDashboardFragment::class.java.name)
-                    .setTitleRes(R.string.connected_devices_dashboard_title)
+                    .setDestination(AdvancedConnectedDeviceDashboardFragment::class.java.name)
+                    .setTitleRes(R.string.smartisan_conn_usb_cast)
                     .setSourceMetricsCategory(metricsCategory)
                     .launch()
                 true

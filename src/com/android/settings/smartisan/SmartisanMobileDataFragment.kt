@@ -94,19 +94,6 @@ class SmartisanMobileDataFragment : SettingsPreferenceFragment() {
             }
         })
 
-        extraCat.addPreference(SmartisanNavPreference(ctx).apply {
-            key = "smd_all_a16"
-            setTitle(R.string.smartisan_mobile_all_a16)
-            setOnPreferenceClickListener {
-                SubSettingLauncher(ctx)
-                    .setDestination(MobileNetworkListFragment::class.java.name)
-                    .setTitleRes(R.string.smartisan_menu_mobile_data)
-                    .setSourceMetricsCategory(metricsCategory)
-                    .launch()
-                true
-            }
-        })
-
         preferenceScreen = screen
     }
 

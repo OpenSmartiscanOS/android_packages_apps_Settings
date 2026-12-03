@@ -175,4 +175,16 @@
     <string name="smartisan_theme_page_anim_sub">Pick an animation</string>
     <string name="smartisan_theme_app_icons">Application Icons</string>
     <string name="smartisan_theme_app_icons_sub">Replace original app icons with our re-designed ones</string>
+
+    <string name="smartisan_state_auto">Automatic</string>
+    <string name="smartisan_menu_experimental">Experimental</string>
+    <string name="smartisan_exp_zoom_mode">Screen Zoom Mode</string>
+    <string name="smartisan_exp_dp_lane">DisplayPort 2-Lane Mode</string>
+    <string name="smartisan_exp_drag_windows">Allow Dragging TNT Windows</string>
+    <string name="smartisan_exp_move_task">Allow Direct Task Transfer</string>
+    <string name="smartisan_exp_mm_enter">WeChat Enter Key to Send</string>
+    <string name="smartisan_exp_memory_swap">Virtual Memory Expansion (Swap)</string>
+    <string name="smartisan_exp_big_bang_area">Big Bang Text &amp; OCR Trigger Area</string>
+    <string name="smartisan_exp_leak_canary">LeakCanary Memory Monitor</string>
+    <string name="smartisan_exp_tips">These experimental features are under development and may be unstable.</string>
 </resources>

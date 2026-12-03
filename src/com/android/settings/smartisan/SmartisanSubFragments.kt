@@ -93,21 +93,6 @@ class SmartisanWallpaperSettingsFragment : SettingsPreferenceFragment() {
                 true
             }
         })
-
-        val g2 = UntitledPreferenceCategory(ctx).apply { key = "swp_g2" }
-        screen.addPreference(g2)
-        g2.addPreference(SmartisanNavPreference(ctx).apply {
-            key = "swp_dark_theme"
-            setTitle(R.string.smartisan_wp_dark_theme)
-            setOnPreferenceClickListener {
-                com.android.settings.core.SubSettingLauncher(ctx)
-                    .setDestination(com.android.settings.display.darkmode.DarkModeSettingsFragment::class.java.name)
-                    .setTitleRes(R.string.dark_ui_mode)
-                    .setSourceMetricsCategory(metricsCategory)
-                    .launch()
-                true
-            }
-        })
         preferenceScreen = screen
     }
 

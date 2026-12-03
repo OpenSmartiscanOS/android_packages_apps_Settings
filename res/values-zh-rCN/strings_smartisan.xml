@@ -175,4 +175,16 @@
     <string name="smartisan_theme_page_anim_sub">选择桌面翻页动画</string>
     <string name="smartisan_theme_app_icons">应用图标</string>
     <string name="smartisan_theme_app_icons_sub">使用重新绘制的锤子风格应用图标</string>
+
+    <string name="smartisan_state_auto">自动</string>
+    <string name="smartisan_menu_experimental">开发功能设置项</string>
+    <string name="smartisan_exp_zoom_mode">屏幕缩放模式</string>
+    <string name="smartisan_exp_dp_lane">DisplayPort 双通道模式</string>
+    <string name="smartisan_exp_drag_windows">允许拖拽 TNT 窗口</string>
+    <string name="smartisan_exp_move_task">允许直接转移应用任务</string>
+    <string name="smartisan_exp_mm_enter">微信回车发送消息</string>
+    <string name="smartisan_exp_memory_swap">内存扩展（Swap）</string>
+    <string name="smartisan_exp_big_bang_area">大爆炸文本与 OCR 触发面积</string>
+    <string name="smartisan_exp_leak_canary">LeakCanary 内存监控</string>
+    <string name="smartisan_exp_tips">以上功能尚处于开发测试阶段，可能存在不稳定情况。</string>
 </resources>

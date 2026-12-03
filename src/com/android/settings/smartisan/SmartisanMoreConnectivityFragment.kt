@@ -105,6 +105,20 @@ class SmartisanMoreConnectivityFragment : SettingsPreferenceFragment() {
             }
         })
         g4.addPreference(SmartisanNavPreference(ctx).apply {
+            key = "smc_private_dns"
+            setTitle(R.string.smartisan_conn_private_dns)
+            val mode = android.provider.Settings.Global.getString(ctx.contentResolver, "private_dns_mode") ?: "opportunistic"
+            summary = when (mode) {
+                "off" -> getString(R.string.smartisan_state_off)
+                "hostname" -> android.provider.Settings.Global.getString(ctx.contentResolver, "private_dns_specifier") ?: "Hostname"
+                else -> getString(R.string.smartisan_state_auto)
+            }
+            setOnPreferenceClickListener {
+                showPrivateDnsDialog(this)
+                true
+            }
+        })
+        g4.addPreference(SmartisanNavPreference(ctx).apply {
             key = "smc_data_saver"
             setTitle(R.string.smartisan_conn_data_saver)
             setOnPreferenceClickListener {
@@ -117,14 +131,6 @@ class SmartisanMoreConnectivityFragment : SettingsPreferenceFragment() {
             setTitle(R.string.smartisan_conn_usb_cast)
             setOnPreferenceClickListener {
                 launchSub(AdvancedConnectedDeviceDashboardFragment::class.java.name, R.string.smartisan_conn_usb_cast)
-                true
-            }
-        })
-        g4.addPreference(SmartisanNavPreference(ctx).apply {
-            key = "smc_all_network"
-            setTitle(R.string.smartisan_conn_all_network)
-            setOnPreferenceClickListener {
-                launchSub(NetworkDashboardFragment::class.java.name, R.string.network_dashboard_title)
                 true
             }
         })
@@ -147,5 +153,26 @@ class SmartisanMoreConnectivityFragment : SettingsPreferenceFragment() {
             .setTitleRes(titleRes)
             .setSourceMetricsCategory(metricsCategory)
             .launch()
+    }
+
+    private fun showPrivateDnsDialog(pref: SmartisanNavPreference) {
+        val ctx = requireContext()
+        val cr = ctx.contentResolver
+        val cur = android.provider.Settings.Global.getString(cr, "private_dns_mode") ?: "opportunistic"
+        val items = arrayOf(
+            getString(R.string.smartisan_state_off),
+            getString(R.string.smartisan_state_auto)
+        )
+        val checked = if (cur == "off") 0 else 1
+        android.app.AlertDialog.Builder(ctx)
+            .setTitle(R.string.smartisan_conn_private_dns)
+            .setSingleChoiceItems(items, checked) { d, which ->
+                val next = if (which == 0) "off" else "opportunistic"
+                android.provider.Settings.Global.putString(cr, "private_dns_mode", next)
+                pref.summary = items[which]
+                d.dismiss()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 }

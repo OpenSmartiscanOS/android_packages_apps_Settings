@@ -159,23 +159,15 @@ class SmartisanSoundFragment : SettingsPreferenceFragment() {
         sysCat.addPreference(makeSystemSoundSwitch(ctx, "ss_dial_tone", R.string.dial_pad_tones_title, Settings.System.DTMF_TONE_WHEN_DIALING, 1))
         sysCat.addPreference(makeSystemSoundSwitch(ctx, "ss_lock_sound", R.string.screen_locking_sounds_title, Settings.System.LOCKSCREEN_SOUNDS_ENABLED, 1))
         sysCat.addPreference(makeSystemSoundSwitch(ctx, "ss_touch_sound", R.string.touch_sounds_title, Settings.System.SOUND_EFFECTS_ENABLED, 0))
-
-        // Section 8: All A16 Sound Options (Spatial Audio, Live Caption, Charging sounds, etc.)
-        val allCat = UntitledPreferenceCategory(ctx).apply { key = "ss_all_cat" }
-        screen.addPreference(allCat)
-        allCat.addPreference(SmartisanNavPreference(ctx).apply {
-            key = "ss_all_sound"
-            setTitle(R.string.smartisan_sound_all_a16)
-            setOnPreferenceClickListener {
-                SubSettingLauncher(ctx)
-                    .setDestination(SoundSettings::class.java.name)
-                    .setTitleRes(R.string.sound_settings)
-                    .setSourceMetricsCategory(metricsCategory)
-                    .launch()
+        sysCat.addPreference(SwitchPreferenceCompat(ctx).apply {
+            key = "ss_charging_sound"
+            setTitle(R.string.charging_sounds_title)
+            isChecked = Settings.Secure.getInt(cr, Settings.Secure.CHARGING_SOUNDS_ENABLED, 1) == 1
+            setOnPreferenceChangeListener { _, newValue ->
+                Settings.Secure.putInt(cr, Settings.Secure.CHARGING_SOUNDS_ENABLED, if (newValue as Boolean) 1 else 0)
                 true
             }
         })
-
         preferenceScreen = screen
     }
 
