@@ -12,6 +12,8 @@ import android.text.TextUtils
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 import com.android.settings.R
+import com.android.settings.SettingsPreferenceFragment
+import com.android.settingslib.widget.UntitledPreferenceCategory
 import com.android.settings.backup.UserBackupSettingsActivity
 import com.android.settings.core.BasePreferenceController
 import com.android.settings.dashboard.DashboardFragment
@@ -32,10 +34,87 @@ class SmartisanLanguageInputFragment : DashboardFragment() {
     override fun getPreferenceScreenResId(): Int = R.xml.smartisan_language_input
 }
 
-class SmartisanWallpaperSettingsFragment : DashboardFragment() {
-    override fun getMetricsCategory(): Int = SettingsEnums.DISPLAY
-    override fun getLogTag(): String = "SmartisanWallpaper"
-    override fun getPreferenceScreenResId(): Int = R.xml.smartisan_wallpaper_settings
+class SmartisanWallpaperSettingsFragment : SettingsPreferenceFragment() {
+    override fun getMetricsCategory(): Int = SettingsEnums.SETTINGS_HOMEPAGE
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val ctx = requireContext()
+        val screen = preferenceManager.createPreferenceScreen(ctx)
+        screen.setTitle(R.string.smartisan_menu_themes_wallpapers)
+
+        val g1 = UntitledPreferenceCategory(ctx).apply { key = "swp_g1" }
+        screen.addPreference(g1)
+
+        g1.addPreference(SmartisanRichPreviewPreference(ctx).apply {
+            key = "swp_lockscreen"
+            setTitle(R.string.smartisan_theme_lockscreen)
+            setSummary(R.string.smartisan_theme_lockscreen_sub)
+            setIcon(R.drawable.smartisan_ic_wallpaper)
+            setOnPreferenceClickListener {
+                try { startActivity(Intent(Intent.ACTION_SET_WALLPAPER)) } catch (_: Exception) {}
+                true
+            }
+        })
+        g1.addPreference(SmartisanRichPreviewPreference(ctx).apply {
+            key = "swp_launcher_theme"
+            setTitle(R.string.smartisan_theme_launcher)
+            setSummary(R.string.smartisan_theme_launcher_sub)
+            setIcon(R.drawable.smartisan_preview_grid_9)
+            setOnPreferenceClickListener {
+                com.android.settings.core.SubSettingLauncher(ctx)
+                    .setDestination(SmartisanLauncherSettingsFragment::class.java.name)
+                    .setTitleRes(R.string.smartisan_menu_launcher)
+                    .setSourceMetricsCategory(metricsCategory)
+                    .launch()
+                true
+            }
+        })
+        g1.addPreference(SmartisanRichPreviewPreference(ctx).apply {
+            key = "swp_page_anim"
+            setTitle(R.string.smartisan_theme_page_anim)
+            setSummary(R.string.smartisan_theme_page_anim_sub)
+            setIcon(R.drawable.smartisan_preview_page_anim)
+            setOnPreferenceClickListener {
+                com.android.settings.core.SubSettingLauncher(ctx)
+                    .setDestination(SmartisanLauncherSettingsFragment::class.java.name)
+                    .setTitleRes(R.string.smartisan_theme_page_anim)
+                    .setSourceMetricsCategory(metricsCategory)
+                    .launch()
+                true
+            }
+        })
+        g1.addPreference(SmartisanRichPreviewPreference(ctx).apply {
+            key = "swp_icons"
+            setTitle(R.string.smartisan_theme_app_icons)
+            setSummary(R.string.smartisan_theme_app_icons_sub)
+            setIcon(R.drawable.smartisan_ic_launcher_settings)
+            setOnPreferenceClickListener {
+                try { startActivity(Intent(Intent.ACTION_SET_WALLPAPER)) } catch (_: Exception) {}
+                true
+            }
+        })
+
+        val g2 = UntitledPreferenceCategory(ctx).apply { key = "swp_g2" }
+        screen.addPreference(g2)
+        g2.addPreference(SmartisanNavPreference(ctx).apply {
+            key = "swp_dark_theme"
+            setTitle(R.string.smartisan_wp_dark_theme)
+            setOnPreferenceClickListener {
+                com.android.settings.core.SubSettingLauncher(ctx)
+                    .setDestination(com.android.settings.display.darkmode.DarkModeSettingsFragment::class.java.name)
+                    .setTitleRes(R.string.dark_ui_mode)
+                    .setSourceMetricsCategory(metricsCategory)
+                    .launch()
+                true
+            }
+        })
+        preferenceScreen = screen
+    }
+
+    override fun onStart() {
+        super.onStart()
+        activity?.setTitle(R.string.smartisan_menu_themes_wallpapers)
+    }
 }
 
 class SmartisanLauncherSettingsFragment : DashboardFragment() {

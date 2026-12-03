@@ -82,9 +82,9 @@ class SmartisanMoreConnectivityFragment : SettingsPreferenceFragment() {
         screen.addPreference(g3)
         g3.addPreference(SmartisanNavPreference(ctx).apply {
             key = "smc_print"
-            setTitle(R.string.smartisan_conn_printing)
+            setTitle(R.string.smartisan_conn_print)
             setOnPreferenceClickListener {
-                launchSub(PrintSettingsFragment::class.java.name, R.string.smartisan_conn_printing)
+                launchSub(PrintSettingsFragment::class.java.name, R.string.smartisan_conn_print)
                 true
             }
         })
@@ -114,9 +114,9 @@ class SmartisanMoreConnectivityFragment : SettingsPreferenceFragment() {
         })
         g4.addPreference(SmartisanNavPreference(ctx).apply {
             key = "smc_conn_prefs"
-            setTitle(R.string.smartisan_conn_connection_prefs)
+            setTitle(R.string.smartisan_conn_usb_cast)
             setOnPreferenceClickListener {
-                launchSub(AdvancedConnectedDeviceDashboardFragment::class.java.name, R.string.smartisan_conn_connection_prefs)
+                launchSub(AdvancedConnectedDeviceDashboardFragment::class.java.name, R.string.smartisan_conn_usb_cast)
                 true
             }
         })

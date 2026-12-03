@@ -10,31 +10,6 @@ import androidx.preference.SwitchPreferenceCompat
 import com.android.settings.R
 import com.google.android.material.materialswitch.MaterialSwitch
 
-class SmartisanAirplanePreference @JvmOverloads constructor(
-    context: Context,
-    attrs: AttributeSet? = null,
-    defStyleAttr: Int = androidx.preference.R.attr.switchPreferenceCompatStyle,
-    defStyleRes: Int = 0,
-) : SwitchPreferenceCompat(context, attrs, defStyleAttr, defStyleRes) {
-
-    init {
-        layoutResource = R.layout.smartisan_homepage_airplane_preference
-        widgetLayoutResource = R.layout.settingslib_expressive_preference_switch
-    }
-
-    override fun onBindViewHolder(holder: PreferenceViewHolder) {
-        super.onBindViewHolder(holder)
-        val infoBtn = holder.findViewById(R.id.smartisan_info_btn)
-        infoBtn?.setOnClickListener {
-            AlertDialog.Builder(context)
-                .setTitle(R.string.smartisan_airplane_info_title)
-                .setMessage(R.string.smartisan_airplane_info_message)
-                .setPositiveButton(android.R.string.ok, null)
-                .show()
-        }
-    }
-}
-
 class SmartisanGpsPreference @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
