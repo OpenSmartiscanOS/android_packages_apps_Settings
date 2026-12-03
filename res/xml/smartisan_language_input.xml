@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="smartisan_language_input_screen"
+    android:title="@string/smartisan_menu_language_input">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="smartisan_lang_group">
+
+        <Preference
+            android:fragment="com.android.settings.language.LanguageAndRegionSettings"
+            android:key="smartisan_languages_region"
+            android:title="@string/smartisan_lang_system_languages" />
+
+        <Preference
+            android:fragment="com.android.settings.inputmethod.KeyboardSettings"
+            android:key="smartisan_keyboards"
+            android:title="@string/smartisan_lang_keyboards" />
+
+        <Preference
+            android:fragment="com.android.settings.inputmethod.SpellCheckersSettings"
+            android:key="smartisan_spell_checker"
+            android:title="@string/smartisan_lang_spell_checker" />
+
+        <Preference
+            android:fragment="com.android.settings.tts.TextToSpeechSettings"
+            android:key="smartisan_tts"
+            android:title="@string/smartisan_lang_tts" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="smartisan_refined_screen"
+    android:title="@string/smartisan_menu_refined">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="smartisan_refined_group_desktop">
+
+        <SwitchPreferenceCompat
+            android:key="launcher_hide_badge"
+            android:title="@string/smartisan_refined_hide_badge" />
+
+        <SwitchPreferenceCompat
+            android:key="launcher_badge_swipe_clean"
+            android:title="@string/smartisan_refined_swipe_clean_badge" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="smartisan_refined_group_system">
+
+        <SwitchPreferenceCompat
+            android:key="show_network_speed"
+            android:title="@string/smartisan_refined_network_speed" />
+
+        <SwitchPreferenceCompat
+            android:key="display_charge_remain_time"
+            android:title="@string/smartisan_refined_charge_time" />
+
+        <SwitchPreferenceCompat
+            android:key="display_large_battery_in_lockscreen"
+            android:title="@string/smartisan_refined_large_battery" />
+
+        <SwitchPreferenceCompat
+            android:key="contacts_dialpad_change_layout"
+            android:title="@string/smartisan_refined_dialpad_layout" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

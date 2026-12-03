@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="smartisan_launcher_screen"
+    android:title="@string/smartisan_menu_launcher">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="smartisan_launcher_group_main">
+
+        <SwitchPreferenceCompat
+            android:key="launcher_grid_theme"
+            android:title="@string/smartisan_launcher_grid_theme"
+            android:summary="@string/smartisan_launcher_grid_theme_summary" />
+
+        <SwitchPreferenceCompat
+            android:key="launcher_hide_lable"
+            android:title="@string/smartisan_launcher_hide_label" />
+
+        <SwitchPreferenceCompat
+            android:key="original_launcher_wallpaper_blur_on"
+            android:title="@string/smartisan_launcher_wallpaper_blur" />
+
+        <SwitchPreferenceCompat
+            android:key="launcher_unlock_animation_enabled"
+            android:title="@string/smartisan_launcher_unlock_anim" />
+
+        <SwitchPreferenceCompat
+            android:key="icon_illumination"
+            android:title="@string/smartisan_launcher_icon_illumination" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="smartisan_launcher_group_home">
+
+        <Preference
+            android:key="smartisan_default_home"
+            android:title="@string/smartisan_launcher_default_home"
+            settings:controller="com.android.settings.smartisan.SmartisanDefaultHomeController" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

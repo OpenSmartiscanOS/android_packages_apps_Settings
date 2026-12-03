@@ -17,6 +17,17 @@
 package com.android.settings.core.gateway;
 
 import com.android.settings.DisplaySettings;
+import com.android.settings.emergency.EmergencyDashboardFragment;
+import com.android.settings.gestures.GestureSettings;
+import com.android.settings.network.AdaptiveConnectivitySettings;
+import com.android.settings.network.NetworkProviderCallsSmsFragment;
+import com.android.settings.smartisan.SmartisanAdvancedSettingsFragment;
+import com.android.settings.smartisan.SmartisanBigBangFragment;
+import com.android.settings.smartisan.SmartisanLanguageInputFragment;
+import com.android.settings.smartisan.SmartisanLauncherSettingsFragment;
+import com.android.settings.smartisan.SmartisanMoreConnectivityFragment;
+import com.android.settings.smartisan.SmartisanRefinedSettingsFragment;
+import com.android.settings.smartisan.SmartisanWallpaperSettingsFragment;
 import com.android.settings.IccLockSettings;
 import com.android.settings.MainClear;
 import com.android.settings.MainClearConfirm;
@@ -365,6 +376,17 @@ public class SettingsGateway {
             StorageDashboardFragment.class.getName(),
             SystemDashboardFragment.class.getName(),
             NetworkDashboardFragment.class.getName(),
+            EmergencyDashboardFragment.class.getName(),
+            GestureSettings.class.getName(),
+            AdaptiveConnectivitySettings.class.getName(),
+            NetworkProviderCallsSmsFragment.class.getName(),
+            SmartisanMoreConnectivityFragment.class.getName(),
+            SmartisanAdvancedSettingsFragment.class.getName(),
+            SmartisanLanguageInputFragment.class.getName(),
+            SmartisanWallpaperSettingsFragment.class.getName(),
+            SmartisanLauncherSettingsFragment.class.getName(),
+            SmartisanRefinedSettingsFragment.class.getName(),
+            SmartisanBigBangFragment.class.getName(),
             ConnectedDeviceDashboardFragment.class.getName(),
             UsbDetailsFragment.class.getName(),
             AppDashboardFragment.class.getName(),

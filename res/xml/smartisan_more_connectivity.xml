@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="smartisan_more_connectivity_screen"
+    android:title="@string/smartisan_menu_more_connectivity">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="smartisan_conn_group_primary">
+
+        <com.android.settingslib.RestrictedPreference
+            android:fragment="com.android.settings.network.tether.TetherSettings"
+            android:key="tether_settings"
+            android:title="@string/smartisan_conn_hotspot"
+            android:summary="@string/summary_placeholder"
+            settings:controller="com.android.settings.network.TetherPreferenceController"
+            settings:userRestriction="no_config_tethering"
+            settings:useAdminDisabledSummary="true" />
+
+        <com.android.settings.vpn2.VpnInfoPreference
+            android:fragment="com.android.settings.vpn2.VpnSettings"
+            android:key="vpn_settings"
+            android:title="@string/smartisan_conn_vpn"
+            android:summary="@string/summary_placeholder"
+            settings:userRestriction="no_config_vpn"
+            settings:useAdminDisabledSummary="true" />
+
+        <Preference
+            android:fragment="com.android.settings.connecteddevice.NfcAndPaymentFragment"
+            android:key="smartisan_nfc_settings"
+            android:title="@string/smartisan_conn_nfc"
+            settings:controller="com.android.settings.smartisan.SmartisanNfcEntryController" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="smartisan_conn_group_network">
+
+        <com.android.settings.network.PrivateDnsModeDialogPreference
+            android:key="private_dns_settings"
+            android:title="@string/smartisan_conn_private_dns"
+            android:dialogTitle="@string/select_private_dns_configuration_dialog_title"
+            android:dialogLayout="@layout/private_dns_mode_dialog"
+            android:positiveButtonText="@string/save"
+            android:negativeButtonText="@android:string/cancel" />
+
+        <com.android.settings.datausage.DataSaverPreference
+            android:key="restrict_background_parent_entry"
+            android:title="@string/smartisan_conn_data_saver"
+            android:persistent="false"
+            android:fragment="com.android.settings.datausage.DataSaverSummary" />
+
+        <Preference
+            android:fragment="com.android.settings.network.AdaptiveConnectivitySettings"
+            android:key="adaptive_connectivity"
+            android:title="@string/smartisan_conn_adaptive_connectivity"
+            android:summary="@string/summary_placeholder"
+            settings:controller="com.android.settings.network.AdaptiveConnectivityPreferenceController" />
+
+        <Preference
+            android:key="cellular_security_network_internet"
+            android:title="@string/smartisan_conn_cellular_security"
+            android:summary="@string/cellular_security_summary"
+            settings:controller="com.android.settings.network.CellularSecurityPreferenceController" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="smartisan_conn_group_more">
+
+        <Preference
+            android:fragment="com.android.settings.connecteddevice.AdvancedConnectedDeviceDashboardFragment"
+            android:key="smartisan_connection_preferences"
+            android:title="@string/smartisan_conn_usb_cast" />
+
+        <Preference
+            android:fragment="com.android.settings.print.PrintSettingsFragment"
+            android:key="smartisan_print_settings"
+            android:title="@string/smartisan_conn_print" />
+
+        <Preference
+            android:fragment="com.android.settings.network.NetworkDashboardFragment"
+            android:key="smartisan_all_network"
+            android:title="@string/smartisan_conn_all_network" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

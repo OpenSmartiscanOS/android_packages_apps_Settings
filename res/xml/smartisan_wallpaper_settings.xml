@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="smartisan_wallpaper_screen"
+    android:title="@string/smartisan_menu_themes_wallpapers">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="smartisan_wp_group">
+
+        <Preference
+            android:key="smartisan_theme_chooser"
+            android:title="@string/smartisan_wp_smartisan_theme"
+            android:summary="@string/smartisan_wp_smartisan_theme_summary"
+            settings:controller="com.android.settings.smartisan.SmartisanThemeChooserController" />
+
+        <Preference
+            android:key="smartisan_system_wallpaper"
+            android:title="@string/smartisan_wp_system_wallpaper"
+            android:summary="@string/smartisan_wp_system_wallpaper_summary"
+            settings:controller="com.android.settings.smartisan.SmartisanSystemWallpaperController" />
+
+        <Preference
+            android:fragment="com.android.settings.display.darkmode.DarkModeSettingsFragment"
+            android:key="smartisan_dark_theme"
+            android:title="@string/smartisan_wp_dark_theme"
+            android:summary="@string/smartisan_wp_dark_theme_summary" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

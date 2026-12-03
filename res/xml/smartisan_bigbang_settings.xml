@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="smartisan_bigbang_screen"
+    android:title="@string/smartisan_menu_big_bang">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="smartisan_bigbang_group">
+
+        <SwitchPreferenceCompat
+            android:key="text_boom"
+            android:title="@string/smartisan_bigbang_enable"
+            android:summary="@string/smartisan_bigbang_enable_summary" />
+
+        <SwitchPreferenceCompat
+            android:key="big_bang_ocr"
+            android:title="@string/smartisan_bigbang_ocr"
+            android:summary="@string/smartisan_bigbang_ocr_summary" />
+
+        <SwitchPreferenceCompat
+            android:key="big_bang_in_game"
+            android:title="@string/smartisan_bigbang_in_game" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>
