@@ -25,7 +25,7 @@
             settings:userRestriction="no_config_vpn"
             settings:useAdminDisabledSummary="true" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.connecteddevice.NfcAndPaymentFragment"
             android:key="smartisan_nfc_settings"
             android:title="@string/smartisan_conn_nfc"
@@ -49,14 +49,14 @@
             android:persistent="false"
             android:fragment="com.android.settings.datausage.DataSaverSummary" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.network.AdaptiveConnectivitySettings"
             android:key="adaptive_connectivity"
             android:title="@string/smartisan_conn_adaptive_connectivity"
             android:summary="@string/summary_placeholder"
             settings:controller="com.android.settings.network.AdaptiveConnectivityPreferenceController" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:key="cellular_security_network_internet"
             android:title="@string/smartisan_conn_cellular_security"
             android:summary="@string/cellular_security_summary"
@@ -66,17 +66,17 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="smartisan_conn_group_more">
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.connecteddevice.AdvancedConnectedDeviceDashboardFragment"
             android:key="smartisan_connection_preferences"
             android:title="@string/smartisan_conn_usb_cast" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.print.PrintSettingsFragment"
             android:key="smartisan_print_settings"
             android:title="@string/smartisan_conn_print" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.network.NetworkDashboardFragment"
             android:key="smartisan_all_network"
             android:title="@string/smartisan_conn_all_network" />

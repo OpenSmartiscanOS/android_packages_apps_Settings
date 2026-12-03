@@ -109,4 +109,42 @@
     <string name="smartisan_bigbang_ocr_summary">Recognize and split text inside images</string>
     <string name="smartisan_bigbang_in_game">Enable in Games</string>
     <string name="smartisan_bigbang_in_app">Enable in Third-Party Apps</string>
+
+    <!-- Phase 2-4 Smartisan Reconstructed Subpages -->
+    <string name="smartisan_wifi_advanced_internet">Internet &amp; Mobile Options (A16)</string>
+    <string name="smartisan_bt_paired_devices">Paired Devices</string>
+    <string name="smartisan_bt_available_devices">Available Devices</string>
+    <string name="smartisan_bt_device_name">Device Name</string>
+    <string name="smartisan_bt_more_connected">Connected Devices &amp; Preferences (A16)</string>
+
+    <string name="smartisan_disp_auto_rotate">Auto-rotate Screen</string>
+    <string name="smartisan_disp_auto_brightness">Auto-brightness</string>
+    <string name="smartisan_disp_screen_timeout">Auto-lock Time</string>
+    <string name="smartisan_disp_color_mode">Color Mode &amp; Temperature</string>
+    <string name="smartisan_disp_eye_protection">Eye Protection (Night Light)</string>
+    <string name="smartisan_disp_refresh_rate">High Refresh Rate (120Hz)</string>
+    <string name="smartisan_disp_refresh_rate_summary">Smooth 120Hz display</string>
+    <string name="smartisan_disp_font_and_zoom">Font Size &amp; Display Size</string>
+    <string name="smartisan_disp_all_a16">All Display &amp; LiveDisplay Settings (A16)</string>
+
+    <string name="smartisan_sound_section_vibration">Vibration</string>
+    <string name="smartisan_sound_vibrate_ring">Vibrate for Calls</string>
+    <string name="smartisan_sound_haptic_feedback">Touch Feedback</string>
+    <string name="smartisan_sound_section_ringtones">Ringtones</string>
+    <string name="smartisan_sound_section_system">System Sounds</string>
+    <string name="smartisan_sound_silent">Silent</string>
+    <string name="smartisan_sound_all_a16">All Sound &amp; Spatial Audio Settings (A16)</string>
+
+    <string name="smartisan_sec_section_biometrics">Biometrics</string>
+    <string name="smartisan_sec_section_password">Screen Lock &amp; Passwords</string>
+    <string name="smartisan_sec_all_a16">All Security Settings (A16)</string>
+
+    <string name="smartisan_about_device_status">Device Status</string>
+    <string name="smartisan_about_device_name">Device Name</string>
+    <string name="smartisan_about_os_version">OS Version</string>
+    <string name="smartisan_about_cpu">Processor</string>
+    <string name="smartisan_about_memory">RAM &amp; Storage</string>
+
+    <string name="smartisan_search_hint">Search settings</string>
+    <string name="smartisan_search_empty">No matching settings found</string>
 </resources>

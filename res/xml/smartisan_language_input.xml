@@ -7,22 +7,22 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="smartisan_lang_group">
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.language.LanguageAndRegionSettings"
             android:key="smartisan_languages_region"
             android:title="@string/smartisan_lang_system_languages" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.inputmethod.KeyboardSettings"
             android:key="smartisan_keyboards"
             android:title="@string/smartisan_lang_keyboards" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.inputmethod.SpellCheckersSettings"
             android:key="smartisan_spell_checker"
             android:title="@string/smartisan_lang_spell_checker" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.tts.TextToSpeechSettings"
             android:key="smartisan_tts"
             android:title="@string/smartisan_lang_tts" />

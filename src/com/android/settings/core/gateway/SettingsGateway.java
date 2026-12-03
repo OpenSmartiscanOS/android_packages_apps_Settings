@@ -21,6 +21,17 @@ import com.android.settings.emergency.EmergencyDashboardFragment;
 import com.android.settings.gestures.GestureSettings;
 import com.android.settings.network.AdaptiveConnectivitySettings;
 import com.android.settings.network.NetworkProviderCallsSmsFragment;
+import com.android.settings.LegalSettings;
+import com.android.settings.accessibility.VibrationSettings;
+import com.android.settings.display.AmbientPreferenceFragment;
+import com.android.settings.display.ColorModePreferenceFragment;
+import com.android.settings.smartisan.SmartisanAboutFragment;
+import com.android.settings.smartisan.SmartisanBluetoothFragment;
+import com.android.settings.smartisan.SmartisanDisplayFragment;
+import com.android.settings.smartisan.SmartisanSecurityFragment;
+import com.android.settings.smartisan.SmartisanSoundFragment;
+import com.android.settings.smartisan.SmartisanWifiFragment;
+import com.android.settings.wifi.AddNetworkFragment;
 import com.android.settings.smartisan.SmartisanAdvancedSettingsFragment;
 import com.android.settings.smartisan.SmartisanBigBangFragment;
 import com.android.settings.smartisan.SmartisanLanguageInputFragment;
@@ -380,6 +391,17 @@ public class SettingsGateway {
             GestureSettings.class.getName(),
             AdaptiveConnectivitySettings.class.getName(),
             NetworkProviderCallsSmsFragment.class.getName(),
+            LegalSettings.class.getName(),
+            VibrationSettings.class.getName(),
+            AmbientPreferenceFragment.class.getName(),
+            ColorModePreferenceFragment.class.getName(),
+            AddNetworkFragment.class.getName(),
+            SmartisanWifiFragment.class.getName(),
+            SmartisanBluetoothFragment.class.getName(),
+            SmartisanDisplayFragment.class.getName(),
+            SmartisanSoundFragment.class.getName(),
+            SmartisanSecurityFragment.class.getName(),
+            SmartisanAboutFragment.class.getName(),
             SmartisanMoreConnectivityFragment.class.getName(),
             SmartisanAdvancedSettingsFragment.class.getName(),
             SmartisanLanguageInputFragment.class.getName(),

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.android.settingslib.widget.DrawableStateLinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/smartisan_item_min_height"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:background="@drawable/settingslib_round_background_stateful"
+    android:clipToPadding="false"
+    android:baselineAligned="false">
+
+    <LinearLayout
+        android:id="@+id/text_frame"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp">
+
+        <TextView
+            android:id="@android:id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif"
+            android:maxLines="2"
+            android:textAlignment="viewStart"
+            android:textColor="@color/smartisan_text_primary"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@android:id/summary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="4dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif"
+            android:gravity="end|center_vertical"
+            android:maxLines="1"
+            android:maxWidth="150dp"
+            android:singleLine="true"
+            android:textColor="@color/smartisan_text_secondary"
+            android:textSize="13.5sp" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/smartisan_chevron"
+        android:layout_width="20dp"
+        android:layout_height="24dp"
+        android:layout_gravity="center_vertical"
+        android:contentDescription="@null"
+        android:scaleType="centerInside"
+        android:src="@drawable/smartisan_ic_arrow" />
+</com.android.settingslib.widget.DrawableStateLinearLayout>

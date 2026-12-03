@@ -6049,5 +6049,10 @@
 
         <!-- This is the longest AndroidManifest.xml ever. -->
 
+            <activity
+            android:name=".smartisan.SmartisanSearchActivity"
+            android:exported="false"
+            android:theme="@style/Theme.SubSettings.Expressive"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 </manifest>

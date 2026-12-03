@@ -8,19 +8,19 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="smartisan_wp_group">
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:key="smartisan_theme_chooser"
             android:title="@string/smartisan_wp_smartisan_theme"
             android:summary="@string/smartisan_wp_smartisan_theme_summary"
             settings:controller="com.android.settings.smartisan.SmartisanThemeChooserController" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:key="smartisan_system_wallpaper"
             android:title="@string/smartisan_wp_system_wallpaper"
             android:summary="@string/smartisan_wp_system_wallpaper_summary"
             settings:controller="com.android.settings.smartisan.SmartisanSystemWallpaperController" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.display.darkmode.DarkModeSettingsFragment"
             android:key="smartisan_dark_theme"
             android:title="@string/smartisan_wp_dark_theme"

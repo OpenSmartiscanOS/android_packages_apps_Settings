@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.android.settingslib.widget.DrawableStateLinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/smartisan_item_min_height"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:background="@drawable/settingslib_round_background_stateful"
+    android:clipToPadding="false"
+    android:baselineAligned="false">
+
+    <ImageView
+        android:id="@+id/smartisan_slider_left_icon"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginEnd="10dp"
+        android:contentDescription="@null"
+        android:scaleType="centerInside" />
+
+    <SeekBar
+        android:id="@+id/smartisan_slider_seekbar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:maxHeight="4dp"
+        android:minHeight="4dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:progressDrawable="@drawable/smartisan_seekbar_progress"
+        android:thumb="@drawable/smartisan_seekbar_thumb"
+        android:splitTrack="false" />
+
+    <ImageView
+        android:id="@+id/smartisan_slider_right_icon"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="10dp"
+        android:contentDescription="@null"
+        android:scaleType="centerInside" />
+</com.android.settingslib.widget.DrawableStateLinearLayout>

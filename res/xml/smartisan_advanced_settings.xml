@@ -8,22 +8,22 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="smartisan_adv_group_core">
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.datetime.DateTimeSettings"
             android:key="smartisan_date_time"
             android:title="@string/smartisan_adv_date_time" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.accounts.AccountDashboardFragment"
             android:key="smartisan_accounts"
             android:title="@string/smartisan_adv_accounts" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.deviceinfo.StorageDashboardFragment"
             android:key="smartisan_storage"
             android:title="@string/smartisan_adv_storage" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.users.UserSettings"
             android:key="smartisan_multiuser"
             android:title="@string/smartisan_adv_users"
@@ -33,17 +33,17 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="smartisan_adv_group_maintenance">
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:key="smartisan_backup"
             android:title="@string/smartisan_adv_backup"
             settings:controller="com.android.settings.smartisan.SmartisanBackupController" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.system.ResetDashboardFragment"
             android:key="smartisan_reset"
             android:title="@string/smartisan_adv_reset" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.emergency.EmergencyDashboardFragment"
             android:key="smartisan_emergency"
             android:title="@string/smartisan_adv_emergency" />
@@ -52,12 +52,12 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="smartisan_adv_group_system">
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.system.SystemDashboardFragment"
             android:key="smartisan_system_all"
             android:title="@string/smartisan_adv_system_all" />
 
-        <Preference
+        <com.android.settings.smartisan.SmartisanNavPreference
             android:fragment="com.android.settings.development.DevelopmentSettingsDashboardFragment"
             android:key="smartisan_developer_options"
             android:title="@string/smartisan_adv_developer"

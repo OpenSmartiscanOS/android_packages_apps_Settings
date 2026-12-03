@@ -109,4 +109,42 @@
     <string name="smartisan_bigbang_ocr_summary">识别并炸开图片中的文字</string>
     <string name="smartisan_bigbang_in_game">游戏内启用</string>
     <string name="smartisan_bigbang_in_app">第三方应用内启用</string>
+
+    <!-- Phase 2-4 Smartisan Reconstructed Subpages -->
+    <string name="smartisan_wifi_advanced_internet">互联网与移动网络选项 (A16)</string>
+    <string name="smartisan_bt_paired_devices">已配对的设备</string>
+    <string name="smartisan_bt_available_devices">可用设备</string>
+    <string name="smartisan_bt_device_name">本机名称</string>
+    <string name="smartisan_bt_more_connected">已连接的设备与偏好设置 (A16)</string>
+
+    <string name="smartisan_disp_auto_rotate">自动旋转屏幕</string>
+    <string name="smartisan_disp_auto_brightness">自动调节亮度</string>
+    <string name="smartisan_disp_screen_timeout">自动锁屏时间</string>
+    <string name="smartisan_disp_color_mode">屏幕色温与色彩模式</string>
+    <string name="smartisan_disp_eye_protection">护眼模式（夜览）</string>
+    <string name="smartisan_disp_refresh_rate">高刷新率 (120Hz)</string>
+    <string name="smartisan_disp_refresh_rate_summary">流畅 120Hz 显示</string>
+    <string name="smartisan_disp_font_and_zoom">字体大小与显示缩放</string>
+    <string name="smartisan_disp_all_a16">全部显示与 LiveDisplay 设置 (A16)</string>
+
+    <string name="smartisan_sound_section_vibration">振动</string>
+    <string name="smartisan_sound_vibrate_ring">来电时振动</string>
+    <string name="smartisan_sound_haptic_feedback">触感反馈</string>
+    <string name="smartisan_sound_section_ringtones">铃声</string>
+    <string name="smartisan_sound_section_system">系统提示音</string>
+    <string name="smartisan_sound_silent">静音</string>
+    <string name="smartisan_sound_all_a16">全部声音与空间音频设置 (A16)</string>
+
+    <string name="smartisan_sec_section_biometrics">生物识别</string>
+    <string name="smartisan_sec_section_password">锁屏密码与安全</string>
+    <string name="smartisan_sec_all_a16">全部安全设置 (A16)</string>
+
+    <string name="smartisan_about_device_status">状态信息</string>
+    <string name="smartisan_about_device_name">设备名称</string>
+    <string name="smartisan_about_os_version">系统版本</string>
+    <string name="smartisan_about_cpu">处理器</string>
+    <string name="smartisan_about_memory">运行内存与存储</string>
+
+    <string name="smartisan_search_hint">搜索设置项</string>
+    <string name="smartisan_search_empty">未找到相关设置项</string>
 </resources>

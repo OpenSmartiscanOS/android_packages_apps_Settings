@@ -399,10 +399,14 @@ public class SettingsHomepageActivity extends FragmentActivity implements
     }
 
     private void initSearchBarView() {
-        View toolbar = findViewById(R.id.search_action_bar);
-        FeatureFactory.getFeatureFactory().getSearchFeatureProvider()
-                .initSearchToolbar(this /* activity */, toolbar,
-                        SettingsEnums.SETTINGS_HOMEPAGE);
+        View searchBtn = findViewById(R.id.search_action_bar);
+        if (searchBtn != null) {
+            searchBtn.setOnClickListener(v -> {
+                Intent intent = new Intent(this,
+                        com.android.settings.smartisan.SmartisanSearchActivity.class);
+                startActivity(intent);
+            });
+        }
     }
 
     private void updateHomepageUI() {

@@ -17,7 +17,7 @@
             settings:controller="com.android.settings.smartisan.SmartisanTopLevelAirplaneController" />
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.network.NetworkProviderSettings"
+            android:fragment="com.android.settings.smartisan.SmartisanWifiFragment"
             android:icon="@drawable/smartisan_ic_wifi"
             android:key="top_level_network"
             android:order="-60"
@@ -42,7 +42,7 @@
             settings:controller="com.android.settings.smartisan.SmartisanTopLevelLocationController" />
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.connecteddevice.ConnectedDeviceDashboardFragment"
+            android:fragment="com.android.settings.smartisan.SmartisanBluetoothFragment"
             android:icon="@drawable/smartisan_ic_bluetooth"
             android:key="top_level_connected_devices"
             android:order="-30"
@@ -116,7 +116,7 @@
             settings:controller="com.android.settings.smartisan.SmartisanLauncherEntryController" />
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.DisplaySettings"
+            android:fragment="com.android.settings.smartisan.SmartisanDisplayFragment"
             android:icon="@drawable/smartisan_ic_display"
             android:key="top_level_display"
             android:order="-30"
@@ -125,7 +125,7 @@
             settings:controller="com.android.settings.display.TopLevelDisplayPreferenceController" />
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.notification.SoundSettings"
+            android:fragment="com.android.settings.smartisan.SmartisanSoundFragment"
             android:icon="@drawable/smartisan_ic_sound"
             android:key="top_level_sound"
             android:order="-20"
@@ -166,7 +166,7 @@
         android:key="top_level_security_privacy_category">
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.security.SecuritySettings"
+            android:fragment="com.android.settings.smartisan.SmartisanSecurityFragment"
             android:icon="@drawable/smartisan_ic_lock"
             android:key="top_level_security"
             android:order="-80"
@@ -287,7 +287,7 @@
             settings:controller="com.android.settings.smartisan.SmartisanSystemUpdateController" />
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment"
+            android:fragment="com.android.settings.smartisan.SmartisanAboutFragment"
             android:icon="@drawable/smartisan_ic_about"
             android:key="top_level_about_device"
             android:order="-10"
