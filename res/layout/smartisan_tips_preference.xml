@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@null"
+    android:fontFamily="@font/smartisan_compact"
+    android:gravity="center_horizontal"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="6dp"
+    android:paddingBottom="10dp"
+    android:shadowColor="#2DFFFFFF"
+    android:shadowDy="2.0"
+    android:shadowRadius="0.1"
+    android:textColor="#80000000"
+    android:textSize="13sp" />

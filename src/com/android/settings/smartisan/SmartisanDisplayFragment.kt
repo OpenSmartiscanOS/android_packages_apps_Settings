@@ -121,7 +121,13 @@ class SmartisanDisplayFragment : SettingsPreferenceFragment() {
             }
         }
         g3.addPreference(timeoutPref)
-        g3.addPreference(SmartisanNavPreference(ctx).apply {
+        screen.addPreference(SmartisanTipsPreference(ctx).apply {
+            key = "sd_timeout_tips"
+            setTitle(R.string.smartisan_disp_auto_lock_tips)
+        })
+        val g3b = UntitledPreferenceCategory(ctx).apply { key = "sd_g3b" }
+        screen.addPreference(g3b)
+        g3b.addPreference(SmartisanNavPreference(ctx).apply {
             key = "sd_lockscreen"
             setTitle(R.string.lockscreen_settings_title)
             setOnPreferenceClickListener {
@@ -129,7 +135,7 @@ class SmartisanDisplayFragment : SettingsPreferenceFragment() {
                 true
             }
         })
-        g3.addPreference(SmartisanNavPreference(ctx).apply {
+        g3b.addPreference(SmartisanNavPreference(ctx).apply {
             key = "sd_aod"
             setTitle(R.string.doze_always_on_title)
             setOnPreferenceClickListener {

@@ -1,12 +1,15 @@
 package com.android.settings.smartisan
 
+import android.app.AlertDialog
 import android.app.settings.SettingsEnums
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothClass
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothManager
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.widget.EditText
 import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreferenceCompat
 import com.android.settings.R
@@ -28,9 +31,12 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
     private var btAdapter: BluetoothAdapter? = null
 
     private lateinit var masterSwitch: SwitchPreferenceCompat
+    private lateinit var infoCategory: UntitledPreferenceCategory
+    private lateinit var deviceNamePref: SmartisanNavPreference
+    private lateinit var discoverableSwitch: SwitchPreferenceCompat
+    private lateinit var receivedCategory: UntitledPreferenceCategory
     private lateinit var pairedCategory: PreferenceCategory
     private lateinit var availableCategory: PreferenceCategory
-    private lateinit var deviceNamePref: SmartisanNavPreference
     private lateinit var extraCategory: UntitledPreferenceCategory
 
     override fun getMetricsCategory(): Int = SettingsEnums.BLUETOOTH_FRAGMENT
@@ -44,25 +50,67 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
         val screen = preferenceManager.createPreferenceScreen(ctx)
         screen.setTitle(R.string.smartisan_menu_bluetooth)
 
+        // Card 1: Bluetooth Switch (exact 06_bluetooth.png!)
         val switchCat = UntitledPreferenceCategory(ctx).apply { key = "smartisan_bt_switch_cat" }
         screen.addPreference(switchCat)
-
         masterSwitch = SwitchPreferenceCompat(ctx).apply {
             key = "smartisan_bt_master"
             setTitle(R.string.smartisan_menu_bluetooth)
             isChecked = btAdapter?.isEnabled == true
             setOnPreferenceChangeListener { _, newValue ->
                 val enable = newValue as Boolean
-                if (enable) {
-                    btAdapter?.enable()
-                } else {
-                    btAdapter?.disable()
-                }
+                if (enable) btAdapter?.enable() else btAdapter?.disable()
                 true
             }
         }
         switchCat.addPreference(masterSwitch)
 
+        // Card 2: Device Name + Discoverable (exact 06_bluetooth.png!)
+        infoCategory = UntitledPreferenceCategory(ctx).apply { key = "smartisan_bt_info_cat" }
+        screen.addPreference(infoCategory)
+
+        deviceNamePref = SmartisanNavPreference(ctx).apply {
+            key = "smartisan_bt_device_name"
+            setTitle(R.string.smartisan_bt_device_name)
+            summary = btAdapter?.name ?: ""
+            setOnPreferenceClickListener {
+                showRenameDialog()
+                true
+            }
+        }
+        infoCategory.addPreference(deviceNamePref)
+
+        discoverableSwitch = SwitchPreferenceCompat(ctx).apply {
+            key = "smartisan_bt_discoverable"
+            setTitle(R.string.smartisan_bt_discoverable)
+            setOnPreferenceChangeListener { _, newValue ->
+                val on = newValue as Boolean
+                try {
+                    btAdapter?.setScanMode(
+                        if (on) BluetoothAdapter.SCAN_MODE_CONNECTABLE_DISCOVERABLE
+                        else BluetoothAdapter.SCAN_MODE_CONNECTABLE
+                    )
+                } catch (_: Exception) {}
+                true
+            }
+        }
+        infoCategory.addPreference(discoverableSwitch)
+
+        // Card 3: Received Files (exact 06_bluetooth.png!)
+        receivedCategory = UntitledPreferenceCategory(ctx).apply { key = "smartisan_bt_recv_cat" }
+        screen.addPreference(receivedCategory)
+        receivedCategory.addPreference(SmartisanNavPreference(ctx).apply {
+            key = "smartisan_bt_received_files"
+            setTitle(R.string.smartisan_bt_received_files)
+            setOnPreferenceClickListener {
+                try {
+                    startActivity(Intent("android.btopp.intent.action.OPEN_RECEIVED_FILES"))
+                } catch (_: Exception) {}
+                true
+            }
+        })
+
+        // Paired & Available Devices
         pairedCategory = PreferenceCategory(ctx).apply {
             key = "smartisan_bt_paired_cat"
             setTitle(R.string.smartisan_bt_paired_devices)
@@ -75,23 +123,9 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
         }
         screen.addPreference(availableCategory)
 
+        // Bottom card: A16 Bluetooth / Connected Devices additions
         extraCategory = UntitledPreferenceCategory(ctx).apply { key = "smartisan_bt_extra_cat" }
         screen.addPreference(extraCategory)
-
-        deviceNamePref = SmartisanNavPreference(ctx).apply {
-            key = "smartisan_bt_device_name"
-            setTitle(R.string.smartisan_bt_device_name)
-            summary = btAdapter?.name ?: ""
-            setOnPreferenceClickListener {
-                SubSettingLauncher(ctx)
-                    .setDestination(BluetoothPairingDetail::class.java.name)
-                    .setTitleRes(R.string.bluetooth_pairing_page_title)
-                    .setSourceMetricsCategory(metricsCategory)
-                    .launch()
-                true
-            }
-        }
-        extraCategory.addPreference(deviceNamePref)
 
         extraCategory.addPreference(SmartisanNavPreference(ctx).apply {
             key = "smartisan_bt_pair_new"
@@ -105,7 +139,6 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
                 true
             }
         })
-
         extraCategory.addPreference(SmartisanNavPreference(ctx).apply {
             key = "smartisan_bt_saved"
             setTitle(R.string.connected_device_saved_title)
@@ -118,7 +151,6 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
                 true
             }
         })
-
         extraCategory.addPreference(SmartisanNavPreference(ctx).apply {
             key = "smartisan_bt_connected_all"
             setTitle(R.string.smartisan_bt_more_connected)
@@ -133,6 +165,28 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
         })
 
         preferenceScreen = screen
+    }
+
+    private fun showRenameDialog() {
+        val ctx = requireContext()
+        val cur = btAdapter?.name ?: ""
+        val edit = EditText(ctx).apply {
+            setText(cur)
+            setSelection(cur.length)
+            setPadding(48, 32, 48, 24)
+        }
+        AlertDialog.Builder(ctx)
+            .setTitle(R.string.smartisan_bt_device_name)
+            .setView(edit)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                val next = edit.text.toString().trim()
+                if (next.isNotEmpty()) {
+                    try { btAdapter?.name = next } catch (_: Exception) {}
+                    deviceNamePref.summary = next
+                }
+            }
+            .show()
     }
 
     override fun onStart() {
@@ -173,7 +227,11 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
         val ctx = context ?: return
         val enabled = btAdapter?.isEnabled == true
         masterSwitch.isChecked = enabled
+        infoCategory.isVisible = enabled
         deviceNamePref.summary = btAdapter?.name ?: ""
+        discoverableSwitch.isChecked = try {
+            btAdapter?.scanMode == BluetoothAdapter.SCAN_MODE_CONNECTABLE_DISCOVERABLE
+        } catch (_: Exception) { false }
 
         pairedCategory.removeAll()
         availableCategory.removeAll()
@@ -200,33 +258,37 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
                 summary = if (connSummary.isNullOrEmpty()) null else connSummary
                 setIcon(btDeviceIcon(dev))
                 showDetailButton = true
+                detailHighlighted = true
                 onDetailClick = { openDeviceDetails(ctx, dev) }
                 setOnPreferenceClickListener {
-                    if (dev.isConnected) {
-                        openDeviceDetails(ctx, dev)
-                    } else {
-                        dev.connect()
-                    }
+                    if (dev.isConnected) openDeviceDetails(ctx, dev) else dev.connect()
                     true
                 }
             })
         }
 
-        availableCategory.isVisible = available.isNotEmpty()
-        for (dev in available.take(20)) {
-            availableCategory.addPreference(SmartisanDetailItemPreference(ctx).apply {
-                key = "bt_avail_${dev.address}"
-                title = dev.name
-                summary = if (dev.bondState == BluetoothDevice.BOND_BONDING) {
-                    ctx.getString(com.android.settingslib.R.string.bluetooth_pairing)
-                } else null
-                setIcon(btDeviceIcon(dev))
-                showDetailButton = false
-                setOnPreferenceClickListener {
-                    dev.startPairing()
-                    true
-                }
+        availableCategory.isVisible = true
+        if (available.isEmpty()) {
+            availableCategory.addPreference(SmartisanCenterCardPreference(ctx).apply {
+                key = "bt_searching"
+                setTitle(R.string.smartisan_bt_searching)
             })
+        } else {
+            for (dev in available.take(20)) {
+                availableCategory.addPreference(SmartisanDetailItemPreference(ctx).apply {
+                    key = "bt_avail_${dev.address}"
+                    title = dev.name
+                    summary = if (dev.bondState == BluetoothDevice.BOND_BONDING) {
+                        ctx.getString(com.android.settingslib.R.string.bluetooth_pairing)
+                    } else null
+                    setIcon(btDeviceIcon(dev))
+                    showDetailButton = false
+                    setOnPreferenceClickListener {
+                        dev.startPairing()
+                        true
+                    }
+                })
+            }
         }
     }
 

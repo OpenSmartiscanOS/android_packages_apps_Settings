@@ -12,13 +12,14 @@
 
     <ImageView
         android:id="@android:id/icon"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
         android:layout_marginEnd="14dp"
         android:contentDescription="@null"
         android:scaleType="centerInside" />
 
     <LinearLayout
+        android:duplicateParentState="true"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
@@ -29,6 +30,7 @@
 
         <TextView
             android:id="@android:id/title"
+            android:duplicateParentState="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
@@ -36,10 +38,11 @@
             android:maxLines="1"
             android:singleLine="true"
             android:textColor="@color/smartisan_item_title_color"
-            android:textSize="16sp" />
+            android:textSize="16.5sp" />
 
         <TextView
             android:id="@android:id/summary"
+            android:duplicateParentState="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"

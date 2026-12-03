@@ -21,11 +21,39 @@ class SmartisanNavPreference @JvmOverloads constructor(
     }
 }
 
+class SmartisanTipsPreference @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+) : Preference(context, attrs) {
+    init {
+        layoutResource = R.layout.smartisan_tips_preference
+        isSelectable = false
+    }
+}
+
+class SmartisanCenterCardPreference(
+    context: Context,
+) : Preference(context) {
+    init {
+        layoutResource = R.layout.smartisan_center_card_preference
+        isSelectable = false
+    }
+}
+
+class SmartisanRichPreviewPreference(
+    context: Context,
+) : Preference(context) {
+    init {
+        layoutResource = R.layout.smartisan_rich_preview_preference
+    }
+}
+
 class SmartisanDetailItemPreference(
     context: Context,
 ) : Preference(context) {
     var onDetailClick: (() -> Unit)? = null
     var showDetailButton: Boolean = true
+    var detailHighlighted: Boolean = true
 
     init {
         layoutResource = R.layout.smartisan_wifi_item_preference
@@ -33,9 +61,13 @@ class SmartisanDetailItemPreference(
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
-        val detailBtn = holder.findViewById(R.id.smartisan_detail_btn)
+        val detailBtn = holder.findViewById(R.id.smartisan_detail_btn) as? ImageView
         if (detailBtn != null) {
             detailBtn.visibility = if (showDetailButton) View.VISIBLE else View.GONE
+            detailBtn.setImageResource(
+                if (detailHighlighted) R.drawable.smartisan_arrow_round_selector
+                else R.drawable.smartisan_ic_arrow_round_disabled
+            )
             detailBtn.setOnClickListener { onDetailClick?.invoke() }
         }
     }

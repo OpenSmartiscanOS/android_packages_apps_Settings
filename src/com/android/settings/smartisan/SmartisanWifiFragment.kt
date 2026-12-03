@@ -173,6 +173,7 @@ class SmartisanWifiFragment : SettingsPreferenceFragment(),
                 summary = if (summaryText.isNullOrEmpty()) null else summaryText
                 setIcon(wifiSignalDrawable(entry))
                 showDetailButton = true
+                detailHighlighted = entry.connectedState == WifiEntry.CONNECTED_STATE_CONNECTED || entry.isSaved
                 onDetailClick = { openWifiDetails(ctx, entry) }
                 setOnPreferenceClickListener {
                     handleEntryClick(ctx, entry)

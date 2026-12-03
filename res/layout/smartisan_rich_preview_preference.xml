@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.android.settingslib.widget.DrawableStateLinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="96dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:background="@drawable/settingslib_round_background_stateful"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp"
+    android:paddingVertical="14dp">
+
+    <ImageView
+        android:id="@android:id/icon"
+        android:layout_width="54dp"
+        android:layout_height="68dp"
+        android:layout_marginEnd="16dp"
+        android:contentDescription="@null"
+        android:scaleType="centerInside" />
+
+    <LinearLayout
+        android:duplicateParentState="true"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingEnd="8dp">
+
+        <TextView
+            android:id="@android:id/title"
+            android:duplicateParentState="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/smartisan_compact"
+            android:textColor="@color/smartisan_item_title_color"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@android:id/summary"
+            android:duplicateParentState="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/smartisan_compact"
+            android:textColor="@color/smartisan_item_summary_color"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <ImageView
+        android:duplicateParentState="true"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@null"
+        android:src="@drawable/smartisan_sel_arrow" />
+</com.android.settingslib.widget.DrawableStateLinearLayout>
