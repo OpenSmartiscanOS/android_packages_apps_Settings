@@ -57,7 +57,7 @@
             android:layout_marginStart="4dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/smartisan_airplane_info_cd"
-            android:padding="6dp"
+            android:padding="1dp"
             android:scaleType="centerInside"
             android:src="@drawable/smartisan_ic_info" />
 

@@ -87,11 +87,22 @@
             settings:controller="com.android.settings.smartisan.SmartisanOneStepController" />
 
         <com.android.settings.widget.HomepagePreference
-            android:icon="@drawable/smartisan_sel_ic_game_mode"
-            android:key="top_level_game_mode"
+            android:icon="@drawable/smartisan_sel_ic_idea_pills"
+            android:key="top_level_idea_pills"
+            android:order="-15"
+            android:title="@string/smartisan_menu_idea_pills">
+            <intent
+                android:action="android.intent.action.MAIN"
+                android:targetPackage="com.smartisanos.ideapills"
+                android:targetClass="com.smartisanos.ideapills.setting.IdeaPillsSettingActivity" />
+        </com.android.settings.widget.HomepagePreference>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.connecteddevice.ConnectedDeviceDashboardFragment"
+            android:icon="@drawable/smartisan_sel_ic_tnt"
+            android:key="top_level_tnt"
             android:order="-10"
-            android:title="@string/smartisan_menu_game_mode"
-            settings:controller="com.android.settings.smartisan.SmartisanGameModeController" />
+            android:title="@string/smartisan_menu_tnt" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <!-- Group 3: Appearance, Display & Sound -->

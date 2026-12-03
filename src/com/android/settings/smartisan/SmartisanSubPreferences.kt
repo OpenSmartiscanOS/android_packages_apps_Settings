@@ -9,6 +9,7 @@ import androidx.annotation.DrawableRes
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
+import com.android.settingslib.widget.GroupSectionDividerMixin
 
 class SmartisanNavPreference @JvmOverloads constructor(
     context: Context,
@@ -24,7 +25,7 @@ class SmartisanNavPreference @JvmOverloads constructor(
 class SmartisanTipsPreference @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-) : Preference(context, attrs) {
+) : Preference(context, attrs), GroupSectionDividerMixin {
     init {
         layoutResource = R.layout.smartisan_tips_preference
         isSelectable = false
