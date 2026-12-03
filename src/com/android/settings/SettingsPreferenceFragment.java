@@ -16,6 +16,8 @@
 
 package com.android.settings;
 
+import com.android.settings.smartisan.SmartisanUiHelper;
+
 import static com.android.settings.SettingsActivity.EXTRA_FRAGMENT_ARG_KEY;
 
 import android.app.Activity;
