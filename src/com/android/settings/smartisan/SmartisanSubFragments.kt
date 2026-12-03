@@ -20,20 +20,6 @@ import com.android.settings.network.VpnPreferenceController
 import com.android.settingslib.core.AbstractPreferenceController
 import com.android.settingslib.development.DevelopmentSettingsEnabler
 
-class SmartisanMoreConnectivityFragment : DashboardFragment() {
-    override fun getMetricsCategory(): Int = SettingsEnums.SETTINGS_NETWORK_CATEGORY
-    override fun getLogTag(): String = "SmartisanMoreConn"
-    override fun getPreferenceScreenResId(): Int = R.xml.smartisan_more_connectivity
-
-    override fun createPreferenceControllers(context: Context): List<AbstractPreferenceController> {
-        val vpnController = VpnPreferenceController(context)
-        val dnsController = PrivateDnsPreferenceController(context)
-        settingsLifecycle.addObserver(vpnController)
-        settingsLifecycle.addObserver(dnsController)
-        return listOf(vpnController, dnsController)
-    }
-}
-
 class SmartisanAdvancedSettingsFragment : DashboardFragment() {
     override fun getMetricsCategory(): Int = SettingsEnums.SETTINGS_SYSTEM_CATEGORY
     override fun getLogTag(): String = "SmartisanAdvanced"
