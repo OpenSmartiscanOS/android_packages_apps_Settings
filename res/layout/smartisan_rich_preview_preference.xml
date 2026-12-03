@@ -32,7 +32,7 @@
             android:duplicateParentState="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/smartisan_compact"
+            android:fontFamily="sans-serif"
             android:textColor="@color/smartisan_item_title_color"
             android:textSize="17sp" />
 
@@ -42,7 +42,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:fontFamily="@font/smartisan_compact"
+            android:fontFamily="sans-serif"
             android:textColor="@color/smartisan_item_summary_color"
             android:textSize="13sp" />
     </LinearLayout>

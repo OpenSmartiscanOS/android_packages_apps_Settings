@@ -85,8 +85,8 @@
         <item name="android:colorControlActivated">@color/smartisan_accent_blue</item>
         <item name="colorControlActivated">@color/smartisan_accent_blue</item>
         <item name="android:windowAnimationStyle">@style/SmartisanActivityAnimation</item>
-        <item name="android:fontFamily">@font/smartisan_compact</item>
-        <item name="fontFamily">@font/smartisan_compact</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
     </style>
 
     <style name="Theme.Settings.Expressive.NoActionBar">

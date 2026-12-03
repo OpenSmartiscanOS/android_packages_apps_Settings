@@ -38,7 +38,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:fontFamily="@font/smartisan_compact"
+                android:fontFamily="sans-serif"
                 android:textColor="#88000000"
                 android:textSize="11.5sp" />
         </LinearLayout>

@@ -12,7 +12,7 @@
         android:id="@+id/smartisan_spec_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/smartisan_compact_medium_family"
+        android:fontFamily="sans-serif-medium"
         android:textColor="#B3000000"
         android:textSize="13.5sp" />
 
@@ -21,7 +21,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="3dp"
-        android:fontFamily="@font/smartisan_compact"
+        android:fontFamily="sans-serif"
         android:lineSpacingMultiplier="1.15"
         android:textColor="#80000000"
         android:textSize="12.5sp" />

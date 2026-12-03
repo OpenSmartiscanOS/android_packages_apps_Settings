@@ -10,7 +10,7 @@
         android:id="@+id/smartisan_airplane_popup_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/smartisan_compact"
+        android:fontFamily="sans-serif"
         android:lineSpacingExtra="10dp"
         android:textColor="#888888"
         android:textSize="14.5sp" />

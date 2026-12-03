@@ -51,7 +51,7 @@
                 android:layout_marginStart="56dp"
                 android:layout_marginEnd="56dp"
                 android:ellipsize="end"
-                android:fontFamily="@font/smartisan_compact_medium_family"
+                android:fontFamily="sans-serif-medium"
                 android:gravity="center"
                 android:maxLines="1"
                 android:textColor="@color/smartisan_title_bar_text"

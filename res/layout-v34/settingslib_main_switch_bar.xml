@@ -28,7 +28,7 @@
             android:layout_marginVertical="12dp"
             android:layout_gravity="center_vertical"
             android:ellipsize="end"
-            android:fontFamily="@font/smartisan_compact"
+            android:fontFamily="sans-serif"
             android:textSize="16.5sp"
             android:textColor="#CC000000" />
 

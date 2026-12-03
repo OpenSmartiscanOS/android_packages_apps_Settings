@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@null"
-    android:fontFamily="@font/smartisan_compact"
+    android:fontFamily="sans-serif"
     android:gravity="center_horizontal"
     android:paddingHorizontal="24dp"
     android:paddingTop="6dp"
