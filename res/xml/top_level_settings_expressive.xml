@@ -10,7 +10,7 @@
         android:key="top_level_connectivity_category">
 
         <com.android.settings.smartisan.SmartisanAirplanePreference
-            android:icon="@drawable/smartisan_ic_airplane"
+            android:icon="@drawable/smartisan_sel_ic_airplane"
             android:key="top_level_airplane_mode"
             android:order="-70"
             android:title="@string/smartisan_menu_airplane_mode"
@@ -18,7 +18,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanWifiFragment"
-            android:icon="@drawable/smartisan_ic_wifi"
+            android:icon="@drawable/smartisan_sel_ic_wifi"
             android:key="top_level_network"
             android:order="-60"
             android:title="@string/smartisan_menu_wlan"
@@ -26,7 +26,7 @@
             settings:controller="com.android.settings.smartisan.SmartisanTopLevelWifiController" />
 
         <com.android.settings.widget.HomepagePreference
-            android:icon="@drawable/smartisan_ic_mobile_data"
+            android:icon="@drawable/smartisan_sel_ic_mobile_data"
             android:key="top_level_mobile_data"
             android:order="-50"
             android:title="@string/smartisan_menu_mobile_data"
@@ -34,7 +34,7 @@
 
         <com.android.settings.smartisan.SmartisanGpsPreference
             android:fragment="com.android.settings.location.LocationSettings"
-            android:icon="@drawable/smartisan_ic_gps"
+            android:icon="@drawable/smartisan_sel_ic_gps"
             android:key="top_level_location"
             android:order="-40"
             android:title="@string/smartisan_menu_gps"
@@ -43,7 +43,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanBluetoothFragment"
-            android:icon="@drawable/smartisan_ic_bluetooth"
+            android:icon="@drawable/smartisan_sel_ic_bluetooth"
             android:key="top_level_connected_devices"
             android:order="-30"
             android:title="@string/smartisan_menu_bluetooth"
@@ -52,7 +52,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.network.NetworkProviderCallsSmsFragment"
-            android:icon="@drawable/smartisan_ic_sim"
+            android:icon="@drawable/smartisan_sel_ic_sim"
             android:key="top_level_dual_sim"
             android:order="-20"
             android:title="@string/smartisan_menu_dual_sim"
@@ -60,7 +60,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanMoreConnectivityFragment"
-            android:icon="@drawable/smartisan_ic_more_connectivity"
+            android:icon="@drawable/smartisan_sel_ic_more_connectivity"
             android:key="top_level_more_connectivity"
             android:order="-10"
             android:title="@string/smartisan_menu_more_connectivity" />
@@ -73,21 +73,21 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanBigBangFragment"
-            android:icon="@drawable/smartisan_ic_big_bang"
+            android:icon="@drawable/smartisan_sel_ic_big_bang"
             android:key="top_level_big_bang"
             android:order="-30"
             android:title="@string/smartisan_menu_big_bang"
             settings:controller="com.android.settings.smartisan.SmartisanBigBangEntryController" />
 
         <com.android.settings.widget.HomepagePreference
-            android:icon="@drawable/smartisan_ic_one_step"
+            android:icon="@drawable/smartisan_sel_ic_one_step"
             android:key="top_level_one_step"
             android:order="-20"
             android:title="@string/smartisan_menu_one_step"
             settings:controller="com.android.settings.smartisan.SmartisanOneStepController" />
 
         <com.android.settings.widget.HomepagePreference
-            android:icon="@drawable/smartisan_ic_game_mode"
+            android:icon="@drawable/smartisan_sel_ic_game_mode"
             android:key="top_level_game_mode"
             android:order="-10"
             android:title="@string/smartisan_menu_game_mode"
@@ -101,7 +101,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanWallpaperSettingsFragment"
-            android:icon="@drawable/smartisan_ic_wallpaper"
+            android:icon="@drawable/smartisan_sel_ic_wallpaper"
             android:key="top_level_wallpaper"
             android:order="-50"
             android:title="@string/smartisan_menu_themes_wallpapers"
@@ -109,7 +109,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanLauncherSettingsFragment"
-            android:icon="@drawable/smartisan_ic_launcher"
+            android:icon="@drawable/smartisan_sel_ic_launcher"
             android:key="top_level_launcher"
             android:order="-40"
             android:title="@string/smartisan_menu_launcher"
@@ -117,7 +117,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanDisplayFragment"
-            android:icon="@drawable/smartisan_ic_display"
+            android:icon="@drawable/smartisan_sel_ic_display"
             android:key="top_level_display"
             android:order="-30"
             android:title="@string/smartisan_menu_screen_font"
@@ -126,7 +126,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanSoundFragment"
-            android:icon="@drawable/smartisan_ic_sound"
+            android:icon="@drawable/smartisan_sel_ic_sound"
             android:key="top_level_sound"
             android:order="-20"
             android:title="@string/smartisan_menu_sound_vibration"
@@ -134,7 +134,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.gestures.GestureSettings"
-            android:icon="@drawable/smartisan_ic_navbar"
+            android:icon="@drawable/smartisan_sel_ic_navbar"
             android:key="top_level_navigation"
             android:order="-10"
             android:title="@string/smartisan_menu_navigation" />
@@ -147,14 +147,14 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanRefinedSettingsFragment"
-            android:icon="@drawable/smartisan_ic_obsession"
+            android:icon="@drawable/smartisan_sel_ic_obsession"
             android:key="top_level_refined"
             android:order="-20"
             android:title="@string/smartisan_menu_refined" />
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.gestures.OneHandedSettings"
-            android:icon="@drawable/smartisan_ic_one_hand"
+            android:icon="@drawable/smartisan_sel_ic_one_hand"
             android:key="top_level_one_handed"
             android:order="-10"
             android:title="@string/smartisan_menu_one_handed" />
@@ -167,7 +167,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanSecurityFragment"
-            android:icon="@drawable/smartisan_ic_lock"
+            android:icon="@drawable/smartisan_sel_ic_lock"
             android:key="top_level_security"
             android:order="-80"
             android:title="@string/smartisan_menu_unlock_security"
@@ -175,7 +175,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.privacy.PrivacyDashboardFragment"
-            android:icon="@drawable/smartisan_ic_privacy"
+            android:icon="@drawable/smartisan_sel_ic_privacy"
             android:key="top_level_privacy"
             android:order="-70"
             android:title="@string/smartisan_menu_privacy"
@@ -183,7 +183,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.applications.AppDashboardFragment"
-            android:icon="@drawable/smartisan_ic_apps"
+            android:icon="@drawable/smartisan_sel_ic_apps"
             android:key="top_level_apps"
             android:order="-60"
             android:title="@string/smartisan_menu_applications"
@@ -191,7 +191,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.notification.ConfigureNotificationSettings"
-            android:icon="@drawable/smartisan_ic_notifications"
+            android:icon="@drawable/smartisan_sel_ic_notifications"
             android:key="top_level_notifications"
             android:order="-50"
             android:title="@string/smartisan_menu_notifications"
@@ -199,7 +199,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.notification.modes.ZenModesListFragment"
-            android:icon="@drawable/smartisan_ic_dnd"
+            android:icon="@drawable/smartisan_sel_ic_dnd"
             android:key="top_level_priority_modes"
             android:order="-40"
             android:title="@string/smartisan_menu_dnd"
@@ -208,7 +208,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.fuelgauge.batteryusage.PowerUsageSummary"
-            android:icon="@drawable/smartisan_ic_battery"
+            android:icon="@drawable/smartisan_sel_ic_battery"
             android:key="top_level_battery"
             android:order="-30"
             android:title="@string/smartisan_menu_battery"
@@ -217,7 +217,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.deviceinfo.StorageDashboardFragment"
-            android:icon="@drawable/smartisan_ic_storage"
+            android:icon="@drawable/smartisan_sel_ic_storage"
             android:key="top_level_storage"
             android:order="-20"
             android:title="@string/smartisan_menu_storage"
@@ -225,7 +225,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanLanguageInputFragment"
-            android:icon="@drawable/smartisan_ic_language"
+            android:icon="@drawable/smartisan_sel_ic_language"
             android:key="top_level_language_input"
             android:order="-10"
             android:title="@string/smartisan_menu_language_input" />
@@ -237,21 +237,21 @@
         android:key="top_level_system_apps_category">
 
         <com.android.settings.widget.HomepagePreference
-            android:icon="@drawable/smartisan_ic_contacts"
+            android:icon="@drawable/smartisan_sel_ic_contacts"
             android:key="top_level_contacts"
             android:order="-30"
             android:title="@string/smartisan_menu_contacts"
             settings:controller="com.android.settings.smartisan.SmartisanContactsSettingsController" />
 
         <com.android.settings.widget.HomepagePreference
-            android:icon="@drawable/smartisan_ic_phone"
+            android:icon="@drawable/smartisan_sel_ic_phone"
             android:key="top_level_phone"
             android:order="-20"
             android:title="@string/smartisan_menu_phone"
             settings:controller="com.android.settings.smartisan.SmartisanPhoneSettingsController" />
 
         <com.android.settings.widget.HomepagePreference
-            android:icon="@drawable/smartisan_ic_messages"
+            android:icon="@drawable/smartisan_sel_ic_messages"
             android:key="top_level_messages"
             android:order="-10"
             android:title="@string/smartisan_menu_messages"
@@ -265,7 +265,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanAdvancedSettingsFragment"
-            android:icon="@drawable/smartisan_ic_advanced"
+            android:icon="@drawable/smartisan_sel_ic_advanced"
             android:key="top_level_system"
             android:order="-40"
             android:title="@string/smartisan_menu_advanced"
@@ -273,14 +273,14 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.accessibility.AccessibilitySettings"
-            android:icon="@drawable/smartisan_ic_accessibility"
+            android:icon="@drawable/smartisan_sel_ic_accessibility"
             android:key="top_level_accessibility"
             android:order="-30"
             android:title="@string/smartisan_menu_accessibility"
             settings:highlightableMenuKey="@string/menu_key_accessibility" />
 
         <com.android.settings.widget.HomepagePreference
-            android:icon="@drawable/smartisan_ic_update"
+            android:icon="@drawable/smartisan_sel_ic_update"
             android:key="top_level_system_update"
             android:order="-20"
             android:title="@string/smartisan_menu_system_update"
@@ -288,7 +288,7 @@
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanAboutFragment"
-            android:icon="@drawable/smartisan_ic_about"
+            android:icon="@drawable/smartisan_sel_ic_about"
             android:key="top_level_about_device"
             android:order="-10"
             android:title="@string/smartisan_menu_about"
