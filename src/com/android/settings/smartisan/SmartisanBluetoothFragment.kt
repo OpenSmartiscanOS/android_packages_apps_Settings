@@ -144,7 +144,7 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
             setTitle(R.string.connected_device_saved_title)
             setOnPreferenceClickListener {
                 SubSettingLauncher(ctx)
-                    .setDestination(PreviouslyAdvancedConnectedDeviceDashboardFragment::class.java.name)
+                    .setDestination(PreviouslyConnectedDeviceDashboardFragment::class.java.name)
                     .setTitleRes(R.string.connected_device_saved_title)
                     .setSourceMetricsCategory(metricsCategory)
                     .launch()

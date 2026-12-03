@@ -32,9 +32,9 @@ class SmartisanExperimentalFragment : SettingsPreferenceFragment() {
         screen.addPreference(g1)
         g1.addPreference(SmartisanNavPreference(ctx).apply {
             key = "sexp_multi_user"
-            setTitle(R.string.smartisan_adv_multi_user)
+            setTitle(R.string.smartisan_adv_users)
             setOnPreferenceClickListener {
-                launchSub(UserSettings::class.java.name, R.string.smartisan_adv_multi_user)
+                launchSub(UserSettings::class.java.name, R.string.smartisan_adv_users)
                 true
             }
         })
@@ -91,7 +91,7 @@ class SmartisanExperimentalFragment : SettingsPreferenceFragment() {
             key = "sexp_dev_options"
             setTitle(R.string.smartisan_adv_developer)
             setOnPreferenceClickListener {
-                launchSub(DevelopmentSettingsDashboardFragment::class.java.name, R.string.development_settings_title)
+                launchSub(DevelopmentSettingsDashboardFragment::class.java.name, R.string.smartisan_adv_developer)
                 true
             }
         })
