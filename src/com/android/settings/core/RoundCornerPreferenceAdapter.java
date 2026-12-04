@@ -28,6 +28,8 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceGroupAdapter;
 import androidx.preference.PreferenceViewHolder;
 
+import com.android.settings.smartisan.SmartisanCardDrawable;
+import com.android.settingslib.widget.GroupSectionDividerMixin;
 import com.android.settingslib.widget.SettingsThemeHelper;
 import com.android.settingslib.widget.theme.R;
 
@@ -69,6 +71,10 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
 
     @Override
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder, int position) {
+        if (mPreferenceGroup.getContext().getResources().getBoolean(
+                com.android.settings.R.bool.smartisan_settings_ui)) {
+            SmartisanCardDrawable.captureOriginalPadding(holder.itemView);
+        }
         super.onBindViewHolder(holder, position);
         updateBackground(holder, position);
     }
@@ -85,7 +91,6 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
         }
 
         if (((CornerType & ROUND_CORNER_TOP) != 0) && ((CornerType & ROUND_CORNER_BOTTOM) == 0)) {
-            // the first
             return isSelected
                     ? SettingsThemeHelper.isExpressiveTheme(mPreferenceGroup.getContext())
                             ? R.drawable.settingslib_round_background_top_selected
@@ -93,7 +98,6 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
                     : R.drawable.settingslib_round_background_top;
         } else if (((CornerType & ROUND_CORNER_BOTTOM) != 0)
                 && ((CornerType & ROUND_CORNER_TOP) == 0)) {
-            // the last
             return isSelected
                     ? SettingsThemeHelper.isExpressiveTheme(mPreferenceGroup.getContext())
                             ? R.drawable.settingslib_round_background_bottom_selected
@@ -101,14 +105,12 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
                     : R.drawable.settingslib_round_background_bottom;
         } else if (((CornerType & ROUND_CORNER_TOP) != 0)
                 && ((CornerType & ROUND_CORNER_BOTTOM) != 0)) {
-            // the only one preference
             return isSelected
                     ? SettingsThemeHelper.isExpressiveTheme(mPreferenceGroup.getContext())
                             ? R.drawable.settingslib_round_background_selected
                             : com.android.settings.R.drawable.round_background_selected
                     : R.drawable.settingslib_round_background;
         } else {
-            // in the center
             return isSelected
                     ? SettingsThemeHelper.isExpressiveTheme(mPreferenceGroup.getContext())
                             ? R.drawable.settingslib_round_background_center_selected
@@ -117,7 +119,24 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
         }
     }
 
-    @SuppressWarnings("WeakerAccess") /* synthetic access */
+    private int getSmartisanCardType(int position) {
+        if (position < 0 || mRoundCornerMappingList == null
+                || position >= mRoundCornerMappingList.size()) {
+            return 0;
+        }
+        int cornerType = mRoundCornerMappingList.get(position);
+        if ((cornerType & ROUND_CORNER_CENTER) == 0) {
+            return 0;
+        }
+        boolean top = (cornerType & ROUND_CORNER_TOP) != 0;
+        boolean bottom = (cornerType & ROUND_CORNER_BOTTOM) != 0;
+        if (top && bottom) return SmartisanCardDrawable.TYPE_SINGLE;
+        if (top) return SmartisanCardDrawable.TYPE_TOP;
+        if (bottom) return SmartisanCardDrawable.TYPE_BOTTOM;
+        return SmartisanCardDrawable.TYPE_MID;
+    }
+
+    @SuppressWarnings("WeakerAccess")
     private void updatePreferences() {
         List<Integer> next = new ArrayList<>();
         mappingPreferenceGroup(next, mPreferenceGroup);
@@ -134,6 +153,12 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
         for (int i = 0; i < groupSize; i++) {
             Preference pref = group.getPreference(i);
             if (!pref.isVisible()) {
+                continue;
+            }
+
+            if (pref instanceof GroupSectionDividerMixin) {
+                visibleList.add(0);
+                lastItemIdxInList = -1;
                 continue;
             }
 
@@ -178,30 +203,45 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
         return false;
     }
 
-    /** handle roundCorner background */
     private void updateBackground(PreferenceViewHolder holder, int position) {
         if (position < 0 || mRoundCornerMappingList == null
                 || position >= mRoundCornerMappingList.size()) {
             return;
         }
-        @DrawableRes int backgroundRes = getRoundCornerDrawableRes(position, false /* isSelected*/);
-
+        if (!mPreferenceGroup.getContext().getResources().getBoolean(
+                com.android.settings.R.bool.smartisan_settings_ui)) {
+            holder.itemView.setBackgroundResource(getRoundCornerDrawableRes(position, false));
+            return;
+        }
+        int cardType = getSmartisanCardType(position);
         View v = holder.itemView;
-        v.setBackgroundResource(backgroundRes);
-        if (backgroundRes == 0) {
+        SmartisanCardDrawable.apply(v, cardType);
+        if (cardType == 0) {
             Preference item = getItem(position);
             if (item instanceof PreferenceCategory) {
-                boolean hasChildren = position > 0 && hasVisibleChild((PreferenceCategory) item);
-                v.setVisibility(hasChildren ? View.VISIBLE : View.GONE);
-                android.view.ViewGroup.LayoutParams lp = v.getLayoutParams();
-                if (lp != null) {
-                    int h = hasChildren
-                            ? v.getResources().getDimensionPixelSize(
-                                    com.android.settings.R.dimen.smartisan_group_gap)
-                            : 0;
-                    if (lp.height != h) {
-                        lp.height = h;
+                CharSequence title = item.getTitle();
+                boolean hasTitle = title != null && title.length() > 0;
+                boolean hasChildren = hasVisibleChild((PreferenceCategory) item);
+                if (hasTitle) {
+                    v.setVisibility(hasChildren ? View.VISIBLE : View.GONE);
+                    android.view.ViewGroup.LayoutParams lp = v.getLayoutParams();
+                    if (lp != null && lp.height != android.view.ViewGroup.LayoutParams.WRAP_CONTENT) {
+                        lp.height = android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
                         v.setLayoutParams(lp);
+                    }
+                } else {
+                    boolean showGap = position > 0 && hasChildren;
+                    v.setVisibility(showGap ? View.VISIBLE : View.GONE);
+                    android.view.ViewGroup.LayoutParams lp = v.getLayoutParams();
+                    if (lp != null) {
+                        int h = showGap
+                                ? v.getResources().getDimensionPixelSize(
+                                        com.android.settings.R.dimen.smartisan_group_gap)
+                                : 0;
+                        if (lp.height != h) {
+                            lp.height = h;
+                            v.setLayoutParams(lp);
+                        }
                     }
                 }
             }

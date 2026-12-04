@@ -3,21 +3,20 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="96dp"
+    android:minHeight="118dp"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:background="@drawable/settingslib_round_background_stateful"
-    android:paddingStart="24dp"
-    android:paddingEnd="24dp"
-    android:paddingVertical="14dp">
+    android:paddingStart="30dp"
+    android:paddingEnd="18dp"
+    android:paddingVertical="16dp">
 
     <ImageView
         android:id="@android:id/icon"
-        android:layout_width="54dp"
-        android:layout_height="68dp"
-        android:layout_marginEnd="16dp"
+        android:layout_width="56dp"
+        android:layout_height="72dp"
+        android:layout_marginEnd="18dp"
         android:contentDescription="@null"
-        android:scaleType="centerInside" />
+        android:scaleType="fitCenter" />
 
     <LinearLayout
         android:duplicateParentState="true"
@@ -44,13 +43,14 @@
             android:layout_marginTop="4dp"
             android:fontFamily="sans-serif"
             android:textColor="@color/smartisan_item_summary_color"
-            android:textSize="13sp" />
+            android:textSize="13.5sp" />
     </LinearLayout>
 
     <ImageView
         android:duplicateParentState="true"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="22dp"
+        android:layout_height="27dp"
         android:contentDescription="@null"
+        android:scaleType="fitCenter"
         android:src="@drawable/smartisan_sel_arrow" />
 </com.android.settingslib.widget.DrawableStateLinearLayout>

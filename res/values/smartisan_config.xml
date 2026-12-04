@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Master switch for Smartisan OS A11 Settings UI reconstruction on Android 16.
+         Setting to false falls back to native A16 Settings behavior. -->
+    <bool name="smartisan_settings_ui">true</bool>
+    <item type="id" name="smartisan_orig_padding" />
+</resources>

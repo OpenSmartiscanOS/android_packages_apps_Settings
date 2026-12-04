@@ -2,11 +2,12 @@ package com.android.settings.smartisan
 
 import android.app.Activity
 import android.app.UiModeManager
-import android.provider.Settings
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color
+import android.provider.Settings
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowInsetsController
 import android.widget.TextView
 import android.widget.Toolbar
@@ -33,7 +34,6 @@ object SmartisanUiHelper {
         val umm = context.getSystemService(UiModeManager::class.java)
         umm?.setNightModeActivated(enabled)
         try {
-            // Keep Smartisan dark navbar chrome synced with A16 system dark theme
             Settings.Global.putInt(context.contentResolver, "navigationbar_theme", if (enabled) 1 else 0)
         } catch (_: Exception) {}
     }
@@ -58,7 +58,7 @@ object SmartisanUiHelper {
     @JvmStatic
     fun applyLightSystemBars(activity: Activity) {
         val window = activity.window ?: return
-        window.statusBarColor = Color.TRANSPARENT
+        window.statusBarColor = Color.WHITE
         window.navigationBarColor = Color.TRANSPARENT
         window.isNavigationBarContrastEnforced = false
         val decor = window.decorView
@@ -130,13 +130,15 @@ object SmartisanUiHelper {
         val density = recyclerView.resources.displayMetrics.density
         val topPad = (12 * density).toInt()
         val bottomPad = (24 * density).toInt()
+        recyclerView.clipChildren = false
         recyclerView.clipToPadding = false
+        (recyclerView.parent as? ViewGroup)?.clipChildren = false
         recyclerView.overScrollMode = View.OVER_SCROLL_ALWAYS
         recyclerView.edgeEffectFactory = SmartisanOverScrollEdgeEffectFactory()
         recyclerView.setPadding(
-            recyclerView.paddingLeft,
+            0,
             maxOf(recyclerView.paddingTop, topPad),
-            recyclerView.paddingRight,
+            0,
             maxOf(recyclerView.paddingBottom, bottomPad)
         )
     }

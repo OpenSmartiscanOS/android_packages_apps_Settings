@@ -1,27 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@android:id/background" android:gravity="center_vertical" android:height="9dp">
-        <shape android:shape="rectangle">
-            <corners android:radius="4.5dp" />
-            <gradient android:angle="270" android:startColor="#5C5C5C" android:centerColor="#747474" android:endColor="#868686" />
-            <stroke android:width="0.5dp" android:color="#40000000" />
-        </shape>
+    <item android:id="@android:id/background" android:gravity="center_vertical" android:drawable="@drawable/smartisan_thin_track" />
+    <item android:id="@android:id/secondaryProgress" android:gravity="center_vertical">
+        <scale android:drawable="@drawable/smartisan_thin_track" android:scaleWidth="100%" />
     </item>
-    <item android:id="@android:id/secondaryProgress" android:gravity="center_vertical" android:height="9dp">
-        <clip>
-            <shape android:shape="rectangle">
-                <corners android:radius="4.5dp" />
-                <solid android:color="#C8C8C8" />
-            </shape>
-        </clip>
-    </item>
-    <item android:id="@android:id/progress" android:gravity="center_vertical" android:height="9dp">
-        <clip>
-            <shape android:shape="rectangle">
-                <corners android:radius="4.5dp" />
-                <gradient android:angle="270" android:startColor="#6E94EC" android:endColor="#4E75DF" />
-                <stroke android:width="0.5dp" android:color="#3A5FCC" />
-            </shape>
-        </clip>
+    <item android:id="@android:id/progress" android:gravity="center_vertical" android:start="1dp" android:end="1dp">
+        <scale android:drawable="@drawable/smartisan_thin_progress" android:scaleWidth="100%" />
     </item>
 </layer-list>

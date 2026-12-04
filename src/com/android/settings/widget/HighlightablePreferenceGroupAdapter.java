@@ -45,6 +45,9 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.accessibility.AccessibilityUtil;
+import androidx.preference.PreferenceCategory;
+import com.android.settings.smartisan.SmartisanCardDrawable;
+import com.android.settingslib.widget.GroupSectionDividerMixin;
 import com.android.settingslib.widget.SettingsPreferenceGroupAdapter;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
@@ -113,10 +116,78 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
         mHighlightBackgroundRes = R.drawable.preference_background_highlighted;
     }
 
+    private int resolveSmartisanCardType(int position) {
+        Preference pref = getItem(position);
+        if (pref == null || pref instanceof PreferenceCategory || pref instanceof GroupSectionDividerMixin) {
+            return 0;
+        }
+        int resId = getRoundCornerDrawableRes(position, false, false);
+        if (resId == com.android.settingslib.widget.theme.R.drawable.settingslib_round_background) {
+            return SmartisanCardDrawable.TYPE_SINGLE;
+        } else if (resId == com.android.settingslib.widget.theme.R.drawable.settingslib_round_background_top) {
+            return SmartisanCardDrawable.TYPE_TOP;
+        } else if (resId == com.android.settingslib.widget.theme.R.drawable.settingslib_round_background_bottom) {
+            return SmartisanCardDrawable.TYPE_BOTTOM;
+        } else if (resId == com.android.settingslib.widget.theme.R.drawable.settingslib_round_background_center) {
+            return SmartisanCardDrawable.TYPE_MID;
+        }
+        return 0;
+    }
+
+    private boolean categoryHasVisibleChild(PreferenceCategory category) {
+        for (int i = 0; i < category.getPreferenceCount(); i++) {
+            if (category.getPreference(i).isVisible()) return true;
+        }
+        return false;
+    }
+
+    private void applySmartisanSubpageCard(PreferenceViewHolder holder, int position) {
+        View v = holder.itemView;
+        int cardType = resolveSmartisanCardType(position);
+        SmartisanCardDrawable.apply(v, cardType);
+        if (cardType == 0) {
+            Preference item = getItem(position);
+            if (item instanceof PreferenceCategory) {
+                CharSequence title = item.getTitle();
+                boolean hasTitle = title != null && title.length() > 0;
+                boolean hasChildren = categoryHasVisibleChild((PreferenceCategory) item);
+                if (hasTitle) {
+                    v.setVisibility(hasChildren ? View.VISIBLE : View.GONE);
+                    android.view.ViewGroup.LayoutParams lp = v.getLayoutParams();
+                    if (lp != null && lp.height != android.view.ViewGroup.LayoutParams.WRAP_CONTENT) {
+                        lp.height = android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
+                        v.setLayoutParams(lp);
+                    }
+                } else {
+                    boolean showGap = position > 0 && hasChildren;
+                    v.setVisibility(showGap ? View.VISIBLE : View.GONE);
+                    android.view.ViewGroup.LayoutParams lp = v.getLayoutParams();
+                    if (lp != null) {
+                        int h = showGap
+                                ? v.getResources().getDimensionPixelSize(
+                                        com.android.settings.R.dimen.smartisan_group_gap)
+                                : 0;
+                        if (lp.height != h) {
+                            lp.height = h;
+                            v.setLayoutParams(lp);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     @Override
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder, int position) {
-        super.onBindViewHolder(holder, position);
-        updateBackground(holder, position);
+        if (mContext.getResources().getBoolean(R.bool.smartisan_settings_ui)) {
+            SmartisanCardDrawable.captureOriginalPadding(holder.itemView);
+            super.onBindViewHolder(holder, position);
+            applySmartisanSubpageCard(holder, position);
+            updateBackground(holder, position);
+        } else {
+            super.onBindViewHolder(holder, position);
+            updateBackground(holder, position);
+        }
     }
 
     @VisibleForTesting
@@ -256,7 +327,7 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
 
         if (!animate || backgroundFromDrawable == null || backgroundToDrawable == null) {
             // Fallback
-            v.setBackgroundResource(backgroundTo);
+            SmartisanCardDrawable.apply(v, resolveSmartisanCardType(position));
             Log.d(TAG, "AddHighlight: Not animation requested - setting highlight background");
             holder.setIsRecyclable(false);
             requestRemoveHighlightDelayed(holder, position);
@@ -307,7 +378,7 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
                     v.setTag(R.id.active_background_animator, null);
                 }
 
-                v.setBackgroundResource(backgroundTo);
+                SmartisanCardDrawable.apply(v, resolveSmartisanCardType(position));
 
                 if (Boolean.TRUE.equals(v.getTag(R.id.preference_highlighted))) {
                     requestRemoveHighlightDelayed(holder, position);
@@ -326,7 +397,7 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
                 }
 
                 if (Boolean.TRUE.equals(v.getTag(R.id.preference_highlighted))) {
-                    v.setBackgroundResource(backgroundTo);
+                    SmartisanCardDrawable.apply(v, resolveSmartisanCardType(position));
                     requestRemoveHighlightDelayed(holder, position);
                 } else {
                     v.setBackgroundResource(backgroundFrom);
@@ -355,7 +426,7 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
         Drawable backgroundToDrawable = ContextCompat.getDrawable(context, backgroundTo);
 
         if (!animate || backgroundFromDrawable == null || backgroundToDrawable == null) {
-            v.setBackgroundResource(backgroundTo);
+            SmartisanCardDrawable.apply(v, resolveSmartisanCardType(position));
             v.setTag(R.id.preference_highlighted, false);
             holder.setIsRecyclable(true);
             Log.d(TAG, "RemoveHighlight: No animation requested - setting normal background");
@@ -394,7 +465,7 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
                     @Override
                     public void onAnimationEnd(@NonNull Animator animation) {
                         super.onAnimationEnd(animation);
-                        v.setBackgroundResource(backgroundTo);
+                        SmartisanCardDrawable.apply(v, resolveSmartisanCardType(position));
 
                         v.setTag(R.id.preference_highlighted, false);
                         holder.setIsRecyclable(true);
@@ -407,7 +478,7 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
                     @Override
                     public void onAnimationCancel(@NonNull Animator animation) {
                         super.onAnimationCancel(animation);
-                        v.setBackgroundResource(backgroundTo);
+                        SmartisanCardDrawable.apply(v, resolveSmartisanCardType(position));
                         v.setTag(R.id.preference_highlighted, false);
                         holder.setIsRecyclable(true);
 

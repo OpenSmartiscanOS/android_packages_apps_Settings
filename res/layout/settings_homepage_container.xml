@@ -32,7 +32,7 @@
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/smartisan_titlebar_height"
-                android:background="@drawable/smartisan_title_bar_9patch">
+                android:background="#FFFFFF">
 
                 <TextView
                     android:id="@+id/smartisan_homepage_title"
@@ -42,24 +42,24 @@
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/settings_label"
                     android:textColor="@color/smartisan_title_bar_text"
-                    android:textSize="18sp" />
+                    android:textSize="18.5sp" />
 
                 <FrameLayout
                     android:id="@+id/smartisan_search_container"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_gravity="end|center_vertical"
-                    android:paddingEnd="4dp">
+                    android:paddingEnd="6dp">
 
                     <ImageView
                         android:id="@+id/search_action_bar"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
                         android:layout_gravity="center"
-                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:background="@null"
                         android:contentDescription="@string/search_menu"
-                        android:padding="12dp"
-                        android:scaleType="centerInside"
+                        android:padding="0dp"
+                        android:scaleType="fitCenter"
                         android:src="@drawable/smartisan_search_btn_selector" />
                 </FrameLayout>
             </FrameLayout>
@@ -77,14 +77,16 @@
             android:id="@+id/main_content_scrollable_container"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:clipChildren="true"
-            android:clipToPadding="true"
+            android:clipChildren="false"
+            android:clipToPadding="false"
             android:overScrollMode="always">
 
             <LinearLayout
                 android:id="@+id/homepage_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
                 android:orientation="vertical">
 
                 <FrameLayout
@@ -102,15 +104,19 @@
                 <FrameLayout
                     android:id="@+id/main_content"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 
-        <View
+        <ImageView
             android:id="@+id/smartisan_homepage_shadow"
             android:layout_width="match_parent"
-            android:layout_height="3dp"
+            android:layout_height="14dp"
             android:layout_gravity="top"
-            android:background="@drawable/smartisan_title_bar_shadow" />
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:src="@drawable/smartisan_title_bar_shadow_img" />
     </FrameLayout>
 </LinearLayout>

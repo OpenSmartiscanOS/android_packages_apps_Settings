@@ -144,7 +144,8 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
             requestWindowFeature(Window.FEATURE_NO_TITLE);
         }
 
-        if (isToolbarEnabled() && !isAnySetupWizard) {
+        final boolean smartisanUi = getResources().getBoolean(R.bool.smartisan_settings_ui);
+        if (isToolbarEnabled() && !isAnySetupWizard && smartisanUi) {
             super.setContentView(R.layout.smartisan_subsettings_base_layout);
             mCollapsingToolbarLayout = null;
             mAppBarLayout = findViewById(R.id.app_bar);
@@ -154,9 +155,17 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
                     R.anim.smartisan_trackball_open_enter, R.anim.smartisan_trackball_open_exit);
             overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE,
                     R.anim.smartisan_trackball_close_enter, R.anim.smartisan_trackball_close_exit);
+        } else if (isToolbarEnabled() && !isAnySetupWizard) {
+            int resId = SettingsThemeHelper.isExpressiveTheme(getApplicationContext())
+                    ? EXPRESSIVE_LAYOUT_ID : COLLAPSING_LAYOUT_ID;
+            super.setContentView(resId);
+            mCollapsingToolbarLayout =
+                    findViewById(com.android.settingslib.collapsingtoolbar.R.id.collapsing_toolbar);
+            mAppBarLayout = findViewById(R.id.app_bar);
+            getToolbarDelegate().initCollapsingToolbar(mCollapsingToolbarLayout, mAppBarLayout);
         } else {
             super.setContentView(R.layout.settings_base_layout);
-            if (!isAnySetupWizard) {
+            if (!isAnySetupWizard && smartisanUi) {
                 SmartisanUiHelper.setupSmartisanSubSettingsEdgeToEdge(this, null);
             }
         }
@@ -197,7 +206,13 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
         final ActionBar actionBar = getActionBar();
         if (actionBar != null) {
             actionBar.setDisplayShowTitleEnabled(false);
+            actionBar.setDisplayHomeAsUpEnabled(true);
+            actionBar.setHomeButtonEnabled(true);
             actionBar.setHomeAsUpIndicator(R.drawable.smartisan_back_btn_selector);
+        }
+        if (toolbar != null) {
+            toolbar.setNavigationIcon(R.drawable.smartisan_back_btn_selector);
+            toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
         }
     }
 

@@ -24,7 +24,7 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/smartisan_titlebar_height"
-            android:background="@drawable/smartisan_title_bar_9patch">
+            android:background="#FFFFFF">
 
             <Toolbar
                 android:id="@+id/action_bar"
@@ -55,7 +55,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:textColor="@color/smartisan_title_bar_text"
-                android:textSize="18sp" />
+                android:textSize="18.5sp" />
         </FrameLayout>
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -69,14 +69,18 @@
         <FrameLayout
             android:id="@+id/content_frame"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false" />
 
-        <View
+        <ImageView
             android:id="@+id/smartisan_title_shadow"
             android:layout_width="match_parent"
-            android:layout_height="3dp"
+            android:layout_height="14dp"
             android:layout_gravity="top"
-            android:background="@drawable/smartisan_title_bar_shadow" />
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:src="@drawable/smartisan_title_bar_shadow_img" />
 
         <include layout="@layout/settingslib_expressive_floating_toolbar_layout" />
     </FrameLayout>

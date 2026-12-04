@@ -6,7 +6,8 @@
     android:minHeight="@dimen/smartisan_item_min_height"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:background="@drawable/settingslib_round_background_stateful"
+    android:paddingStart="30dp"
+    android:paddingEnd="18dp"
     android:clipToPadding="false"
     android:baselineAligned="false">
 
@@ -32,7 +33,7 @@
             android:maxLines="2"
             android:textAlignment="viewStart"
             android:textColor="@color/smartisan_item_title_color"
-            android:textSize="16.5sp" />
+            android:textSize="17sp" />
 
         <TextView
             android:id="@android:id/summary"
@@ -40,12 +41,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:layout_marginEnd="4dp"
+            android:layout_marginEnd="0dp"
             android:ellipsize="end"
             android:fontFamily="sans-serif"
             android:gravity="end|center_vertical"
             android:maxLines="1"
-            android:maxWidth="150dp"
+            android:maxWidth="168dp"
             android:singleLine="true"
             android:textColor="@color/smartisan_item_summary_color"
             android:textSize="13.5sp" />
@@ -54,10 +55,10 @@
     <ImageView
         android:id="@+id/smartisan_chevron"
         android:duplicateParentState="true"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="22dp"
+        android:layout_height="27dp"
         android:layout_gravity="center_vertical"
         android:contentDescription="@null"
-        android:scaleType="centerInside"
+        android:scaleType="fitCenter"
         android:src="@drawable/smartisan_sel_arrow" />
 </com.android.settingslib.widget.DrawableStateLinearLayout>

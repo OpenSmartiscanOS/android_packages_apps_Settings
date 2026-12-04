@@ -1,84 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<com.android.settingslib.widget.DrawableStateLinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:minHeight="@dimen/smartisan_item_min_height"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="20dp"
-    android:paddingEnd="22dp"
+    android:paddingStart="22dp"
+    android:paddingEnd="18dp"
     android:contentDescription="@string/smartisan_language_flags_cd">
 
     <LinearLayout
+        android:id="@+id/smartisan_flags_container"
+        android:duplicateParentState="true"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp">
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp">
 
         <ImageView
+            android:id="@+id/smartisan_flag_0"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="49dp"
             android:layout_weight="1"
-            android:paddingHorizontal="2dp"
             android:scaleType="fitCenter"
             android:contentDescription="@null"
             android:src="@drawable/smartisan_flag_china" />
 
         <ImageView
+            android:id="@+id/smartisan_flag_1"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="49dp"
             android:layout_weight="1"
-            android:paddingHorizontal="2dp"
             android:scaleType="fitCenter"
             android:contentDescription="@null"
             android:src="@drawable/smartisan_flag_germany" />
 
         <ImageView
+            android:id="@+id/smartisan_flag_2"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="49dp"
             android:layout_weight="1"
-            android:paddingHorizontal="2dp"
             android:scaleType="fitCenter"
             android:contentDescription="@null"
             android:src="@drawable/smartisan_flag_usa" />
 
         <ImageView
+            android:id="@+id/smartisan_flag_3"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="49dp"
             android:layout_weight="1"
-            android:paddingHorizontal="2dp"
             android:scaleType="fitCenter"
             android:contentDescription="@null"
             android:src="@drawable/smartisan_flag_france" />
 
         <ImageView
+            android:id="@+id/smartisan_flag_4"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="49dp"
             android:layout_weight="1"
-            android:paddingHorizontal="2dp"
             android:scaleType="fitCenter"
             android:contentDescription="@null"
             android:src="@drawable/smartisan_flag_korea" />
 
         <ImageView
+            android:id="@+id/smartisan_flag_5"
             android:layout_width="0dp"
-            android:layout_height="36dp"
+            android:layout_height="49dp"
             android:layout_weight="1"
-            android:paddingHorizontal="2dp"
             android:scaleType="fitCenter"
             android:contentDescription="@null"
             android:src="@drawable/smartisan_flag_japan" />
     </LinearLayout>
 
     <ImageView
-        android:layout_width="20dp"
-        android:layout_height="24dp"
+        android:duplicateParentState="true"
+        android:layout_width="22dp"
+        android:layout_height="27dp"
         android:layout_marginStart="2dp"
         android:contentDescription="@null"
-        android:scaleType="centerInside"
-        android:src="@drawable/smartisan_ic_arrow" />
-</LinearLayout>
+        android:scaleType="fitCenter"
+        android:src="@drawable/smartisan_sel_arrow" />
+</com.android.settingslib.widget.DrawableStateLinearLayout>
