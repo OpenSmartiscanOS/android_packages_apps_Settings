@@ -1,14 +1,13 @@
 package com.android.settings.smartisan
 
-import android.app.AlertDialog
 import android.content.Context
 import android.util.AttributeSet
-import android.view.View
+import android.widget.ImageView
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
-import androidx.preference.SwitchPreferenceCompat
 import com.android.settings.R
 import com.google.android.material.materialswitch.MaterialSwitch
+import java.util.Locale
 
 class SmartisanGpsPreference @JvmOverloads constructor(
     context: Context,
@@ -68,7 +67,48 @@ class SmartisanLanguageFlagsPreference @JvmOverloads constructor(
     defStyleRes: Int = 0,
 ) : Preference(context, attrs, defStyleAttr, defStyleRes) {
 
+    private data class FlagSpec(val country: String, val lang: String, val drawableRes: Int)
+
+    private val defaultFlags = listOf(
+        FlagSpec("CN", "zh", R.drawable.smartisan_flag_china),
+        FlagSpec("DE", "de", R.drawable.smartisan_flag_germany),
+        FlagSpec("US", "en", R.drawable.smartisan_flag_usa),
+        FlagSpec("FR", "fr", R.drawable.smartisan_flag_france),
+        FlagSpec("KR", "ko", R.drawable.smartisan_flag_korea),
+        FlagSpec("JP", "ja", R.drawable.smartisan_flag_japan),
+    )
+
+    private val viewIds = intArrayOf(
+        R.id.smartisan_flag_0,
+        R.id.smartisan_flag_1,
+        R.id.smartisan_flag_2,
+        R.id.smartisan_flag_3,
+        R.id.smartisan_flag_4,
+        R.id.smartisan_flag_5,
+    )
+
     init {
         layoutResource = R.layout.smartisan_homepage_flags_preference
+    }
+
+    override fun onBindViewHolder(holder: PreferenceViewHolder) {
+        super.onBindViewHolder(holder)
+        val current = Locale.getDefault()
+        val matchIdx = defaultFlags.indexOfFirst {
+            it.country.equals(current.country, ignoreCase = true) ||
+                    it.lang.equals(current.language, ignoreCase = true)
+        }
+        val ordered = if (matchIdx > 0) {
+            val mutable = defaultFlags.toMutableList()
+            val hit = mutable.removeAt(matchIdx)
+            mutable.add(0, hit)
+            mutable
+        } else {
+            defaultFlags
+        }
+        for (i in viewIds.indices) {
+            (holder.findViewById(viewIds[i]) as? ImageView)
+                ?.setImageResource(ordered[i].drawableRes)
+        }
     }
 }

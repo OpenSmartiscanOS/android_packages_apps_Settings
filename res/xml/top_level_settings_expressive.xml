@@ -4,7 +4,7 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:key="top_level_settings">
 
-    <!-- Group 1: Connectivity (Smartisan exact order) -->
+    <!-- Group 1: Connectivity (exact A11 MainSettingsFragment order) -->
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:order="-130"
         android:key="top_level_connectivity_category">
@@ -51,7 +51,7 @@
             settings:controller="com.android.settings.smartisan.SmartisanTopLevelBluetoothController" />
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.network.NetworkProviderCallsSmsFragment"
+            android:fragment="com.android.settings.smartisan.SmartisanDualSimFragment"
             android:icon="@drawable/smartisan_sel_ic_sim"
             android:key="top_level_dual_sim"
             android:order="-20"
@@ -66,7 +66,7 @@
             android:title="@string/smartisan_menu_more_connectivity" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
-    <!-- Group 2: Smartisan Signature Features -->
+    <!-- Group 2: Smartisan Signature Features (大爆炸 / 一步 / 闪念胶囊 / Smartisan TNT) -->
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:order="-120"
         android:key="top_level_smartisan_features_category">
@@ -75,37 +75,33 @@
             android:fragment="com.android.settings.smartisan.SmartisanBigBangFragment"
             android:icon="@drawable/smartisan_sel_ic_big_bang"
             android:key="top_level_big_bang"
-            android:order="-30"
+            android:order="-40"
             android:title="@string/smartisan_menu_big_bang"
             settings:controller="com.android.settings.smartisan.SmartisanBigBangEntryController" />
 
         <com.android.settings.widget.HomepagePreference
             android:icon="@drawable/smartisan_sel_ic_one_step"
             android:key="top_level_one_step"
-            android:order="-20"
+            android:order="-30"
             android:title="@string/smartisan_menu_one_step"
             settings:controller="com.android.settings.smartisan.SmartisanOneStepController" />
 
         <com.android.settings.widget.HomepagePreference
             android:icon="@drawable/smartisan_sel_ic_idea_pills"
             android:key="top_level_idea_pills"
-            android:order="-15"
-            android:title="@string/smartisan_menu_idea_pills">
-            <intent
-                android:action="android.intent.action.MAIN"
-                android:targetPackage="com.smartisanos.ideapills"
-                android:targetClass="com.smartisanos.ideapills.setting.IdeaPillsSettingActivity" />
-        </com.android.settings.widget.HomepagePreference>
+            android:order="-20"
+            android:title="@string/smartisan_menu_idea_pills"
+            settings:controller="com.android.settings.smartisan.SmartisanIdeaPillsController" />
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.connecteddevice.ConnectedDeviceDashboardFragment"
+            android:fragment="com.android.settings.smartisan.SmartisanTntFragment"
             android:icon="@drawable/smartisan_sel_ic_tnt"
             android:key="top_level_tnt"
             android:order="-10"
             android:title="@string/smartisan_menu_tnt" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
-    <!-- Group 3: Appearance, Display & Sound -->
+    <!-- Group 3: Personalization, Display & Sound (主题、壁纸、图标 / 桌面设置项 / 屏幕和字体 / 声音和振动) -->
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:order="-110"
         android:key="top_level_personalize_category">
@@ -114,7 +110,7 @@
             android:fragment="com.android.settings.smartisan.SmartisanWallpaperSettingsFragment"
             android:icon="@drawable/smartisan_sel_ic_wallpaper"
             android:key="top_level_wallpaper"
-            android:order="-50"
+            android:order="-40"
             android:title="@string/smartisan_menu_themes_wallpapers"
             settings:highlightableMenuKey="@string/menu_key_wallpaper" />
 
@@ -122,7 +118,7 @@
             android:fragment="com.android.settings.smartisan.SmartisanLauncherSettingsFragment"
             android:icon="@drawable/smartisan_sel_ic_launcher"
             android:key="top_level_launcher"
-            android:order="-40"
+            android:order="-30"
             android:title="@string/smartisan_menu_launcher"
             settings:controller="com.android.settings.smartisan.SmartisanLauncherEntryController" />
 
@@ -130,7 +126,7 @@
             android:fragment="com.android.settings.smartisan.SmartisanDisplayFragment"
             android:icon="@drawable/smartisan_sel_ic_display"
             android:key="top_level_display"
-            android:order="-30"
+            android:order="-20"
             android:title="@string/smartisan_menu_screen_font"
             settings:highlightableMenuKey="@string/menu_key_display"
             settings:controller="com.android.settings.display.TopLevelDisplayPreferenceController" />
@@ -139,19 +135,12 @@
             android:fragment="com.android.settings.smartisan.SmartisanSoundFragment"
             android:icon="@drawable/smartisan_sel_ic_sound"
             android:key="top_level_sound"
-            android:order="-20"
+            android:order="-10"
             android:title="@string/smartisan_menu_sound_vibration"
             settings:highlightableMenuKey="@string/menu_key_sound" />
-
-        <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.gestures.GestureSettings"
-            android:icon="@drawable/smartisan_sel_ic_navbar"
-            android:key="top_level_navigation"
-            android:order="-10"
-            android:title="@string/smartisan_menu_navigation" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
-    <!-- Group 4: Efficiency & One-Handed Controls -->
+    <!-- Group 4: Obsession, Shortcut Keys & One-Handed (强迫症选项 / 按键快捷方式 / 单手操作优化) -->
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:order="-100"
         android:key="top_level_efficiency_category">
@@ -160,18 +149,25 @@
             android:fragment="com.android.settings.smartisan.SmartisanRefinedSettingsFragment"
             android:icon="@drawable/smartisan_sel_ic_obsession"
             android:key="top_level_refined"
-            android:order="-20"
+            android:order="-30"
             android:title="@string/smartisan_menu_refined" />
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.gestures.OneHandedSettings"
+            android:fragment="com.android.settings.smartisan.SmartisanShortcutFragment"
+            android:icon="@drawable/smartisan_sel_ic_shortcut"
+            android:key="top_level_shortcut_keys"
+            android:order="-20"
+            android:title="@string/smartisan_menu_shortcut_keys" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.smartisan.SmartisanOneHandFragment"
             android:icon="@drawable/smartisan_sel_ic_one_hand"
             android:key="top_level_one_handed"
             android:order="-10"
             android:title="@string/smartisan_menu_one_handed" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
-    <!-- Group 5: Security, Privacy, Apps, Notifications, Modes, Battery, Storage, Language -->
+    <!-- Group 5: Security, Apps, Notifications, DND, Language (解锁与安全 / 应用管理 / 通知 / 防打扰模式 / 语言和键盘) -->
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:order="-90"
         android:key="top_level_security_privacy_category">
@@ -180,59 +176,33 @@
             android:fragment="com.android.settings.smartisan.SmartisanSecurityFragment"
             android:icon="@drawable/smartisan_sel_ic_lock"
             android:key="top_level_security"
-            android:order="-80"
+            android:order="-50"
             android:title="@string/smartisan_menu_unlock_security"
             settings:highlightableMenuKey="@string/menu_key_security" />
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.privacy.PrivacyDashboardFragment"
-            android:icon="@drawable/smartisan_sel_ic_privacy"
-            android:key="top_level_privacy"
-            android:order="-70"
-            android:title="@string/smartisan_menu_privacy"
-            settings:highlightableMenuKey="@string/menu_key_privacy" />
-
-        <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.applications.AppDashboardFragment"
+            android:fragment="com.android.settings.smartisan.SmartisanAppsFragment"
             android:icon="@drawable/smartisan_sel_ic_apps"
             android:key="top_level_apps"
-            android:order="-60"
+            android:order="-40"
             android:title="@string/smartisan_menu_applications"
             settings:highlightableMenuKey="@string/menu_key_apps" />
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.notification.ConfigureNotificationSettings"
+            android:fragment="com.android.settings.smartisan.SmartisanNotificationFragment"
             android:icon="@drawable/smartisan_sel_ic_notifications"
             android:key="top_level_notifications"
-            android:order="-50"
+            android:order="-30"
             android:title="@string/smartisan_menu_notifications"
             settings:highlightableMenuKey="@string/menu_key_notifications" />
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.notification.modes.ZenModesListFragment"
             android:icon="@drawable/smartisan_sel_ic_dnd"
             android:key="top_level_priority_modes"
-            android:order="-40"
+            android:order="-20"
             android:title="@string/smartisan_menu_dnd"
             settings:highlightableMenuKey="@string/menu_key_priority_modes"
             settings:controller="com.android.settings.smartisan.SmartisanTopLevelDndController" />
-
-        <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.fuelgauge.batteryusage.PowerUsageSummary"
-            android:icon="@drawable/smartisan_sel_ic_battery"
-            android:key="top_level_battery"
-            android:order="-30"
-            android:title="@string/smartisan_menu_battery"
-            settings:highlightableMenuKey="@string/menu_key_battery"
-            settings:controller="com.android.settings.smartisan.SmartisanTopLevelBatteryController" />
-
-        <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.deviceinfo.StorageDashboardFragment"
-            android:icon="@drawable/smartisan_sel_ic_storage"
-            android:key="top_level_storage"
-            android:order="-20"
-            android:title="@string/smartisan_menu_storage"
-            settings:highlightableMenuKey="@string/menu_key_storage" />
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanLanguageInputFragment"
@@ -242,7 +212,7 @@
             android:title="@string/smartisan_menu_language_input" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
-    <!-- Group 6: Core System Apps -->
+    <!-- Group 6: Core System Apps (联系人 / 电话 / 短信) -->
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:order="-80"
         android:key="top_level_system_apps_category">
@@ -269,7 +239,7 @@
             settings:controller="com.android.settings.smartisan.SmartisanMessagesSettingsController" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
-    <!-- Group 7: Advanced, Accessibility, System Update & About -->
+    <!-- Group 7: Advanced, Experimental, System Update & About (全局高级设置 / 开发功能设置项 / 系统更新 / 关于本机) -->
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:order="-70"
         android:key="top_level_system_info_category">
@@ -283,19 +253,12 @@
             settings:highlightableMenuKey="@string/menu_key_system" />
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.accessibility.AccessibilitySettings"
-            android:icon="@drawable/smartisan_sel_ic_accessibility"
-            android:key="top_level_accessibility"
-            android:order="-30"
-            android:title="@string/smartisan_menu_accessibility"
-            settings:highlightableMenuKey="@string/menu_key_accessibility" />
-
-        <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.smartisan.SmartisanExperimentalFragment"
             android:icon="@drawable/smartisan_sel_ic_advanced"
             android:key="top_level_experimental"
-            android:order="-25"
-            android:title="@string/smartisan_menu_experimental" />
+            android:order="-30"
+            android:title="@string/smartisan_menu_experimental"
+            settings:controller="com.android.settings.smartisan.SmartisanExperimentalEntryController" />
 
         <com.android.settings.widget.HomepagePreference
             android:icon="@drawable/smartisan_sel_ic_update"
@@ -319,7 +282,7 @@
         android:key="top_level_language_flags_category">
 
         <com.android.settings.smartisan.SmartisanLanguageFlagsPreference
-            android:fragment="com.android.settings.language.LanguageAndRegionSettings"
+            android:fragment="com.android.settings.smartisan.SmartisanLocalePickerFragment"
             android:key="top_level_language_flags"
             android:order="0" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>

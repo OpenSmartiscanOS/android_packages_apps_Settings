@@ -4,16 +4,19 @@
     android:layout_height="wrap_content"
     android:background="?android:attr/selectableItemBackground"
     android:orientation="vertical"
-    android:paddingStart="24dp"
-    android:paddingEnd="24dp"
-    android:paddingTop="8dp">
+    android:paddingStart="30dp"
+    android:paddingEnd="15dp"
+    android:paddingTop="7dp">
 
     <TextView
         android:id="@+id/smartisan_spec_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="sans-serif-medium"
-        android:textColor="#B3000000"
+        android:fontFamily="sans-serif"
+        android:shadowColor="#2DFFFFFF"
+        android:shadowDy="2.0"
+        android:shadowRadius="0.1"
+        android:textColor="#80000000"
         android:textSize="13.5sp" />
 
     <TextView
@@ -22,13 +25,13 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="3dp"
         android:fontFamily="sans-serif"
-        android:lineSpacingMultiplier="1.15"
-        android:textColor="#80000000"
-        android:textSize="12.5sp" />
+        android:lineSpacingMultiplier="1.125"
+        android:textColor="#73000000"
+        android:textSize="12sp" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1px"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="7dp"
         android:background="#14000000" />
 </LinearLayout>

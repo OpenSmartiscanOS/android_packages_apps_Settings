@@ -47,24 +47,34 @@ class SmartisanAboutFragment : InstrumentedFragment() {
 
         val lineageVer = SystemProperties.get("ro.lineage.display.version", "LineageOS 23.2")
         root.findViewById<TextView>(R.id.smartisan_about_os_caption).text =
-            "Smartisan OS · Android ${Build.VERSION.RELEASE} ($lineageVer)"
+            "v8.0 · Android ${Build.VERSION.RELEASE}"
+
+        val heroCard = root.findViewById<View>(R.id.smartisan_about_hero_card)
+        val rowStatus = root.findViewById<View>(R.id.smartisan_about_row_status)
+        val rowName = root.findViewById<View>(R.id.smartisan_about_row_name)
+        val rowLegal = root.findViewById<View>(R.id.smartisan_about_row_legal)
+
+        SmartisanCardDrawable.apply(heroCard, SmartisanCardDrawable.TYPE_SINGLE)
+        SmartisanCardDrawable.apply(rowStatus, SmartisanCardDrawable.TYPE_TOP)
+        SmartisanCardDrawable.apply(rowName, SmartisanCardDrawable.TYPE_MID)
+        SmartisanCardDrawable.apply(rowLegal, SmartisanCardDrawable.TYPE_BOTTOM)
 
         deviceNameValue = root.findViewById(R.id.smartisan_about_device_name_value)
         updateDeviceName()
 
-        root.findViewById<View>(R.id.smartisan_about_row_status).setOnClickListener {
+        rowStatus.setOnClickListener {
             SubSettingLauncher(ctx)
                 .setDestination(MyDeviceInfoFragment::class.java.name)
-                .setTitleRes(R.string.smartisan_about_device_status)
+                .setTitleRes(R.string.smartisan_about_device_status_exact)
                 .setSourceMetricsCategory(metricsCategory)
                 .launch()
         }
 
-        root.findViewById<View>(R.id.smartisan_about_row_name).setOnClickListener {
+        rowName.setOnClickListener {
             showEditDeviceNameDialog()
         }
 
-        root.findViewById<View>(R.id.smartisan_about_row_legal).setOnClickListener {
+        rowLegal.setOnClickListener {
             SubSettingLauncher(ctx)
                 .setDestination(LegalSettings::class.java.name)
                 .setTitleRes(R.string.legal_information)
@@ -74,13 +84,12 @@ class SmartisanAboutFragment : InstrumentedFragment() {
 
         val specs = root.findViewById<LinearLayout>(R.id.smartisan_about_specs_container)
         addSpecRow(inflater, specs, getString(R.string.model_info), Build.MODEL)
+        addSpecRow(inflater, specs, getString(R.string.smartisan_about_storage_cap), readStorageCapacity())
         val androidRow = addSpecRow(
             inflater, specs, getString(R.string.firmware_version),
-            "Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})"
+            Build.VERSION.RELEASE
         )
         androidRow.setOnClickListener { triggerAndroidEasterEgg() }
-
-        addSpecRow(inflater, specs, getString(R.string.smartisan_about_os_version), lineageVer)
 
         val baseband = SystemProperties.get("gsm.version.baseband", "")
         if (baseband.isNotEmpty()) {
@@ -90,12 +99,12 @@ class SmartisanAboutFragment : InstrumentedFragment() {
         val uname = Os.uname()
         addSpecRow(inflater, specs, getString(R.string.kernel_version), "${uname.release}\n${uname.version}")
         addSpecRow(inflater, specs, getString(R.string.smartisan_about_cpu), readCpuInfo())
-        addSpecRow(inflater, specs, getString(R.string.smartisan_about_memory), readMemoryAndStorage())
+        addSpecRow(inflater, specs, getString(R.string.smartisan_about_ram), readRamSize())
+        addSpecRow(inflater, specs, getString(R.string.smartisan_about_os_version), lineageVer)
 
         val buildRow = addSpecRow(inflater, specs, getString(R.string.build_number), Build.DISPLAY)
         buildRow.setOnClickListener { handleBuildNumberTap() }
 
-        SmartisanUiHelper.applySmartisanFont(root)
         return root
     }
 
@@ -136,7 +145,7 @@ class SmartisanAboutFragment : InstrumentedFragment() {
             setPadding(48, 32, 48, 24)
         }
         AlertDialog.Builder(ctx)
-            .setTitle(R.string.smartisan_about_device_name)
+            .setTitle(R.string.smartisan_bt_device_name)
             .setView(edit)
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(android.R.string.ok) { _, _ ->
@@ -192,14 +201,16 @@ class SmartisanAboutFragment : InstrumentedFragment() {
         return Build.HARDWARE
     }
 
-    private fun readMemoryAndStorage(): String {
+    private fun readRamSize(): String {
         val ctx = requireContext()
         val am = ctx.getSystemService(ActivityManager::class.java)
         val mi = ActivityManager.MemoryInfo()
         am?.getMemoryInfo(mi)
-        val ramStr = Formatter.formatShortFileSize(ctx, mi.totalMem)
+        return Formatter.formatShortFileSize(ctx, mi.totalMem)
+    }
+
+    private fun readStorageCapacity(): String {
         val stat = StatFs(Environment.getDataDirectory().path)
-        val storageStr = Formatter.formatShortFileSize(ctx, stat.totalBytes)
-        return "RAM $ramStr · Storage $storageStr"
+        return Formatter.formatShortFileSize(requireContext(), stat.totalBytes)
     }
 }

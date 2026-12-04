@@ -16,7 +16,6 @@ import com.android.settings.password.ChooseLockGeneric
 import com.android.settings.privacy.PrivacyDashboardFragment
 import com.android.settings.security.LockscreenDashboardFragment
 import com.android.settings.security.SecurityAdvancedSettings
-import com.android.settings.security.SecuritySettings
 import com.android.settingslib.widget.UntitledPreferenceCategory
 
 class SmartisanSecurityFragment : SettingsPreferenceFragment() {
@@ -32,35 +31,39 @@ class SmartisanSecurityFragment : SettingsPreferenceFragment() {
         val screen = preferenceManager.createPreferenceScreen(ctx)
         screen.setTitle(R.string.smartisan_menu_unlock_security)
 
-        // Biometrics section (matches A11 lock_screen_settings_layout.xml)
+        // Section 1: Fingerprint & Face Recognition + A11 2-paragraph privacy tips
         val fpManager = ctx.getSystemService(FingerprintManager::class.java)
         if (fpManager != null && fpManager.isHardwareDetected) {
             val bioCat = PreferenceCategory(ctx).apply {
                 key = "ssec_bio_cat"
-                setTitle(R.string.smartisan_sec_section_biometrics)
+                setTitle(R.string.smartisan_sec_biometrics_header)
             }
             screen.addPreference(bioCat)
             fpPref = SmartisanNavPreference(ctx).apply {
                 key = "ssec_fingerprint"
-                setTitle(R.string.security_settings_fingerprint_preference_title)
+                setTitle(R.string.smartisan_sec_enroll_fingerprint)
                 setOnPreferenceClickListener {
                     startActivity(Intent(ctx, FingerprintSettings::class.java))
                     true
                 }
             }
             bioCat.addPreference(fpPref!!)
+            screen.addPreference(SmartisanTipsPreference(ctx).apply {
+                key = "ssec_fp_tips"
+                setTitle(R.string.smartisan_sec_fingerprint_tips)
+            })
         }
 
-        // Screen Lock & Password section
+        // Section 2: Password Settings (锁屏密码 / 锁屏界面偏好)
         val lockCat = PreferenceCategory(ctx).apply {
             key = "ssec_lock_cat"
-            setTitle(R.string.smartisan_sec_section_password)
+            setTitle(R.string.smartisan_sec_password_header)
         }
         screen.addPreference(lockCat)
 
         lockMethodPref = SmartisanNavPreference(ctx).apply {
             key = "ssec_screen_lock"
-            setTitle(R.string.unlock_set_unlock_launch_picker_title)
+            setTitle(R.string.smartisan_sec_lockscreen_pwd)
             setOnPreferenceClickListener {
                 startActivity(Intent(ctx, ChooseLockGeneric::class.java))
                 true
@@ -81,30 +84,32 @@ class SmartisanSecurityFragment : SettingsPreferenceFragment() {
             }
         })
 
-        // Advanced Security & A16 Privacy
-        val advCat = UntitledPreferenceCategory(ctx).apply { key = "ssec_adv_cat" }
-        screen.addPreference(advCat)
-
-        advCat.addPreference(SmartisanNavPreference(ctx).apply {
-            key = "ssec_more_security"
-            setTitle(R.string.security_advanced_settings)
+        // Section 3: Privacy Dashboard & Permissions
+        val privCat = UntitledPreferenceCategory(ctx).apply { key = "ssec_priv_cat" }
+        screen.addPreference(privCat)
+        privCat.addPreference(SmartisanNavPreference(ctx).apply {
+            key = "ssec_privacy"
+            setTitle(R.string.privacy_dashboard_title)
             setOnPreferenceClickListener {
                 SubSettingLauncher(ctx)
-                    .setDestination(SecurityAdvancedSettings::class.java.name)
-                    .setTitleRes(R.string.security_advanced_settings)
+                    .setDestination(PrivacyDashboardFragment::class.java.name)
+                    .setTitleRes(R.string.privacy_dashboard_title)
                     .setSourceMetricsCategory(metricsCategory)
                     .launch()
                 true
             }
         })
 
+        // Section 4: Advanced Settings (matches A11 sub_a11_security.png bottom card)
+        val advCat = UntitledPreferenceCategory(ctx).apply { key = "ssec_adv_cat" }
+        screen.addPreference(advCat)
         advCat.addPreference(SmartisanNavPreference(ctx).apply {
-            key = "ssec_privacy"
-            setTitle(R.string.smartisan_menu_privacy)
+            key = "ssec_more_security"
+            setTitle(R.string.smartisan_sec_advanced_short)
             setOnPreferenceClickListener {
                 SubSettingLauncher(ctx)
-                    .setDestination(PrivacyDashboardFragment::class.java.name)
-                    .setTitleRes(R.string.privacy_dashboard_title)
+                    .setDestination(SecurityAdvancedSettings::class.java.name)
+                    .setTitleRes(R.string.smartisan_sec_advanced_short)
                     .setSourceMetricsCategory(metricsCategory)
                     .launch()
                 true
@@ -125,19 +130,21 @@ class SmartisanSecurityFragment : SettingsPreferenceFragment() {
         val lpu = LockPatternUtils(ctx)
         val userId = UserHandle.myUserId()
         lockMethodPref.summary = when {
-            lpu.isLockScreenDisabled(userId) -> ctx.getString(R.string.unlock_set_unlock_off_title)
-            !lpu.isSecure(userId) -> ctx.getString(R.string.unlock_set_unlock_none_title)
+            lpu.isLockScreenDisabled(userId) || !lpu.isSecure(userId) ->
+                ctx.getString(R.string.unlock_set_unlock_none_title)
             else -> when (lpu.getKeyguardStoredPasswordQuality(userId)) {
-                DevicePolicyManager.PASSWORD_QUALITY_SOMETHING -> ctx.getString(R.string.unlock_set_unlock_pattern_title)
+                DevicePolicyManager.PASSWORD_QUALITY_SOMETHING ->
+                    ctx.getString(R.string.unlock_set_unlock_pattern_title)
                 DevicePolicyManager.PASSWORD_QUALITY_NUMERIC,
-                DevicePolicyManager.PASSWORD_QUALITY_NUMERIC_COMPLEX -> ctx.getString(R.string.unlock_set_unlock_pin_title)
+                DevicePolicyManager.PASSWORD_QUALITY_NUMERIC_COMPLEX ->
+                    ctx.getString(R.string.unlock_set_unlock_pin_title)
                 else -> ctx.getString(R.string.unlock_set_unlock_password_title)
             }
         }
         fpPref?.let { pref ->
             val fp = ctx.getSystemService(FingerprintManager::class.java)
             val count = try { fp?.getEnrolledFingerprints(userId)?.size ?: 0 } catch (_: Exception) { 0 }
-            pref.summary = if (count > 0) "$count" else ctx.getString(R.string.smartisan_state_off)
+            pref.summary = if (count > 0) "$count" else null
         }
     }
 }

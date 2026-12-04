@@ -3,6 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/smartisan_background"
+    android:clipChildren="false"
     android:clipToPadding="false"
     android:overScrollMode="always"
     android:paddingTop="12dp"
@@ -11,24 +12,21 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:orientation="vertical">
 
-        <!-- Hero Smartisan OS Logo Card (exact A11 about_settings_layout.xml) -->
-        <LinearLayout
+        <FrameLayout
+            android:id="@+id/smartisan_about_hero_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="12dp"
-            android:background="@drawable/settingslib_expressive_switch_bar_bg"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingHorizontal="12dp"
-            android:paddingTop="10dp"
-            android:paddingBottom="14dp">
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="8dp">
 
             <ImageView
                 android:id="@+id/smartisan_about_logo"
                 android:layout_width="match_parent"
-                android:layout_height="176dp"
+                android:layout_height="186dp"
                 android:contentDescription="@null"
                 android:scaleType="centerInside"
                 android:src="@drawable/smartisan_about_logo" />
@@ -37,131 +35,132 @@
                 android:id="@+id/smartisan_about_os_caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="30dp"
                 android:fontFamily="sans-serif"
-                android:textColor="#88000000"
-                android:textSize="11.5sp" />
-        </LinearLayout>
+                android:textColor="#9A9A9A"
+                android:textSize="11sp" />
+        </FrameLayout>
 
-        <!-- Interactive Info Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
             android:orientation="vertical">
 
-            <LinearLayout
+            <com.android.settingslib.widget.DrawableStateLinearLayout
                 android:id="@+id/smartisan_about_row_status"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="60dp"
-                android:background="@drawable/settingslib_round_background_top"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingStart="28dp"
-                android:paddingEnd="24dp">
+                android:paddingStart="30dp"
+                android:paddingEnd="18dp">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:duplicateParentState="true"
-                    android:text="@string/smartisan_about_device_status"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/smartisan_about_device_status_exact"
                     android:textColor="@color/smartisan_item_title_color"
-                    android:textSize="16sp" />
+                    android:textSize="17sp" />
 
                 <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="24dp"
+                    android:layout_width="22dp"
+                    android:layout_height="27dp"
                     android:contentDescription="@null"
-                    android:scaleType="centerInside"
                     android:duplicateParentState="true"
+                    android:scaleType="fitCenter"
                     android:src="@drawable/smartisan_sel_arrow" />
-            </LinearLayout>
+            </com.android.settingslib.widget.DrawableStateLinearLayout>
 
-            <LinearLayout
+            <com.android.settingslib.widget.DrawableStateLinearLayout
                 android:id="@+id/smartisan_about_row_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="60dp"
-                android:background="@drawable/settingslib_round_background_center"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingStart="28dp"
-                android:paddingEnd="24dp">
+                android:paddingStart="30dp"
+                android:paddingEnd="18dp">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:duplicateParentState="true"
-                    android:text="@string/smartisan_about_device_name"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/smartisan_bt_device_name"
                     android:textColor="@color/smartisan_item_title_color"
-                    android:textSize="16sp" />
+                    android:textSize="17sp" />
 
                 <TextView
                     android:id="@+id/smartisan_about_device_name_value"
                     android:duplicateParentState="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="4dp"
                     android:ellipsize="end"
+                    android:fontFamily="sans-serif"
                     android:maxWidth="160dp"
                     android:singleLine="true"
                     android:textColor="@color/smartisan_item_summary_color"
                     android:textSize="13.5sp" />
 
                 <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="24dp"
+                    android:layout_width="22dp"
+                    android:layout_height="27dp"
                     android:contentDescription="@null"
-                    android:scaleType="centerInside"
                     android:duplicateParentState="true"
+                    android:scaleType="fitCenter"
                     android:src="@drawable/smartisan_sel_arrow" />
-            </LinearLayout>
+            </com.android.settingslib.widget.DrawableStateLinearLayout>
 
-            <LinearLayout
+            <com.android.settingslib.widget.DrawableStateLinearLayout
                 android:id="@+id/smartisan_about_row_legal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="60dp"
-                android:background="@drawable/settingslib_round_background_bottom"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingStart="28dp"
-                android:paddingEnd="24dp">
+                android:paddingStart="30dp"
+                android:paddingEnd="18dp">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:duplicateParentState="true"
+                    android:fontFamily="sans-serif"
                     android:text="@string/legal_information"
                     android:textColor="@color/smartisan_item_title_color"
-                    android:textSize="16sp" />
+                    android:textSize="17sp" />
 
                 <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="24dp"
+                    android:layout_width="22dp"
+                    android:layout_height="27dp"
                     android:contentDescription="@null"
-                    android:scaleType="centerInside"
                     android:duplicateParentState="true"
+                    android:scaleType="fitCenter"
                     android:src="@drawable/smartisan_sel_arrow" />
-            </LinearLayout>
+            </com.android.settingslib.widget.DrawableStateLinearLayout>
         </LinearLayout>
 
-        <!-- Flat Smartisan Hardware Specification List (exact A11 about_static_item_layout.xml) -->
         <LinearLayout
             android:id="@+id/smartisan_about_specs_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:orientation="vertical" />
     </LinearLayout>
 </ScrollView>

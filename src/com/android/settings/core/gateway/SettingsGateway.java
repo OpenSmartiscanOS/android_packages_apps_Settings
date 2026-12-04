@@ -36,6 +36,17 @@ import com.android.settings.smartisan.SmartisanWifiFragment;
 import com.android.settings.wifi.AddNetworkFragment;
 import com.android.settings.smartisan.SmartisanAdvancedSettingsFragment;
 import com.android.settings.smartisan.SmartisanBigBangFragment;
+import com.android.settings.smartisan.SmartisanTntFragment;
+import com.android.settings.smartisan.SmartisanShortcutFragment;
+import com.android.settings.smartisan.SmartisanOneHandFragment;
+import com.android.settings.smartisan.SmartisanNotificationFragment;
+import com.android.settings.smartisan.SmartisanLocalePickerFragment;
+import com.android.settings.smartisan.SmartisanIdeaPillsFragment;
+import com.android.settings.smartisan.SmartisanDndFragment;
+import com.android.settings.smartisan.SmartisanDualSimFragment;
+import com.android.settings.smartisan.SmartisanAppsFragment;
+import com.android.settings.connecteddevice.display.ExternalDisplayPreferenceFragment;
+import com.android.settings.applications.specialaccess.SpecialAccessSettings;
 import com.android.settings.smartisan.SmartisanLanguageInputFragment;
 import com.android.settings.smartisan.SmartisanLauncherSettingsFragment;
 import com.android.settings.smartisan.SmartisanMoreConnectivityFragment;
@@ -413,6 +424,17 @@ public class SettingsGateway {
             SmartisanLauncherSettingsFragment.class.getName(),
             SmartisanRefinedSettingsFragment.class.getName(),
             SmartisanBigBangFragment.class.getName(),
+            SmartisanTntFragment.class.getName(),
+            SmartisanShortcutFragment.class.getName(),
+            SmartisanOneHandFragment.class.getName(),
+            SmartisanNotificationFragment.class.getName(),
+            SmartisanLocalePickerFragment.class.getName(),
+            SmartisanIdeaPillsFragment.class.getName(),
+            SmartisanDndFragment.class.getName(),
+            SmartisanDualSimFragment.class.getName(),
+            SmartisanAppsFragment.class.getName(),
+            ExternalDisplayPreferenceFragment.class.getName(),
+            SpecialAccessSettings.class.getName(),
             ConnectedDeviceDashboardFragment.class.getName(),
             UsbDetailsFragment.class.getName(),
             AppDashboardFragment.class.getName(),

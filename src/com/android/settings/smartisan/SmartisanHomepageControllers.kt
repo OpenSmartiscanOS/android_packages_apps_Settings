@@ -1,6 +1,7 @@
 package com.android.settings.smartisan
 
 import android.app.NotificationManager
+import android.app.settings.SettingsEnums
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
@@ -17,6 +18,7 @@ import android.net.NetworkCapabilities
 import android.net.wifi.WifiInfo
 import android.net.wifi.WifiManager
 import android.os.BatteryManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.Process
@@ -31,12 +33,11 @@ import com.android.settings.R
 import com.android.settings.core.BasePreferenceController
 import com.android.settings.core.SubSettingLauncher
 import com.android.settings.core.TogglePreferenceController
-import com.android.settings.network.MobileNetworkListFragment
-import com.android.settings.network.NetworkDashboardFragment
 import com.android.settingslib.core.lifecycle.LifecycleObserver
 import com.android.settingslib.core.lifecycle.events.OnDestroy
 import com.android.settingslib.core.lifecycle.events.OnStart
 import com.android.settingslib.core.lifecycle.events.OnStop
+import com.android.settingslib.development.DevelopmentSettingsEnabler
 
 class SmartisanTopLevelAirplaneController(
     context: Context,
@@ -190,7 +191,6 @@ class SmartisanTopLevelMobileDataController(
 
     private var pref: Preference? = null
     private val telephonyManager = mContext.getSystemService(TelephonyManager::class.java)
-    private val subscriptionManager = mContext.getSystemService(SubscriptionManager::class.java)
     private var registered = false
 
     private val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
@@ -254,9 +254,8 @@ class SmartisanTopLevelMobileDataController(
 
     override fun handlePreferenceTreeClick(preference: Preference): Boolean {
         if (!TextUtils.equals(preference.key, preferenceKey)) return false
-        val dest = SmartisanMobileDataFragment::class.java.name
         SubSettingLauncher(mContext)
-            .setDestination(dest)
+            .setDestination(SmartisanMobileDataFragment::class.java.name)
             .setSourceMetricsCategory(metricsCategory)
             .launch()
         return true
@@ -289,9 +288,7 @@ class SmartisanTopLevelLocationController(
         pref?.onSwitchToggled = { enabled ->
             try {
                 locationManager?.setLocationEnabledForUser(enabled, Process.myUserHandle())
-            } catch (_: Exception) {
-                // Ignore if restricted
-            }
+            } catch (_: Exception) {}
             syncSwitch()
         }
         syncSwitch()
@@ -421,6 +418,12 @@ class SmartisanTopLevelDndController(
         }
     }
 
+    private val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+        override fun onChange(selfChange: Boolean) {
+            pref?.let { updateState(it) }
+        }
+    }
+
     override fun getAvailabilityStatus(): Int = AVAILABLE
 
     override fun displayPreference(screen: PreferenceScreen) {
@@ -435,6 +438,11 @@ class SmartisanTopLevelDndController(
                 IntentFilter(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED),
                 Context.RECEIVER_EXPORTED
             )
+            mContext.contentResolver.registerContentObserver(
+                Settings.Secure.getUriFor("NoDisturbOn"),
+                false,
+                observer
+            )
             registered = true
         }
         pref?.let { updateState(it) }
@@ -443,16 +451,29 @@ class SmartisanTopLevelDndController(
     override fun onStop() {
         if (registered) {
             mContext.unregisterReceiver(receiver)
+            mContext.contentResolver.unregisterContentObserver(observer)
             registered = false
         }
     }
 
     override fun getSummary(): CharSequence {
         val zenMode = nm?.zenMode ?: Settings.Global.ZEN_MODE_OFF
-        val on = zenMode != Settings.Global.ZEN_MODE_OFF
+        val smtOn = Settings.Secure.getInt(mContext.contentResolver, "NoDisturbOn", 0) == 1
+        val on = smtOn || zenMode != Settings.Global.ZEN_MODE_OFF
         return mContext.getString(
             if (on) R.string.smartisan_state_on else R.string.smartisan_state_off
         )
+    }
+
+    override fun handlePreferenceTreeClick(preference: Preference): Boolean {
+        if (!TextUtils.equals(preference.key, preferenceKey)) return false
+
+        SubSettingLauncher(mContext)
+            .setDestination(SmartisanDndFragment::class.java.name)
+            .setTitleRes(R.string.smartisan_menu_dnd)
+            .setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE)
+            .launch()
+        return true
     }
 }
 
@@ -539,7 +560,40 @@ class SmartisanOneStepController(context: Context, key: String) :
             "com.smartisanos.sidebar",
             "com.smartisanos.sidebar.setting.SettingActivity"
         )
+        putExtra("back_text", mContext.getString(R.string.settings_label))
         putExtra("from_setting", 1)
+    }
+}
+
+class SmartisanIdeaPillsController(context: Context, key: String) :
+    BasePreferenceController(context, key) {
+
+    override fun getAvailabilityStatus(): Int = AVAILABLE
+
+    override fun handlePreferenceTreeClick(preference: Preference): Boolean {
+        if (!TextUtils.equals(preference.key, preferenceKey)) return false
+        val candidates = listOf(
+            ComponentName("com.smartisanos.sara", "com.smartisanos.sara.bubble.SettingActivity"),
+            ComponentName("com.smartisanos.ideapills", "com.smartisanos.ideapills.setting.IdeaPillsSettingActivity"),
+        )
+        for (cn in candidates) {
+            val intent = Intent(Intent.ACTION_MAIN).apply {
+                component = cn
+                putExtra("back_text", mContext.getString(R.string.settings_label))
+            }
+            if (mContext.packageManager.resolveActivity(intent, 0) != null) {
+                try {
+                    mContext.startActivity(intent)
+                    return true
+                } catch (_: Exception) {}
+            }
+        }
+        SubSettingLauncher(mContext)
+            .setDestination(SmartisanIdeaPillsFragment::class.java.name)
+            .setTitleRes(R.string.smartisan_menu_idea_pills)
+            .setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE)
+            .launch()
+        return true
     }
 }
 
@@ -561,12 +615,33 @@ class SmartisanContactsSettingsController(context: Context, key: String) :
 }
 
 class SmartisanPhoneSettingsController(context: Context, key: String) :
-    SmartisanExternalActivityController(context, key) {
-    override fun buildIntent() = Intent(Intent.ACTION_MAIN).apply {
-        component = ComponentName(
-            "com.android.phone",
-            "com.android.phone.settings.PhoneAccountSettingsActivity"
+    BasePreferenceController(context, key) {
+
+    private fun resolvePhoneIntent(): Intent? {
+        val candidates = listOf(
+            ComponentName("com.android.phone", "com.android.phone.CallFeaturesSetting"),
+            ComponentName("com.android.phone", "com.android.phone.settings.PhoneAccountSettingsActivity"),
+            ComponentName("com.android.dialer", "com.android.dialer.app.settings.DialerSettingsActivity"),
         )
+        for (cn in candidates) {
+            val intent = Intent(Intent.ACTION_MAIN).apply { component = cn }
+            if (mContext.packageManager.resolveActivity(intent, 0) != null) return intent
+        }
+        return null
+    }
+
+    override fun getAvailabilityStatus(): Int =
+        if (resolvePhoneIntent() != null) AVAILABLE else UNSUPPORTED_ON_DEVICE
+
+    override fun handlePreferenceTreeClick(preference: Preference): Boolean {
+        if (!TextUtils.equals(preference.key, preferenceKey)) return false
+        val intent = resolvePhoneIntent() ?: return false
+        return try {
+            mContext.startActivity(intent)
+            true
+        } catch (_: Exception) {
+            false
+        }
     }
 }
 
@@ -585,16 +660,19 @@ class SmartisanSystemUpdateController(context: Context, key: String) :
     override fun buildIntent() = Intent("android.settings.SYSTEM_UPDATE_SETTINGS")
 }
 
+class SmartisanExperimentalEntryController(context: Context, key: String) :
+    BasePreferenceController(context, key) {
+    override fun getAvailabilityStatus(): Int =
+        if (Build.TYPE != "user" || DevelopmentSettingsEnabler.isDevelopmentSettingsEnabled(mContext)) {
+            AVAILABLE
+        } else {
+            CONDITIONALLY_UNAVAILABLE
+        }
+}
+
 class SmartisanBigBangEntryController(context: Context, key: String) :
     BasePreferenceController(context, key) {
-    override fun getAvailabilityStatus(): Int {
-        return try {
-            mContext.packageManager.getPackageInfo("com.smartisanos.textparticiple", 0)
-            AVAILABLE
-        } catch (_: Exception) {
-            UNSUPPORTED_ON_DEVICE
-        }
-    }
+    override fun getAvailabilityStatus(): Int = AVAILABLE
 }
 
 class SmartisanLauncherEntryController(context: Context, key: String) :

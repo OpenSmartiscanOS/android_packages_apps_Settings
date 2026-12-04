@@ -15,10 +15,7 @@ import androidx.preference.SwitchPreferenceCompat
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.bluetooth.BluetoothDeviceDetailsFragment
-import com.android.settings.bluetooth.BluetoothPairingDetail
 import com.android.settings.bluetooth.Utils
-import com.android.settings.connecteddevice.AdvancedConnectedDeviceDashboardFragment
-import com.android.settings.connecteddevice.PreviouslyConnectedDeviceDashboardFragment
 import com.android.settings.core.SubSettingLauncher
 import com.android.settingslib.bluetooth.BluetoothCallback
 import com.android.settingslib.bluetooth.CachedBluetoothDevice
@@ -37,7 +34,6 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
     private lateinit var receivedCategory: UntitledPreferenceCategory
     private lateinit var pairedCategory: PreferenceCategory
     private lateinit var availableCategory: PreferenceCategory
-    private lateinit var extraCategory: UntitledPreferenceCategory
 
     override fun getMetricsCategory(): Int = SettingsEnums.BLUETOOTH_FRAGMENT
 
@@ -50,7 +46,6 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
         val screen = preferenceManager.createPreferenceScreen(ctx)
         screen.setTitle(R.string.smartisan_menu_bluetooth)
 
-        // Card 1: Bluetooth Switch (exact 06_bluetooth.png!)
         val switchCat = UntitledPreferenceCategory(ctx).apply { key = "smartisan_bt_switch_cat" }
         screen.addPreference(switchCat)
         masterSwitch = SwitchPreferenceCompat(ctx).apply {
@@ -65,7 +60,6 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
         }
         switchCat.addPreference(masterSwitch)
 
-        // Card 2: Device Name + Discoverable (exact 06_bluetooth.png!)
         infoCategory = UntitledPreferenceCategory(ctx).apply { key = "smartisan_bt_info_cat" }
         screen.addPreference(infoCategory)
 
@@ -96,7 +90,6 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
         }
         infoCategory.addPreference(discoverableSwitch)
 
-        // Card 3: Received Files (exact 06_bluetooth.png!)
         receivedCategory = UntitledPreferenceCategory(ctx).apply { key = "smartisan_bt_recv_cat" }
         screen.addPreference(receivedCategory)
         receivedCategory.addPreference(SmartisanNavPreference(ctx).apply {
@@ -110,7 +103,6 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
             }
         })
 
-        // Paired & Available Devices
         pairedCategory = PreferenceCategory(ctx).apply {
             key = "smartisan_bt_paired_cat"
             setTitle(R.string.smartisan_bt_paired_devices)
@@ -122,47 +114,6 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
             setTitle(R.string.smartisan_bt_available_devices)
         }
         screen.addPreference(availableCategory)
-
-        // Bottom card: A16 Bluetooth / Connected Devices additions
-        extraCategory = UntitledPreferenceCategory(ctx).apply { key = "smartisan_bt_extra_cat" }
-        screen.addPreference(extraCategory)
-
-        extraCategory.addPreference(SmartisanNavPreference(ctx).apply {
-            key = "smartisan_bt_pair_new"
-            setTitle(R.string.bluetooth_pairing_pref_title)
-            setOnPreferenceClickListener {
-                SubSettingLauncher(ctx)
-                    .setDestination(BluetoothPairingDetail::class.java.name)
-                    .setTitleRes(R.string.bluetooth_pairing_page_title)
-                    .setSourceMetricsCategory(metricsCategory)
-                    .launch()
-                true
-            }
-        })
-        extraCategory.addPreference(SmartisanNavPreference(ctx).apply {
-            key = "smartisan_bt_saved"
-            setTitle(R.string.connected_device_saved_title)
-            setOnPreferenceClickListener {
-                SubSettingLauncher(ctx)
-                    .setDestination(PreviouslyConnectedDeviceDashboardFragment::class.java.name)
-                    .setTitleRes(R.string.connected_device_saved_title)
-                    .setSourceMetricsCategory(metricsCategory)
-                    .launch()
-                true
-            }
-        })
-        extraCategory.addPreference(SmartisanNavPreference(ctx).apply {
-            key = "smartisan_bt_connected_all"
-            setTitle(R.string.smartisan_conn_usb_cast)
-            setOnPreferenceClickListener {
-                SubSettingLauncher(ctx)
-                    .setDestination(AdvancedConnectedDeviceDashboardFragment::class.java.name)
-                    .setTitleRes(R.string.smartisan_conn_usb_cast)
-                    .setSourceMetricsCategory(metricsCategory)
-                    .launch()
-                true
-            }
-        })
 
         preferenceScreen = screen
     }
@@ -228,6 +179,7 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
         val enabled = btAdapter?.isEnabled == true
         masterSwitch.isChecked = enabled
         infoCategory.isVisible = enabled
+        receivedCategory.isVisible = enabled
         deviceNamePref.summary = btAdapter?.name ?: ""
         discoverableSwitch.isChecked = try {
             btAdapter?.scanMode == BluetoothAdapter.SCAN_MODE_CONNECTABLE_DISCOVERABLE
@@ -274,7 +226,7 @@ class SmartisanBluetoothFragment : SettingsPreferenceFragment(), BluetoothCallba
                 setTitle(R.string.smartisan_bt_searching)
             })
         } else {
-            for (dev in available.take(20)) {
+            for (dev in available.take(25)) {
                 availableCategory.addPreference(SmartisanDetailItemPreference(ctx).apply {
                     key = "bt_avail_${dev.address}"
                     title = dev.name

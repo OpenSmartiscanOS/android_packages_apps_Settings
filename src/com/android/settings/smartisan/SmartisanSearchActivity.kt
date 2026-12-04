@@ -175,14 +175,15 @@ class SmartisanSearchActivity : FragmentActivity() {
         SearchItem(R.string.smartisan_wp_dark_theme, R.string.smartisan_menu_screen_font, "dark mode night 深色 夜间", frag(DarkModeSettingsFragment::class.java, R.string.dark_ui_mode)),
         SearchItem(R.string.smartisan_disp_eye_protection, R.string.smartisan_menu_screen_font, "night light eye 护眼 夜览", frag(NightDisplaySettings::class.java, R.string.night_display_title)),
         SearchItem(R.string.smartisan_menu_sound_vibration, R.string.smartisan_menu_sound_vibration, "sound volume ringtone vibrate haptic 声音 音量 铃声 振动", frag(SmartisanSoundFragment::class.java, R.string.smartisan_menu_sound_vibration)),
-        SearchItem(R.string.smartisan_menu_navigation, R.string.smartisan_menu_navigation, "gesture navigation bar back home 导航 手势 三键", frag(GestureSettings::class.java, R.string.smartisan_menu_navigation)),
+        SearchItem(R.string.smartisan_menu_shortcut_keys, R.string.smartisan_menu_shortcut_keys, "shortcut gesture navigation power camera 按键 快捷 导航 手势 电源键", frag(SmartisanShortcutFragment::class.java, R.string.smartisan_menu_shortcut_keys)),
+        SearchItem(R.string.smartisan_menu_tnt, R.string.smartisan_menu_tnt, "tnt desktop cast wireless 大屏 桌面 投屏", frag(SmartisanTntFragment::class.java, R.string.smartisan_menu_tnt)),
         SearchItem(R.string.smartisan_menu_refined, R.string.smartisan_menu_refined, "refined obsession badge speed 强迫症 角标 网速", frag(SmartisanRefinedSettingsFragment::class.java, R.string.smartisan_menu_refined)),
-        SearchItem(R.string.smartisan_menu_one_handed, R.string.smartisan_menu_one_handed, "one handed 单手", frag(OneHandedSettings::class.java, R.string.smartisan_menu_one_handed)),
+        SearchItem(R.string.smartisan_menu_one_handed, R.string.smartisan_menu_one_handed, "one handed 单手", frag(SmartisanOneHandFragment::class.java, R.string.smartisan_menu_one_handed)),
         SearchItem(R.string.smartisan_menu_unlock_security, R.string.smartisan_menu_unlock_security, "security lock fingerprint pin password 解锁 安全 指纹 密码", frag(SmartisanSecurityFragment::class.java, R.string.smartisan_menu_unlock_security)),
         SearchItem(R.string.smartisan_menu_privacy, R.string.smartisan_menu_unlock_security, "privacy permission camera mic 隐私 权限 相机 麦克风", frag(PrivacyDashboardFragment::class.java, R.string.smartisan_menu_privacy)),
-        SearchItem(R.string.smartisan_menu_applications, R.string.smartisan_menu_applications, "apps manage default uninstall 应用 管理 默认应用", frag(AppDashboardFragment::class.java, R.string.smartisan_menu_applications)),
-        SearchItem(R.string.smartisan_menu_notifications, R.string.smartisan_menu_notifications, "notification bubble history 通知 历史 气泡", frag(ConfigureNotificationSettings::class.java, R.string.smartisan_menu_notifications)),
-        SearchItem(R.string.smartisan_menu_dnd, R.string.smartisan_menu_notifications, "dnd do not disturb modes 防打扰 勿扰 模式", frag(ZenModesListFragment::class.java, R.string.smartisan_menu_dnd)),
+        SearchItem(R.string.smartisan_menu_applications, R.string.smartisan_menu_applications, "apps manage default uninstall 应用 管理 默认应用", frag(SmartisanAppsFragment::class.java, R.string.smartisan_menu_applications)),
+        SearchItem(R.string.smartisan_menu_notifications, R.string.smartisan_menu_notifications, "notification bubble history 通知 历史 气泡", frag(SmartisanNotificationFragment::class.java, R.string.smartisan_menu_notifications)),
+        SearchItem(R.string.smartisan_menu_dnd, R.string.smartisan_menu_notifications, "dnd do not disturb modes 防打扰 勿扰 模式", frag(SmartisanDndFragment::class.java, R.string.smartisan_menu_dnd)),
         SearchItem(R.string.smartisan_menu_battery, R.string.smartisan_menu_battery, "battery power saver charging 电池 电量 省电 充电", frag(PowerUsageSummary::class.java, R.string.smartisan_menu_battery)),
         SearchItem(R.string.smartisan_menu_storage, R.string.smartisan_menu_storage, "storage space cleanup 存储 空间 清理", frag(StorageDashboardFragment::class.java, R.string.smartisan_menu_storage)),
         SearchItem(R.string.smartisan_menu_language_input, R.string.smartisan_menu_language_input, "language keyboard input ime 语言 键盘 输入法", frag(SmartisanLanguageInputFragment::class.java, R.string.smartisan_menu_language_input)),
@@ -229,13 +230,13 @@ class SmartisanSearchActivity : FragmentActivity() {
             val item = items[position]
             holder.title.setText(item.titleRes)
             holder.sub.setText(item.subtitleRes)
-            val bgRes = when {
-                items.size == 1 -> com.android.settingslib.widget.theme.R.drawable.settingslib_round_background
-                position == 0 -> com.android.settingslib.widget.theme.R.drawable.settingslib_round_background_top
-                position == items.size - 1 -> com.android.settingslib.widget.theme.R.drawable.settingslib_round_background_bottom
-                else -> com.android.settingslib.widget.theme.R.drawable.settingslib_round_background_center
+            val cardType = when {
+                items.size == 1 -> SmartisanCardDrawable.TYPE_SINGLE
+                position == 0 -> SmartisanCardDrawable.TYPE_TOP
+                position == items.size - 1 -> SmartisanCardDrawable.TYPE_BOTTOM
+                else -> SmartisanCardDrawable.TYPE_MID
             }
-            holder.itemView.setBackgroundResource(bgRes)
+            SmartisanCardDrawable.apply(holder.itemView, cardType)
             holder.itemView.setOnClickListener { onClick(item) }
         }
     }

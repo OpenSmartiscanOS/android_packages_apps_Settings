@@ -91,6 +91,10 @@ class SmartisanSoundFragment : SettingsPreferenceFragment() {
                 true
             }
         })
+        screen.addPreference(SmartisanTipsPreference(ctx).apply {
+            key = "ss_vib_tips"
+            setTitle(R.string.smartisan_sound_vibrate_tips)
+        })
 
         // Sections 2-5: Smartisan Slim Blue Volume Sliders (Ring, Media, Call, Alarm)
         ringSlider = addVolumeSection(

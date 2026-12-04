@@ -2,11 +2,14 @@ package com.android.settings.smartisan
 
 import android.app.Dialog
 import android.content.Context
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
 import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.Drawable
 import android.text.SpannableStringBuilder
 import android.text.Spanned
-import android.text.style.ImageSpan
+import android.text.style.ReplacementSpan
 import android.util.AttributeSet
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -48,13 +51,17 @@ class SmartisanAirplanePreference @JvmOverloads constructor(
         if (idx >= 0) {
             val d = ContextCompat.getDrawable(ctx, R.drawable.smartisan_popup_info_airplane)
             if (d != null) {
-                val sz = (tv.textSize * 1.15f).toInt()
+                val sz = (tv.textSize * 1.12f).toInt()
                 d.setBounds(0, 0, sz, sz)
-                ssb.setSpan(ImageSpan(d, ImageSpan.ALIGN_BOTTOM), idx, idx + marker.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                ssb.setSpan(
+                    CenteredDrawableSpan(d),
+                    idx,
+                    idx + marker.length,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
             }
         }
         tv.text = ssb
-        SmartisanUiHelper.applySmartisanFont(content)
         dialog.setContentView(content)
         dialog.setCanceledOnTouchOutside(true)
         dialog.setCancelable(true)
@@ -68,5 +75,34 @@ class SmartisanAirplanePreference @JvmOverloads constructor(
             w.attributes = lp
         }
         dialog.show()
+    }
+
+    private class CenteredDrawableSpan(private val drawable: Drawable) : ReplacementSpan() {
+        override fun getSize(
+            paint: Paint,
+            text: CharSequence?,
+            start: Int,
+            end: Int,
+            fm: Paint.FontMetricsInt?,
+        ): Int = drawable.bounds.width() + 8
+
+        override fun draw(
+            canvas: Canvas,
+            text: CharSequence?,
+            start: Int,
+            end: Int,
+            x: Float,
+            top: Int,
+            y: Int,
+            bottom: Int,
+            paint: Paint,
+        ) {
+            val fm = paint.fontMetricsInt
+            val transY = y + (fm.descent + fm.ascent - drawable.bounds.height()) / 2f
+            canvas.save()
+            canvas.translate(x + 4f, transY)
+            drawable.draw(canvas)
+            canvas.restore()
+        }
     }
 }
